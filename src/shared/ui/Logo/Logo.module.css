@@ -1,0 +1,15 @@
+.logo {
+  display: inline-block;
+  max-width: 160px;
+  transition: opacity 0.3s;
+}
+
+.logo:hover {
+  opacity: 0.85;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}

@@ -1,22 +1,31 @@
 import styles from './Checkbox.module.css';
 
 type CheckboxProps = {
-  isChecked: boolean;
-  onChange: (checked: boolean) => void;
-  label?: string;
+  checked?: boolean;
+  onChange?: (checked: boolean) => void;
+  variant?: 'category' | 'subcategory';
 };
 
-export function Checkbox({ isChecked, onChange, label }: CheckboxProps) {
+export function Checkbox({
+  checked = false,
+  onChange,
+  variant = 'subcategory',
+}: CheckboxProps) {
   return (
     <label className={styles.checkbox}>
       <input
         type="checkbox"
-        checked={isChecked}
-        onChange={(e) => onChange(e.target.checked)}
+        checked={checked}
+        onChange={(e) => onChange?.(e.target.checked)}
         className={styles.input}
       />
-      <span className={styles.box} />
-      {label && <span className={styles.label}>{label}</span>}
+      <span className={`${styles.box} ${checked ? styles.checked : ''}`}>
+        {checked && (
+          <span className={styles.icon}>
+            {variant === 'category' ? '−' : '✓'}
+          </span>
+        )}
+      </span>
     </label>
   );
 }

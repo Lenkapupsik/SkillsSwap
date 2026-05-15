@@ -1,7 +1,10 @@
 .logo {
-  display: inline-block;
-  max-width: 160px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
   transition: opacity 0.3s;
+  text-decoration: none;
 }
 
 .logo:hover {
@@ -10,6 +13,14 @@
 
 .image {
   display: block;
-  width: 100%;
-  height: auto;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.text {
+  font-family: 'Jost', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.011em;
 }

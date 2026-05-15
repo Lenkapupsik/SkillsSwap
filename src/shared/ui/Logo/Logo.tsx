@@ -1,9 +1,14 @@
 import styles from './Logo.module.css';
 
-export function Logo() {
+type LogoProps = {
+  href?: string;
+};
+
+export function Logo({ href = '/' }: LogoProps) {
   return (
-    <a href='/' className={styles.logo} aria-label='SkillSwap'>
-      <img src='/logo.svg' alt='SkillSwap' className={styles.image} />
+    <a href={href} className={styles.logo} aria-label='SkillSwap'>
+      <img src='/logo.svg' alt='' className={styles.image} />
+      <span className={styles.text}>SkillSwap</span>
     </a>
   );
 }

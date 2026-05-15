@@ -1,0 +1,8 @@
+:root[data-theme='light'] {
+  --main-font-color: #253017;
+  --accent-font-color: #508826;
+  --bg-color: #f9faf7;
+  --accent-bg-color: #ffffff;
+  --button-color: #abd27a;
+  --accent-button-color: #ffffff;
+}

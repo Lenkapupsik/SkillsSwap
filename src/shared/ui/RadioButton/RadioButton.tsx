@@ -6,7 +6,7 @@ type RadioButtonProps = {
   value: string;
   label: string;
   isSelected: boolean;
-  onChange: (value: string) => void;
+  onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
 };
 
 export function RadioButton({
@@ -26,7 +26,7 @@ export function RadioButton({
         name={name}
         value={value}
         checked={isSelected}
-        onChange={() => onChange(value)}
+        onChange={onChange}
       />
       <span className={styles.control} />
       <span className={styles.label}>{label}</span>

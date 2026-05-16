@@ -1,8 +1,23 @@
 :root[data-theme='light'] {
   --main-font-color: #253017;
-  --accent-font-color: #508826;
+  --accent-font-color: #ABD27A;
   --bg-color: #f9faf7;
   --accent-bg-color: #ffffff;
   --button-color: #abd27a;
   --accent-button-color: #ffffff;
+  --caption-color: #69735D;
+  --disable-text-color: #9CA197;
+  --toogle-color: #B2B9A9;
+  --disable-color: #E4E8DF;
+  --action-color: #508826;
+  --hover-color: #DEEBC5;
+  --alarm-color: #E0796E;
+  --error-color: #BF3920;
+  --tag-business-color: #EEE7F7;
+  --tag-art-color: #F7E7F2;
+  --tag-language-color: #EBE5C5;
+  --tag-education-color: #E7F2F6;
+  --tag-home-color: #F7EBE5;
+  --tag-lifestyle-color: #E9F7E7;
+  --tag-additional-color: #E8ECF7;
 }

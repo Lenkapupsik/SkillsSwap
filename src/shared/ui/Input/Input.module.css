@@ -1,0 +1,116 @@
+.root {
+
+  --font-family-base: 'Roboto', sans-serif;
+  --font-weight-base: 400;
+  --font-style-base: normal;
+  --font-size-base: 16px;
+  --line-height-base: 24px;
+  --letter-spacing-base: 2%;
+
+  --color-text: #253017;
+  --color-placeholder: #69735D;
+  --color-border: #69735d;
+  --color-error: #bf3920;
+  --color-success: #4c9a2a;
+  --color-bg-default: #ffffff;
+  width: 100%;
+}
+
+.label,
+.input,
+.input::placeholder,
+.message {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-base);
+  font-size: var(--font-size-base);
+  font-style: var(--font-style-base);
+  line-height: var(--line-height-base);
+  letter-spacing: var(--letter-spacing-base);
+}
+
+.label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--color-text);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  border-radius: 12px;
+  padding: 12px 20px;
+}
+
+.default {
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-default);
+}
+
+.search {
+  justify-content: start;
+  border: none;
+  padding: 12px;
+}
+
+.error {
+  border-color: var(--color-error);
+}
+
+.success {
+  border-color: var(--color-success);
+}
+
+.input {
+  width: 100%;
+  border: none;
+  padding: 0;
+  outline: none;
+  color: var(--color-text);
+  background: transparent;
+}
+
+.input::placeholder {
+  color: var(--color-placeholder);
+}
+
+.leftIcon,
+.iconButton {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+}
+
+.leftIcon {
+  margin-right: 8px;
+}
+
+.iconButton {
+  margin-left: 8px;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.leftIcon img,
+.iconButton img {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.message {
+  margin-top: 4px;
+  color: var(--color-text);
+}
+
+.errorMessage {
+  color: var(--color-error);
+}
+
+.successMessage {
+  color: var(--color-success);
+}

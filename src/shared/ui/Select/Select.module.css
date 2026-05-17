@@ -1,78 +1,90 @@
-.select {
-  position: relative;
-  max-width: 208px;
-  overflow: hidden;
-  border: 1px solid var(--main-font-color);
-  border-radius: 12px;
+.wrapper {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
   color: var(--main-font-color);
   font-size: 16px;
   line-height: 24px;
-  background-color: var(--main-bg-color);
 }
 
-.button {
-  position: relative;
-  z-index: 2;
+.select {
+  min-width: 208px;
+  border: 1px solid var(--caption-color);
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--bg-color);
+}
+
+.trigger {
   display: flex;
   width: 100%;
-  height: 56px;
   align-items: center;
   justify-content: space-between;
   padding: 12px 20px;
-  border: none;
-  border-bottom: 1px solid #e4e8df;
-  color: var(--caption-color);
-  font: inherit;
+  border-bottom: 1px solid transparent;
   background-color: transparent;
   cursor: pointer;
   border-bottom-left-radius: 12px;
   border-bottom-right-radius: 12px;
 }
 
-.button:focus {
-  outline: none;
-}
-
-.arrow,
-.arrowOpen {
-  width: 10px;
-  height: 10px;
-  border-top: 1px solid var(--main-font-color);
-  border-right: 1px solid var(--main-font-color);
-  transform: rotate(135deg);
-}
-
-.arrowOpen {
-  transform: rotate(-45deg);
-}
-
-.list {
-  margin: 0;
-  padding: 12px 20px;
-  list-style: none;
-  background-color: transparent;
-}
-
-.item:not(:last-child) {
-  margin-bottom: 16px;
-}
-
-.option {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: none;
-  color: var(--main-font-color);
-  font: inherit;
-  text-align: left;
-  background: inherit;
-  cursor: pointer;
-}
-
-.option:hover {
-  color: var(--action-color);
+.triggerOpen {
+  border-bottom-color: #e4e8df;
 }
 
 .selectedText {
-  color: var(--caption-color, #69735d);
+  color: var(--caption-color);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+}
+
+.selectedValue {
+  color: var(--main-font-color);
+}
+
+.arrow {
+  flex-shrink: 0;
+  color: var(--main-font-color);
+  transition: transform 0.2s ease;
+}
+
+.arrowOpen {
+  transform: rotate(180deg);
+}
+
+.dropdown {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 0 12px 0;
+  margin: 0;
+  list-style: none;
+  background-color: var(--bg-color);
+}
+
+.option {
+  width: 100%;
+  padding: 0 20px 8px 20px;
+  color: var(--main-font-color);
+  font-size: 16px;
+  line-height: 24px;
+  text-align: left;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.dropdown li:last-child .option {
+  padding-bottom: 0;
+}
+
+.option:hover {
+  background-color: #e4e8df;
+}
+
+.optionSelected {
+  color: var(--action-color);
 }

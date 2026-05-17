@@ -1,0 +1,132 @@
+[
+  {
+    "id": 1,
+    "name": "Управление командой",
+    "description": "Привет! Я больше 7 лет работаю с командами в IT и digital-проектах. Помогу выстроить рабочие процессы, делегировать задачи и наладить коммуникацию внутри команды без хаоса и постоянных дедлайнов “на вчера”.",
+    "subCategoryId": 1,
+    "images": [
+      "/images/management-1.jpg",
+      "/images/management-2.jpg",
+      "/images/management-3.jpg",
+      "/images/management-4.jpg",
+      "/images/management-5.jpg"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Разговорный английский",
+    "description": "Привет! Несколько лет практикую английский в работе и путешествиях. Помогу начать говорить свободнее, понимать живую речь и перестать бояться ошибок во время общения.",
+    "subCategoryId": 9,
+    "images": [
+      "/images/English-1.jpg",
+      "/images/English-2.jpg",
+      "/images/English-3.jpg",
+      "/images/English-4.jpg",
+      "/images/English-5.jpg"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Домашняя выпечка",
+    "description": "Привет! Я обожаю домашнюю выпечку и уже несколько лет экспериментирую с хлебом и десертами. Покажу, как готовить вкусную выпечку без сложных техник и профессионального оборудования.",
+    "subCategoryId": 18,
+    "images": [
+      "/images/baking-1.jpg",
+      "/images/baking-2.jpg",
+      "/images/baking-3.jpg",
+      "/images/baking-4.jpg",
+      "/images/baking-5.jpg"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Фотография для начинающих",
+    "description": "Привет! Я снимаю портреты и городские пейзажи более 5 лет. Научу работать со светом, композицией и настройками камеры так, чтобы фотографии выглядели живыми и атмосферными.",
+    "subCategoryId": 23,
+    "images": [
+      "/images/photo-1.jpg",
+      "/images/photo-2.jpg",
+      "/images/photo-3.jpg",
+      "/images/photo-4.jpg",
+      "/images/photo-5.jpg"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Скорочтение",
+    "description": "Привет! Я изучаю техники эффективного обучения и запоминания информации. Помогу увеличить скорость чтения, лучше концентрироваться и быстрее усваивать большие объёмы текста.",
+    "subCategoryId": 33,
+    "images": [
+      "/images/reading-1.jpg",
+      "/images/reading-2.jpg",
+      "/images/reading-3.jpg",
+      "/images/reading-4.jpg",
+      "/images/reading-5.jpg"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Йога для начинающих",
+    "description": "Привет! Практикую йогу уже более 6 лет и люблю спокойный подход без перегрузок. Покажу базовые асаны, дыхательные упражнения и техники расслабления для повседневной жизни.",
+    "subCategoryId": 36,
+    "images": [
+      "/images/yoga-1.jpg",
+      "/images/yoga-2.jpg",
+      "/images/yoga-3.jpg",
+      "/images/yoga-4.jpg",
+      "/images/yoga-5.jpg"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Видеомонтаж в Premiere Pro",
+    "description": "Привет! Я монтирую видео для YouTube и соцсетей уже несколько лет. Научу работать с монтажом, переходами, музыкой и делать ролики, которые смотрятся динамично и профессионально.",
+    "subCategoryId": 24,
+    "images": [
+      "/images/video-editing-1.jpg",
+      "/images/video-editing-2.jpg",
+      "/images/video-editing-3.jpg",
+      "/images/video-editing-4.jpg",
+      "/images/video-editing-5.jpg"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Тайм-менеджмент",
+    "description": "Привет! За последние годы я протестировал десятки техник планирования и организации задач. Помогу выстроить систему, в которой получится успевать больше без постоянного стресса.",
+    "subCategoryId": 6,
+    "images": [
+      "/images/time-management-1.jpg",
+      "/images/time-management-2.jpg",
+      "/images/time-management-3.jpg",
+      "/images/time-management-4.jpg",
+      "/images/time-management-5.jpg"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Китайский язык",
+    "description": "Привет! Изучаю китайский язык и культуру уже несколько лет. Помогу разобраться с базовыми иероглифами, произношением и простыми разговорными фразами для общения и путешествий.",
+    "subCategoryId": 13,
+    "images": [
+      "/images/Chinese-1.jpg",
+      "/images/Chinese-2.jpg",
+      "/images/Chinese-3.jpg",
+      "/images/Chinese-4.jpg",
+      "/images/Chinese-5.jpg"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Ментальное здоровье",
+    "description": "Привет! Интересуюсь практиками осознанности и эмоционального восстановления. Поделюсь упражнениями для снижения тревожности, восстановления ресурса и поддержания внутреннего баланса.",
+    "subCategoryId": 38,
+    "images": [
+      "/images/mental-health-1.jpg",
+      "/images/mental-health-2.jpg",
+      "/images/mental-health-3.jpg",
+      "/images/mental-health-4.jpg",
+      "/images/mental-health-5.jpg"
+    ]
+  }
+]

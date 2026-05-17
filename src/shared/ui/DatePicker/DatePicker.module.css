@@ -1,0 +1,22 @@
+.custom__datepicker {
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--caption-color, #69735d);
+  background-color: transparent;
+  min-width: 208px;
+  min-height: 24px;
+  border: solid var(--caption-color, #69735d) 1px;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 2%;
+}
+
+.svg_my {
+  position: absolute;
+  box-sizing: content-box;
+  background-color: transparent;
+  left: calc(100% - 44px);
+  top: calc((100% - 36px) / 2);
+}

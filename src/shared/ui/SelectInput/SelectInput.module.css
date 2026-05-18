@@ -1,0 +1,44 @@
+.root {
+  position: relative;
+  width: 100%;
+}
+
+
+.open {
+
+  .inputWrapper {
+    border-radius: 12px 12px 0 0;
+    border-bottom: 1px solid #d9d9d2;
+  }
+}
+
+.list {
+  max-height: 280px;
+  margin: 0;
+  border: 1px solid #8f8f7a;
+  border-radius: 0 0 12px 12px;
+  border-top: none;
+  padding: 12px 0 16px;
+  overflow-y: auto;
+  list-style: none;
+  background-color: #fff;
+}
+
+.option {
+  padding: 14px 24px;
+  color: #2d3520;
+  font-size: 24px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.option:hover {
+  background-color: #f6f6f2;
+}
+
+.empty {
+  padding: 14px 24px;
+  color: #7f7f7f;
+  font-size: 24px;
+  line-height: 1.35;
+}

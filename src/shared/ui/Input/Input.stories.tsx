@@ -1,24 +1,39 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
+import { useState, type ComponentProps } from 'react';
 import { Input } from './Input';
 
 const meta: Meta<typeof Input> = {
   title: 'shared/ui/Input',
   component: Input,
-  tags: ['autodocs'],
-  args: {
-    value: '',
-    placeholder: 'Введите текст',
-    variant: 'default',
-    status: 'default',
-    type: 'text'
-  },
+  tags: ['!autodocs'],
   argTypes: {
+    value: {
+      control: false,
+      table: { disable: true }
+    },
     onChange: {
-      control: false
+      control: false,
+      table: { disable: true }
     },
     className: {
-      control: false
+      control: false,
+      table: { disable: true }
+    },
+    leftIcon: {
+      control: false,
+      table: { disable: true }
+    },
+    rightButtonIcon: {
+      control: false,
+      table: { disable: true }
+    },
+    onRightButtonClick: {
+      control: false,
+      table: { disable: true }
+    },
+    rightButtonAriaLabel: {
+      control: false,
+      table: { disable: true }
     }
   }
 };
@@ -26,8 +41,8 @@ const meta: Meta<typeof Input> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const renderInput = (args: React.ComponentProps<typeof Input>) => {
-  const [value, setValue] = useState(args.value ?? '');
+function ControlledInputStory(args: ComponentProps<typeof Input>) {
+  const [value, setValue] = useState('');
 
   return (
     <div style={{ width: 400 }}>
@@ -38,39 +53,40 @@ const renderInput = (args: React.ComponentProps<typeof Input>) => {
       />
     </div>
   );
-};
+}
 
 export const Default: Story = {
-  render: renderInput
+  render: (args) => (
+    <ControlledInputStory
+      {...args}
+      placeholder='Введите текст'
+      status='default'
+      appearance='default'
+      type='text'
+    />
+  )
 };
 
 export const Error: Story = {
-  render: renderInput,
-  args: {
-    status: 'error',
-    message: 'Пароль должен содержать не менее 8 знаков'
-  }
+  render: (args) => (
+    <ControlledInputStory
+      {...args}
+      placeholder='Введите текст'
+      status='error'
+      appearance='default'
+      message='Пароль должен содержать не менее 8 знаков'
+    />
+  )
 };
 
 export const Success: Story = {
-  render: renderInput,
-  args: {
-    status: 'success'
-  }
-};
-
-export const Search: Story = {
-  render: renderInput,
-  args: {
-    variant: 'search',
-    placeholder: 'Искать навык'
-  }
-};
-
-export const Password: Story = {
-  render: renderInput,
-  args: {
-    type: 'password',
-    placeholder: 'Введите пароль'
-  }
+  render: (args) => (
+    <ControlledInputStory
+      {...args}
+      placeholder='Введите текст'
+      status='success'
+      appearance='default'
+      message='Поле заполнено корректно'
+    />
+  )
 };

@@ -1,8 +1,9 @@
 import { type ChangeEvent, type InputHTMLAttributes, useId } from 'react';
 import styles from './Input.module.css';
 
-type InputVariant = 'default' | 'search';
 type InputStatus = 'default' | 'error' | 'success';
+type InputAppearance = 'default' | 'borderless';
+
 type InputProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
   'onChange' | 'value'
@@ -11,9 +12,13 @@ type InputProps = Omit<
   onChange: (event: ChangeEvent<HTMLInputElement>) => void;
   label?: string;
   message?: string;
-  variant?: InputVariant;
   status?: InputStatus;
+  appearance?: InputAppearance;
   className?: string;
+  leftIcon?: React.ReactNode;
+  rightButtonIcon?: React.ReactNode;
+  onRightButtonClick?: () => void;
+  rightButtonAriaLabel?: string;
 };
 
 export function Input({
@@ -22,19 +27,25 @@ export function Input({
   label,
   placeholder,
   message,
-  variant = 'default',
   status = 'default',
+  appearance = 'default',
   className = '',
   id,
   type = 'text',
+  leftIcon,
+  rightButtonIcon,
+  onRightButtonClick,
+  rightButtonAriaLabel,
   ...props
 }: InputProps) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const messageId = message ? `${inputId}-message` : undefined;
 
-  const isSearch = variant === 'search';
-  const isPassword = type === 'password';
+  const hasRightButton =
+    Boolean(rightButtonIcon) &&
+    Boolean(onRightButtonClick) &&
+    Boolean(rightButtonAriaLabel);
 
   return (
     <div className={`${styles.root} ${className}`}>
@@ -45,15 +56,11 @@ export function Input({
       ) : null}
 
       <div
-        className={[
-          styles.field,
-          styles[variant],
-          variant === 'default' ? styles[status] : ''
-        ].join(' ')}
+        className={[styles.field, styles[appearance], styles[status]].join(' ')}
       >
-        {isSearch ? (
-          <span className={styles.leftIcon}>
-            <img src='/search.svg' alt='' />
+        {leftIcon ? (
+          <span className={styles.leftIcon} aria-hidden='true'>
+            {leftIcon}
           </span>
         ) : null}
 
@@ -68,13 +75,15 @@ export function Input({
           aria-invalid={status === 'error' || undefined}
           {...props}
         />
-        {isPassword ? (
+
+        {hasRightButton ? (
           <button
             type='button'
             className={styles.iconButton}
-            aria-label='Показать пароль'
+            onClick={onRightButtonClick}
+            aria-label={rightButtonAriaLabel}
           >
-            <img src='/eye.svg' alt='' />
+            {rightButtonIcon}
           </button>
         ) : null}
       </div>

@@ -1,5 +1,5 @@
 import type { Preview } from '@storybook/react-vite';
-import '../src/index.css';
+import '../src/styles/index.css';
 
 const preview: Preview = {
   parameters: {
@@ -16,7 +16,19 @@ const preview: Preview = {
       // 'off' - skip a11y checks entirely
       test: 'todo'
     }
-  }
+  },
+
+  decorators: [
+    (Story) => (
+      <html lang='en' data-theme='light'>
+        <body>
+          <div id='root'>
+            <Story />
+          </div>
+        </body>
+      </html>
+    )
+  ]
 };
 
 export default preview;

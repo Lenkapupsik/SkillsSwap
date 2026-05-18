@@ -6,7 +6,7 @@ function App() {
   const [startDate, setStartDate] = useState(null);
   return (
     <>
-      <DatePickerWithSVG selected={startDate} onChange={setStartDate} />
+      <DatePickerWithSVG label='Дата рождения' selected={startDate} onChange={setStartDate} />
     </>
   );
 }

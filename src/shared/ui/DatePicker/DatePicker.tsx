@@ -7,6 +7,7 @@ import styles from './DatePicker.module.css';
 import { ru } from 'date-fns/locale';
 import { getYear, getMonth } from 'date-fns';
 import { range } from 'lodash';
+import { useRef, useState } from 'react';
 
 type DatePickerProps = {
   label: string;
@@ -19,6 +20,8 @@ export function DatePickerWithSVG({
   selected,
   onChange
 }: DatePickerProps) {
+  const [dateSelected, setDateSelected] = useState(selected ? selected : null);
+  const calRef = useRef(null);
   const customLocale = {
     ...ru,
     localize: {
@@ -54,9 +57,10 @@ export function DatePickerWithSVG({
     <div
       style={{
         display: 'flex',
-        margin: '16px auto 0',
+        padding: '16px 32px',
         justifyContent: 'center',
-        backgroundColor: 'transparent'
+        backgroundColor: 'transparent',
+        borderRadius: '12px',
       }}
     >
       <select
@@ -84,10 +88,17 @@ export function DatePickerWithSVG({
     </div>
   );
 
+  function handleSubmit(e: React.MouseEvent<HTMLButtonElement, MouseEvent>) {
+    e.preventDefault();
+    calRef.current.setOpen(false);
+    onChange(dateSelected);
+  }
+
   return (
     <label className={styles.react_datepicker_label}>
       {label}
       <DatePicker
+        ref={calRef}
         locale={'ru'}
         className={styles.custom_input}
         wrapperClassName={styles.custom_wrapper}
@@ -95,7 +106,6 @@ export function DatePickerWithSVG({
         calendarClassName={styles.custom_calendar}
         monthClassName={() => styles.custom_month}
         popperClassName={styles.custom_popper}
-        weekDayClassName={() => styles.custom_week}
         popperPlacement='bottom-start'
         placeholderText='дд.мм.гггг'
         dateFormat='dd.MM.yyyy'
@@ -104,8 +114,8 @@ export function DatePickerWithSVG({
         toggleCalendarOnIconClick
         showIcon
         showDisabledMonthNavigation
-        selected={selected}
-        onChange={onChange}
+        selected={dateSelected}
+        onChange={setDateSelected}
         shouldCloseOnSelect={false}
         icon={
           <svg
@@ -159,8 +169,25 @@ export function DatePickerWithSVG({
           </svg>
         }
       >
-        <button>Отменить</button>
-        <button>Выбрать</button>
+        <div className={styles.react_datepicker_controls}>
+          <button
+            type='reset'
+            onClick={(event) => {
+              event.preventDefault();
+              setDateSelected(null);
+            }}
+          >
+            Отменить
+          </button>
+          <button
+            type='submit'
+            onClick={(event) => {
+              handleSubmit(event);
+            }}
+          >
+            Выбрать
+          </button>
+        </div>
       </DatePicker>
     </label>
   );

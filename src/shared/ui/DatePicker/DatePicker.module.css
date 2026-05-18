@@ -10,6 +10,7 @@
 .custom_wrapper {
   max-width: 208px;
   max-height: 24px;
+  background-color: var(--accent-bg-color, #ffffff);
 }
 
 .custom_input {
@@ -24,7 +25,6 @@
   font-size: 16px;
   line-height: 24px;
   letter-spacing: 2%;
-  background-color: var(--accent-bg-color, #ffffff);
 }
 
 .custom_input:focus {
@@ -42,22 +42,19 @@
 
 .custom_calendar {
   border: solid var(--caption-color, #69735d) 1px;
-  background-color: var(--accent-bg-color, #ffffff);
   border-radius: 12px;
 }
 
 .custom_popper {
-  background-color: var(--accent-bg-color, #ffffff);
   margin-top: 1px;
+}
+
+:global(.react-datepicker__day) {
+  color: var(--main-font-color, #253017);
 }
 
 div[role='columnheader'] span {
   color: var(--accent-font-color, #508826);
-  background-color: var(--accent-bg-color, #ffffff);
-}
-
-.span {
-  color: inherit;
 }
 
 :global(.react-datepicker__day--today) {
@@ -107,24 +104,11 @@ div[role='columnheader'] span {
   display: flex;
   width: 100%;
   justify-content: space-between;
-  background-color: var(--accent-bg-color, #ffffff);
-}
-
-:global(.react-datepicker__month) {
-  background-color: var(--accent-bg-color, #ffffff);
-}
-
-div[role='table'],
-div[role='row'],
-div[role='gridcell'],
-div[role='columnheader'] {
-  background-color: var(--accent-bg-color, #ffffff);
 }
 
 :global(div[role='gridcell'].react-datepicker__day--selected),
 :global(div[role='gridcell'].react-datepicker__day--keyboard-selected) {
   border-radius: 45px;
-  color: var(--main-font-color, #253017);
   background-color: var(--accent-color, #abd27a);
 }
 

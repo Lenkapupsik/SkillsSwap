@@ -1,21 +1,102 @@
-import DatePicker from 'react-datepicker';
+import DatePicker, {
+  registerLocale,
+  type ReactDatePickerCustomHeaderProps
+} from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import styles from'./DatePicker.module.css';
+import styles from './DatePicker.module.css';
+import { ru } from 'date-fns/locale/ru';
+import { getYear, getMonth } from 'date-fns';
+import { range } from 'lodash';
+import { useState } from 'react';
+
+registerLocale('ru', ru);
 
 type DatePickerProps = {
-  selected: Date;
+  selected: Date | null;
   onChange: (date: Date) => void;
 };
 
 export function DatePickerWithSVG({ selected, onChange }: DatePickerProps) {
+  const [month, setMonth] = useState(new Date().getMonth());
+
+  const MONTHS = [
+    'Январь',
+    'Февраль',
+    'Март',
+    'Апрель',
+    'Май',
+    'Июнь',
+    'Июль',
+    'Август',
+    'Сентябрь',
+    'Октябрь',
+    'Ноябрь',
+    'Декабрь'
+  ] as const;
+
+  const years = range(1910, getYear(new Date()) + 1, 1) as number[];
+
+  const CustomHeader = ({
+    date,
+    changeYear,
+    changeMonth
+  }: ReactDatePickerCustomHeaderProps) => (
+    <div
+      style={{
+        margin: 10,
+        display: 'flex',
+        justifyContent: 'center'
+      }}
+    >
+      <select
+        value={MONTHS[getMonth(date)]}
+        onChange={({ target: { value } }) => {
+          changeMonth(MONTHS.indexOf(value as (typeof MONTHS)[number]));
+          setMonth(MONTHS.indexOf(value as (typeof MONTHS)[number]));
+        }}
+      >
+        {MONTHS.map((option) => (
+          <option key={option} value={option}>
+            {option}
+          </option>
+        ))}
+      </select>
+      <select
+        value={getYear(date)}
+        onChange={({ target: { value } }) => changeYear(+value)}
+      >
+        {years.map((option) => (
+          <option key={option} value={option}>
+            {option}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+
+  const getDayClassName = (date: Date): string => {
+    return date.getMonth() === month ? '' : styles.day_outside_month;
+  };
+
   return (
     <DatePicker
-      className={styles.custom__datepicker}
-      wrapperClassName='custom-wrapper'
+      locale={'ru'}
+      className={styles.custom_input}
+      wrapperClassName={styles.custom_wrapper}
+      calendarIconClassName={styles.custom_calendar_icon}
+      calendarClassName={styles.custom_calendar}
+      dayClassName={getDayClassName}
+      placeholderText='дд.мм.гггг'
+      dateFormat='dd.MM.yyyy'
+      showPopperArrow={false}
+      renderCustomHeader={CustomHeader}
       toggleCalendarOnIconClick
       showIcon
+      dateFormatCalendar=' '
+      showDisabledMonthNavigation
       selected={selected}
       onChange={onChange}
+      shouldCloseOnSelect={false}
       icon={
         <svg
           className={styles.svg_my}
@@ -67,7 +148,10 @@ export function DatePickerWithSVG({ selected, onChange }: DatePickerProps) {
           />
         </svg>
       }
-    />
+    >
+      <button>Отменить</button>
+      <button>Выбрать</button>
+    </DatePicker>
   );
 }
 

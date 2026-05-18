@@ -3,7 +3,7 @@ import DatePickerWithSVG from '../shared/ui/DatePicker/DatePicker';
 import './App.css';
 
 function App() {
-  const [startDate, setStartDate] = useState(new Date());
+  const [startDate, setStartDate] = useState(null);
   return (
     <>
       <DatePickerWithSVG selected={startDate} onChange={setStartDate} />

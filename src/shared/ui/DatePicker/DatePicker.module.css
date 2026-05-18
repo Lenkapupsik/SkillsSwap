@@ -1,22 +1,26 @@
-.custom__datepicker {
-  font-family: inherit;
-  font-size: inherit;
-  color: var(--caption-color, #69735d);
-  background-color: transparent;
+.custom_input {
   min-width: 208px;
   min-height: 24px;
   border: solid var(--caption-color, #69735d) 1px;
   border-radius: 12px;
   padding: 12px 20px;
+  color: var(--caption-color, #69735d);
+  font-family: inherit;
+  font-size: inherit;
   font-size: 16px;
   line-height: 24px;
   letter-spacing: 2%;
+  background-color: transparent;
 }
 
-.svg_my {
+.custom_calendar_icon {
   position: absolute;
+  top: calc((100% - 36px) / 2);
+  left: calc(100% - 44px);
   box-sizing: content-box;
   background-color: transparent;
-  left: calc(100% - 44px);
-  top: calc((100% - 36px) / 2);
+}
+
+.day_outside_month {
+  color: var(--disable-text-color, #9ca197);
 }

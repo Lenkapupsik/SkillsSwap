@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { MemoryRouter } from 'react-router-dom';
 
 import { Button } from './Button';
 
@@ -39,18 +38,10 @@ const meta: Meta<typeof Button> = {
   title: 'shared/Button',
   component: Button,
   tags: ['autodocs'],
-  decorators: [
-    (Story) => (
-      <MemoryRouter>
-        <Story />
-      </MemoryRouter>
-    )
-  ],
   parameters: {
     docs: {
       description: {
-        component:
-          'Переиспользуемый компонент кнопки. Если передан prop to, компонент рендерится как Link из react-router-dom. Если prop to не передан, компонент рендерится как обычная button.'
+        component: 'Переиспользуемый компонент кнопки.'
       }
     }
   },
@@ -77,19 +68,8 @@ const meta: Meta<typeof Button> = {
         }
       }
     },
-    to: {
-      description:
-        'Маршрут для навигации через react-router-dom. Если указан, Button рендерится как Link.',
-      control: 'text',
-      table: {
-        type: {
-          summary: 'string'
-        }
-      }
-    },
     type: {
-      description:
-        'HTML-тип кнопки. Используется только когда Button рендерится как button.',
+      description: 'HTML-тип кнопки',
       control: 'radio',
       options: ['button', 'submit', 'reset'],
       table: {
@@ -118,7 +98,7 @@ const meta: Meta<typeof Button> = {
       control: false,
       table: {
         type: {
-          summary: 'MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>'
+          summary: 'MouseEventHandler<HTMLButtonElement>'
         }
       }
     },

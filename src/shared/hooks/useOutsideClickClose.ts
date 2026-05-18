@@ -7,7 +7,7 @@ type UseOutsideClickClose = {
   rootRef: React.RefObject<HTMLDivElement>;
 };
 
-export const useOutsideClickCloseOrEsc = ({
+export const useOutsideClickClose = ({
   isOpen,
   rootRef,
   onClose,
@@ -19,7 +19,7 @@ export const useOutsideClickCloseOrEsc = ({
         const { target } = event;
         if (target instanceof Node && !rootRef.current?.contains(target)) {
           onClose?.();
-          onChange?.(false);
+          onChange(false);
         }
       } else {
         return;
@@ -35,5 +35,5 @@ export const useOutsideClickCloseOrEsc = ({
     return () => {
       window.removeEventListener('mousedown', handleClick);
     };
-  }, [onClose, onChange, isOpen]);
+  }, [onClose, onChange, isOpen, rootRef]);
 };

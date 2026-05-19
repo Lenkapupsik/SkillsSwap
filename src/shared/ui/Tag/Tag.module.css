@@ -1,0 +1,40 @@
+.tag {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  border-radius: 100px;
+  color: var(--main-font-color);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+}
+
+.languages {
+  background-color: #ebe5c5;
+}
+
+.business {
+  background-color: #e3f0f4;
+}
+
+.health {
+  background-color: #e4f5e1;
+}
+
+.art {
+  background-color: #ede3f6;
+}
+
+.home {
+  background-color: #f5e8e2;
+}
+
+.education {
+  background-color: #f7e3f1;
+}
+
+.other {
+  background-color: #e8ecf6;
+}

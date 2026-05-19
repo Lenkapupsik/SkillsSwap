@@ -1,0 +1,153 @@
+/* лейбл */
+.react_datepicker_label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 2%;
+}
+
+/* обертка инпута. не влияет на календарь */
+.react_datepicker_custom_wrapper {
+  max-width: 208px;
+}
+
+/* инпут */
+.react_datepicker_custom_input {
+  width: 100%;
+  min-height: 48px;
+  border: solid var(--caption-color, #69735d) 1px;
+  border-radius: 12px;
+  padding: 12px 20px;
+  color: var(--caption-color, #69735d);
+  font-family: inherit;
+  font-size: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 2%;
+  background-color: var(--accent-bg-color, #ffffff);
+  caret-color: var(--main-font-color, #253017);
+}
+
+.react_datepicker_custom_input:focus,
+.react_datepicker_custom_input:focus-visible {
+  outline: none;
+}
+
+/* иконка у инпута */
+.react_datepicker_custom_calendar_icon {
+  position: absolute;
+  top: calc((100% - 36px) / 2);
+  left: calc(100% - 44px);
+  box-sizing: content-box;
+  background-color: transparent;
+}
+
+/* календарь */
+.react_datepicker_custom_popper {
+  margin-top: -7px;
+}
+
+.react_datepicker_custom_calendar {
+  display: flex;
+  flex-direction: column;
+  min-width: 280px;
+  border: solid var(--caption-color, #69735d) 1px;
+  border-radius: 12px;
+}
+
+/* ширина календаря */
+:global(.react-datepicker__children-container) {
+  min-width: 280px;
+}
+
+/* хедер */
+:global(.react-datepicker__month-container),
+:global(.react-datepicker__header) {
+  border-top: solid transparent 1px;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  background-color: var(--accent-bg-color, #ffffff);
+}
+
+/* и это хедер */
+:global(
+  .react-datepicker__header:not(
+    .react-datepicker__header--has-time-select,
+    .react-datepicker__header--middle,
+    .react-datepicker__header--bottom
+  )
+) {
+  border-top: solid transparent 1px;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+/* размеры ячейки названия дня недели и самого дня недели */
+div[role='gridcell'],
+div[role='columnheader'] {
+  min-width: 32px;
+  min-height: 32px;
+}
+
+/* цвет текста для дней текщуего месяца */
+:global(.react-datepicker__day) {
+  color: var(--main-font-color, #253017);
+}
+
+/* цвет текста для названий дней недели */
+div[role='columnheader'] span {
+  color: var(--accent-font-color, #508826);
+}
+
+/* обнуление выделения жирным текущего дня */
+:global(.react-datepicker__day--today) {
+  font-weight: normal;
+  line-height: 32px;
+}
+
+/* цвет текста для дней не входящих в текущий месяц */
+:global(.react-datepicker__day--outside-month) {
+  color: var(--disable-text-color, #9ca197);
+}
+
+/* ховер при наведении на день кроме выбранного */
+:global(.react-datepicker__day:not([aria-disabled='true']):hover) {
+  border-radius: 45px;
+  background-color: var(--hover-color, #deebc5);
+}
+
+/* ховер при наведении на уже выбранный день */
+:global(.react-datepicker__day--selected:not([aria-disabled='true']):hover),
+:global(
+  .react-datepicker__day--keyboard-selected:not([aria-disabled='true']):hover
+) {
+  border-radius: 45px;
+  color: var(--main-font-color, #253017);
+  background-color: var(--accent-color, #abd27a);
+}
+
+/* выбранный день */
+:global(div[role='gridcell'].react-datepicker__day--selected),
+:global(div[role='gridcell'].react-datepicker__day--keyboard-selected) {
+  border-radius: 45px;
+  background-color: var(--accent-color, #abd27a);
+}
+
+:global(div[role='gridcell'].react-datepicker__day--selected:focus),
+:global(div[role='gridcell'].react-datepicker__day--selected:focus-visible),
+:global(div[role='gridcell'].react-datepicker__day--keyboard-selected:focus),
+:global(
+  div[role='gridcell'].react-datepicker__day--keyboard-selected:focus-visible
+) {
+  outline: none;
+}
+
+/* расоложение кнопок в футоре */
+.react_datepicker_controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 16px 16px;
+}

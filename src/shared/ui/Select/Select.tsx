@@ -48,7 +48,7 @@ export function Select({
   });
 
   const selectedOption = options.find((option) => option.value === value);
-  const selectedText = selectedOption?.label ?? placeholder;
+  const selectedText = isMulti ? value ?? placeholder : selectedOption?.label ?? placeholder;
   const hasValue = Boolean(value);
 
   const handleSelect = (optionValue: string) => {
@@ -151,21 +151,25 @@ export function Select({
               children
             ) : (
               <ul className={styles.optionsList}>
-                {options.map((option) => {
-                  const isSelected = option.value === value;
+                {options.length > 0 ? (
+                  options.map((option) => {
+                    const isSelected = option.value === value;
 
-                  return (
-                    <li key={option.value}>
-                      <button
-                        className={clsx(styles.option, isSelected && styles.optionSelected)}
-                        type='button'
-                        onClick={() => handleSelect(option.value)}
-                      >
-                        {option.label}
-                      </button>
-                    </li>
-                  );
-                })}
+                    return (
+                      <li key={option.value}>
+                        <button
+                          className={clsx(styles.option, isSelected && styles.optionSelected)}
+                          type='button'
+                          onClick={() => handleSelect(option.value)}
+                        >
+                          {option.label}
+                        </button>
+                      </li>
+                    );
+                  })
+                ) : (
+                  <li className={styles.emptyOption}>Список опций отсутствует</li>
+                )}
               </ul>
             )}
           </div>

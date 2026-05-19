@@ -21,6 +21,7 @@ const genderOptions = [
 ];
 
 const cityOptions = [
+  { value: '', label: 'Не указан' },
   { value: 'saint-petersburg', label: 'Санкт-Петербург' },
   { value: 'samara', label: 'Самара' },
   { value: 'saratov', label: 'Саратов' },
@@ -45,12 +46,27 @@ export const Default: Story = {
 
 export const Multi: Story = {
   render: () => {
+    const [selectedValues, setSelectedValues] = useState<string[]>([]);
+
+    const options = [
+      'Бизнес и карьера',
+      'Творчество и искусство',
+      'Иностранные языки',
+      'Дом и уют'
+    ];
+
+    const handleChange = (option: string) => {
+      setSelectedValues((prev) =>
+        prev.includes(option) ? prev.filter((item) => item !== option) : [...prev, option]
+      );
+    };
+
     return (
       <div style={{ '--select-width': '436px' } as CSSProperties}>
         <Select
           label='Категория навыка, которому хотите научиться'
           placeholder='Выберите категорию'
-          value='Выбрано: 1'
+          value={selectedValues.length > 0 ? `Выбрано: ${selectedValues.length} шт.` : null}
           isMulti
         >
           <div
@@ -61,21 +77,16 @@ export const Multi: Story = {
               padding: '12px 20px'
             }}
           >
-            <label>
-              <input type='checkbox' defaultChecked /> Бизнес и карьера
-            </label>
-
-            <label>
-              <input type='checkbox' /> Творчество и искусство
-            </label>
-
-            <label>
-              <input type='checkbox' /> Иностранные языки
-            </label>
-
-            <label>
-              <input type='checkbox' /> Дом и уют
-            </label>
+            {options.map((option) => (
+              <label key={option}>
+                <input
+                  type='checkbox'
+                  checked={selectedValues.includes(option)}
+                  onChange={() => handleChange(option)}
+                />{' '}
+                {option}
+              </label>
+            ))}
           </div>
         </Select>
       </div>

@@ -26,12 +26,17 @@
 .icon {
   width: 20px;
   height: 20px;
-  color: #000000;
   pointer-events: none;
 }
 
-.checked .icon {
-  color: #abd27a;
+.icon path {
+  fill: #000000;
+  stroke: #000000;
+}
+
+.checked .icon path {
+  fill: #abd27a;
+  stroke: #abd27a;
 }
 
 .label {

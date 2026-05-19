@@ -22,6 +22,8 @@ export function DatePickerWithSVG({
 }: DatePickerProps) {
   const [dateSelected, setDateSelected] = useState(selected ? selected : null);
   const calRef = useRef(null);
+
+  // Настройка локали для названий дней недели. В стандартном виде - с маленькой буквы
   const customLocale = {
     ...ru,
     localize: {
@@ -32,6 +34,7 @@ export function DatePickerWithSVG({
 
   registerLocale('ru', customLocale);
 
+  // Названия месяцев для селектора в header
   const MONTHS = [
     'Январь',
     'Февраль',
@@ -47,6 +50,7 @@ export function DatePickerWithSVG({
     'Декабрь'
   ] as const;
 
+  // Допустивые года для выбора в селеторе в header
   const years = range(1910, getYear(new Date()) + 1, 1) as number[];
 
   const CustomHeader = ({
@@ -60,9 +64,10 @@ export function DatePickerWithSVG({
         padding: '16px 32px',
         justifyContent: 'center',
         backgroundColor: 'transparent',
-        borderRadius: '12px',
+        borderRadius: '12px'
       }}
     >
+      {/* выбор месяца */}
       <select
         value={MONTHS[getMonth(date)]}
         onChange={({ target: { value } }) =>
@@ -75,6 +80,7 @@ export function DatePickerWithSVG({
           </option>
         ))}
       </select>
+      {/* выбор года */}
       <select
         value={getYear(date)}
         onChange={({ target: { value } }) => changeYear(+value)}
@@ -88,6 +94,7 @@ export function DatePickerWithSVG({
     </div>
   );
 
+  // поведение кнопки "Выбрать"
   function handleSubmit(e: React.MouseEvent<HTMLButtonElement, MouseEvent>) {
     e.preventDefault();
     calRef.current.setOpen(false);
@@ -100,23 +107,29 @@ export function DatePickerWithSVG({
       <DatePicker
         ref={calRef}
         locale={'ru'}
+        // доп классы для стилей
         className={styles.custom_input}
         wrapperClassName={styles.custom_wrapper}
         calendarIconClassName={styles.custom_calendar_icon}
         calendarClassName={styles.custom_calendar}
         monthClassName={() => styles.custom_month}
         popperClassName={styles.custom_popper}
-        popperPlacement='bottom-start'
+        // настройка внешнего вида инпута
         placeholderText='дд.мм.гггг'
         dateFormat='dd.MM.yyyy'
-        showPopperArrow={false}
-        renderCustomHeader={CustomHeader}
         toggleCalendarOnIconClick
         showIcon
+        // настройка внешнего вида хедера в календаре
+        renderCustomHeader={CustomHeader}
+        // настройка внешнего вида календаря
+        popperPlacement='bottom-start'
+        showPopperArrow={false}
         showDisabledMonthNavigation
+        // настройка поведения программы
         selected={dateSelected}
-        onChange={setDateSelected}
+        onChange={setDateSelected} // только здесь можно получить выделенную дату
         shouldCloseOnSelect={false}
+        // иконка
         icon={
           <svg
             className={styles.svg_my}
@@ -169,6 +182,7 @@ export function DatePickerWithSVG({
           </svg>
         }
       >
+        {/* доп блок с кнопками сброса и выбора */}
         <div className={styles.react_datepicker_controls}>
           <button
             type='reset'

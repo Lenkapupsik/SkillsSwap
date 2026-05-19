@@ -49,6 +49,22 @@
   color: var(--main-font-color);
 }
 
+.input {
+  width: 100%;
+  padding: 0;
+  border: none;
+  color: var(--main-font-color);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+  background-color: transparent;
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--caption-color);
+}
+
 .arrow {
   flex-shrink: 0;
   color: var(--main-font-color);
@@ -93,4 +109,16 @@
 
 .optionSelected {
   color: var(--action-color);
+}
+
+.clearButton {
+  display: flex;
+  width: 18px;
+  height: 10px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--main-font-color);
+  background-color: transparent;
+  cursor: pointer;
 }

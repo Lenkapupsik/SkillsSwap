@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 import styles from './Button.module.css';
@@ -22,12 +23,12 @@ export function Button({
   type = 'button',
   ...buttonProps
 }: ButtonProps) {
-  const buttonClassName = [styles.button, styles[variant], className]
-    .filter(Boolean)
-    .join(' ');
-
   return (
-    <button {...buttonProps} className={buttonClassName} type={type}>
+    <button
+      {...buttonProps}
+      className={clsx(styles.button, styles[variant], className)}
+      type={type}
+    >
       {children}
     </button>
   );

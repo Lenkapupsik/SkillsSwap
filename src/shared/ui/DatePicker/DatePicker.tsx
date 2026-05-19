@@ -8,6 +8,7 @@ import { ru } from 'date-fns/locale';
 import { getYear, getMonth } from 'date-fns';
 import { range } from 'lodash';
 import { useRef, useState } from 'react';
+import { Button } from '../Button/Button';
 
 type DatePickerProps = {
   label: string;
@@ -108,12 +109,11 @@ export function DatePickerWithSVG({
         ref={calRef}
         locale={'ru'}
         // доп классы для стилей
-        className={styles.custom_input}
-        wrapperClassName={styles.custom_wrapper}
-        calendarIconClassName={styles.custom_calendar_icon}
-        calendarClassName={styles.custom_calendar}
-        monthClassName={() => styles.custom_month}
-        popperClassName={styles.custom_popper}
+        className={styles.react_datepicker_custom_input}
+        wrapperClassName={styles.react_datepicker_custom_wrapper}
+        calendarIconClassName={styles.react_datepicker_custom_calendar_icon}
+        calendarClassName={styles.react_datepicker_custom_calendar}
+        popperClassName={styles.react_datepicker_custom_popper}
         // настройка внешнего вида инпута
         placeholderText='дд.мм.гггг'
         dateFormat='dd.MM.yyyy'
@@ -184,23 +184,23 @@ export function DatePickerWithSVG({
       >
         {/* доп блок с кнопками сброса и выбора */}
         <div className={styles.react_datepicker_controls}>
-          <button
-            type='reset'
+          <Button
+            variant='secondary'
             onClick={(event) => {
               event.preventDefault();
               setDateSelected(null);
             }}
           >
             Отменить
-          </button>
-          <button
-            type='submit'
+          </Button>
+          <Button
+            variant='primary'
             onClick={(event) => {
               handleSubmit(event);
             }}
           >
             Выбрать
-          </button>
+          </Button>
         </div>
       </DatePicker>
     </label>

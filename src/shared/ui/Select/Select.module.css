@@ -1,0 +1,129 @@
+.wrapper {
+  display: inline-flex;
+  width: var(--select-width, 208px);
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  color: var(--main-font-color, #253017);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.select {
+  width: 100%;
+  min-width: 208px;
+  overflow: hidden;
+  border: 1px solid var(--caption-color, #69735d);
+  border-radius: 12px;
+  background-color: var(--bg-color, #f9faf7);
+}
+
+.trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  border-bottom: 1px solid transparent;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.triggerOpen {
+  border-bottom-color: var(--border-color, #e4e8df);
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.selectedText {
+  color: var(--caption-color, #69735d);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+}
+
+.selectedValue {
+  color: var(--main-font-color, #253017);
+}
+
+.input {
+  width: 100%;
+  padding: 0;
+  border: none;
+  color: var(--main-font-color, #253017);
+  caret-color: var(--action-color, #508826);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+  background-color: transparent;
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--caption-color, #69735d);
+}
+
+.arrow {
+  flex-shrink: 0;
+  color: var(--main-font-color, #253017);
+  transition: transform 0.2s ease;
+}
+
+.arrowOpen {
+  transform: rotate(180deg);
+}
+
+.dropdown {
+  background-color: var(--bg-color, #f9faf7);
+}
+
+.optionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 0;
+  margin: 0;
+  list-style: none;
+}
+
+.option {
+  width: 100%;
+  min-height: 32px;
+  padding: 0 20px;
+  color: var(--main-font-color, #253017);
+  font-size: 16px;
+  line-height: 24px;
+  text-align: left;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.option:hover {
+  background-color: var(--border-color, #e4e8df);
+}
+
+.optionSelected {
+  color: var(--action-color, #508826);
+}
+
+.emptyOption {
+  padding: 0 20px;
+  color: var(--caption-color, #69735d);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.clearButton {
+  display: flex;
+  width: 18px;
+  height: 10px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--main-font-color, #253017);
+  background-color: transparent;
+  cursor: pointer;
+}

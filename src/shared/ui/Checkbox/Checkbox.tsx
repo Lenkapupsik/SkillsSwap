@@ -1,4 +1,5 @@
 import type { SyntheticEvent } from 'react';
+import clsx from 'clsx';
 import styles from './Checkbox.module.css';
 
 const CheckboxEmpty = ({ className }: { className?: string }) => (
@@ -36,7 +37,7 @@ const CheckboxDone = ({ className }: { className?: string }) => (
   </svg>
 );
 
-const StateActive = ({ className }: { className?: string }) => (
+const CheckboxPartial = ({ className }: { className?: string }) => (
   <svg
     width="20"
     height="20"
@@ -53,12 +54,30 @@ const StateActive = ({ className }: { className?: string }) => (
   </svg>
 );
 
+const ArrowUpIcon = ({ className }: { className?: string }) => (
+  <svg
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    aria-hidden="true"
+  >
+    <path
+      d="M12 8.295L6 14.295L7.41 15.705L12 11.125L16.59 15.705L18 14.295L12 8.295Z"
+      fill="currentColor"
+    />
+  </svg>
+);
+
 type CheckboxProps = {
   checked?: boolean;
   onChange?: (event: SyntheticEvent) => void;
   variant?: 'full' | 'partial';
   id?: string;
   label?: string;
+  showArrow?: boolean;
 };
 
 export function Checkbox({
@@ -67,26 +86,37 @@ export function Checkbox({
   variant = 'full',
   id,
   label,
+  showArrow = false,
 }: CheckboxProps) {
   const Icon = checked
     ? variant === 'partial'
-      ? StateActive
+      ? CheckboxPartial
       : CheckboxDone
     : CheckboxEmpty;
 
+  const showRightArrow = variant === 'partial' && checked && showArrow;
+
   return (
     <label htmlFor={id} className={styles.checkbox}>
-      <input
-        type="checkbox"
-        id={id}
-        checked={checked}
-        onChange={(e) => onChange?.(e)}
-        className={styles.input}
-      />
-      <span className={`${styles.box} ${checked ? styles.checked : ''}`}>
-        <Icon className={styles.icon} />
+      <span className={styles.content}>
+        <input
+          type="checkbox"
+          id={id}
+          checked={checked}
+          onChange={(e) => onChange?.(e)}
+          className={styles.input}
+        />
+        <span className={clsx(styles.box, checked && styles.checked)}>
+          <Icon className={styles.icon} />
+        </span>
+        {label && <span className={styles.label}>{label}</span>}
       </span>
-      {label && <span className={styles.label}>{label}</span>}
+
+      {showRightArrow && (
+        <span className={styles.arrow} aria-hidden="true">
+          <ArrowUpIcon className={styles.arrowIcon} />
+        </span>
+      )}
     </label>
   );
 }

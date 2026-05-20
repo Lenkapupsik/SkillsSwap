@@ -23,7 +23,7 @@ const meta: Meta<typeof Checkbox> = {
       }
     },
     variant: {
-      description: 'Вариант иконки: полное выделение или частичное',
+      description: 'Вариант чекбокса: полное или частичное выделение',
       control: 'radio',
       options: ['full', 'partial'],
       table: {
@@ -39,10 +39,18 @@ const meta: Meta<typeof Checkbox> = {
       }
     },
     id: {
-      description: 'Уникальный идентификатор (нужен при использовании в списках через map)',
+      description: 'Уникальный идентификатор чекбокса',
       control: 'text',
       table: {
         type: { summary: 'string' }
+      }
+    },
+    showArrow: {
+      description: 'Показывает стрелку справа для раскрываемой категории',
+      control: 'boolean',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'false' }
       }
     },
     onChange: {
@@ -64,7 +72,8 @@ export const Default: Story = {
     checked: false,
     variant: 'full',
     label: 'Навык',
-    id: 'checkbox-default'
+    id: 'checkbox-default',
+    showArrow: false
   }
 };
 
@@ -73,15 +82,27 @@ export const Checked: Story = {
     checked: true,
     variant: 'full',
     label: 'Навык',
-    id: 'checkbox-checked'
+    id: 'checkbox-checked',
+    showArrow: false
   }
 };
 
-export const Partial: Story = {
+export const PartialUnchecked: Story = {
+  args: {
+    checked: false,
+    variant: 'partial',
+    label: 'Иностранные языки',
+    id: 'checkbox-partial-unchecked',
+    showArrow: false
+  }
+};
+
+export const PartialChecked: Story = {
   args: {
     checked: true,
     variant: 'partial',
-    label: 'Категория',
-    id: 'checkbox-partial'
+    label: 'Иностранные языки',
+    id: 'checkbox-partial-checked',
+    showArrow: true
   }
 };

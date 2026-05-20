@@ -35,6 +35,26 @@ export const Default: Story = {
   }
 };
 
+export const WithoutOverlay: Story = {
+  render: () => {
+    const [isOpen, setIsOpen] = useState(true);
+
+    return (
+      <Modal
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        withOverlay={false}
+      >
+        <h2>Модалка без overlay</h2>
+
+        <p>
+          Затемнение фона отключено.
+        </p>
+      </Modal>
+    );
+  }
+};
+
 export const WithoutOverlayClose: Story = {
   render: () => {
     const [isOpen, setIsOpen] = useState(true);
@@ -77,17 +97,27 @@ export const WithoutEscClose: Story = {
 
 export const FullLockedModal: Story = {
   render: () => {
+    const [isOpen, setIsOpen] = useState(true);
+
     return (
       <Modal
-        isOpen
+        isOpen={isOpen}
         closeOnEsc={false}
         closeOnOverlay={false}
+        onClose={() => setIsOpen(false)}
       >
         <h2>Создание пользователя</h2>
 
         <p>
           Эта модалка не закрывается по overlay и по ESC.
         </p>
+
+        <button
+          type="button"
+          onClick={() => setIsOpen(false)}
+        >
+          Закрыть
+        </button>
       </Modal>
     );
   }

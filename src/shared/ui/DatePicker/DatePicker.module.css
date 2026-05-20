@@ -27,7 +27,7 @@
   line-height: 24px;
   letter-spacing: 2%;
   background-color: var(--accent-bg-color, #ffffff);
-  caret-color: var(--main-font-color, #253017);
+  caret-color: var(--accent-font-color, #508826);
 }
 
 .react_datepicker_custom_input:focus,

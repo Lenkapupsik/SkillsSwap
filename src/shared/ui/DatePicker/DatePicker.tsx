@@ -9,11 +9,66 @@ import { getYear, getMonth } from 'date-fns';
 import { range } from 'lodash';
 import { useRef, useState } from 'react';
 import { Button } from '../Button/Button';
+import Select, { components, type CSSObjectWithLabel } from 'react-select';
 
 type DatePickerProps = {
   label: string;
   selected: Date | null;
   onChange: (date: Date) => void;
+};
+
+// Стили для селектора в header
+const selectStyles = {
+  control: (baseStyles: CSSObjectWithLabel) => ({
+    ...baseStyles,
+    border: 'none',
+    minWidth: '105px',
+    minHeight: '40px',
+    boxShadow: 'none'
+  }),
+  indicatorSeparator: (baseStyles) => ({
+    ...baseStyles,
+    display: 'none'
+  }),
+  dropdownIndicator: (baseStyles) => ({
+    ...baseStyles,
+    padding: '0'
+  }),
+  option: (baseStyles, state) => ({
+    ...baseStyles,
+    color: 'var(--main-font-color, #253017)',
+    fontSize: '16px',
+    lineHeight: '24px',
+    paragrafraphSpacing: '16px',
+    backgroundColor: state.isFocused
+      ? 'var(--hover-color, #deebc5)'
+      : state.isSelected
+        ? 'var(--accent-color, #abd27a)'
+        : 'var(--accent-bg-color, #ffffff)'
+  }),
+  singleValue: (baseStyles) => ({
+    ...baseStyles,
+    margin: '0',
+    color: 'var(--main-font-color, #253017)',
+    fontSize: '16px',
+    lineHeight: '24px',
+    paragrafraphSpacing: '16px'
+  })
+};
+
+// Кастомный индикатор для выпадающего списка
+const CustomDropdownIndicator = (props) => {
+  const { ...rest } = props;
+  return (
+    <components.DropdownIndicator {...rest}>
+      <svg xmlns='http://www.w3.org/2000/svg' width='16' height='8' fill='none'>
+        <path
+          fill='#253017'
+          d='M8 7.935c-.646 0-1.292-.249-1.781-.738L.2 1.179a.696.696 0 0 1 0-.978.696.696 0 0 1 .978 0l6.018 6.018a1.136 1.136 0 0 0 1.606 0L14.821.2a.696.696 0 0 1 .978 0 .696.696 0 0 1 0 .978L9.781 7.197c-.489.49-1.135.738-1.781.738'
+        />
+      </svg>
+    </components.DropdownIndicator>
+  );
 };
 
 export function DatePickerWithSVG({
@@ -69,29 +124,55 @@ export function DatePickerWithSVG({
       }}
     >
       {/* выбор месяца */}
-      <select
-        value={MONTHS[getMonth(date)]}
-        onChange={({ target: { value } }) =>
-          changeMonth(MONTHS.indexOf(value as (typeof MONTHS)[number]))
-        }
-      >
-        {MONTHS.map((option) => (
-          <option key={option} value={option}>
-            {option}
-          </option>
-        ))}
-      </select>
+      <label>
+        <Select
+          defaultValue={{
+            value: MONTHS[getMonth(date)],
+            label: MONTHS[getMonth(date)]
+          }}
+          onChange={(value) => {
+            changeMonth(MONTHS.indexOf(value.value as (typeof MONTHS)[number]));
+          }}
+          options={MONTHS.map((month) => ({ value: month, label: month }))}
+          isSearchable={false}
+          components={{ DropdownIndicator: CustomDropdownIndicator }}
+          styles={{
+            ...selectStyles,
+            control: (baseStyles) => ({
+              ...baseStyles,
+              ...selectStyles.control(baseStyles),
+              minWidth: '105px'
+            })
+          }}
+        />
+      </label>
+
       {/* выбор года */}
-      <select
-        value={getYear(date)}
-        onChange={({ target: { value } }) => changeYear(+value)}
-      >
-        {years.map((option) => (
-          <option key={option} value={option}>
-            {option}
-          </option>
-        ))}
-      </select>
+      <label>
+        <Select
+          defaultValue={{
+            value: getYear(date).toString(),
+            label: getYear(date).toString()
+          }}
+          onChange={(value) => {
+            changeYear(+Number(value.value));
+          }}
+          options={years.map((years) => ({
+            value: years.toString(),
+            label: years.toString()
+          }))}
+          isSearchable={false}
+          components={{ DropdownIndicator: CustomDropdownIndicator }}
+          styles={{
+            ...selectStyles,
+            control: (baseStyles) => ({
+              ...baseStyles,
+              ...selectStyles.control(baseStyles),
+              minWidth: '85px'
+            })
+          }}
+        />
+      </label>
     </div>
   );
 

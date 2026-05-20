@@ -15,13 +15,20 @@ export default meta;
 type Story = StoryObj<typeof Select>;
 
 const genderOptions = [
-  { value: '', label: 'Не указан' },
+  { value: 'not-specified', label: 'Не указан' },
   { value: 'male', label: 'Мужской' },
   { value: 'female', label: 'Женский' }
 ];
 
+const categoryOptions = [
+  { value: 'business', label: 'Бизнес и карьера' },
+  { value: 'art', label: 'Творчество и искусство' },
+  { value: 'languages', label: 'Иностранные языки' },
+  { value: 'home', label: 'Дом и уют' }
+];
+
 const cityOptions = [
-  { value: '', label: 'Не указан' },
+  { value: 'not-specified', label: 'Не указан' },
   { value: 'saint-petersburg', label: 'Санкт-Петербург' },
   { value: 'samara', label: 'Самара' },
   { value: 'saratov', label: 'Саратов' },
@@ -30,7 +37,7 @@ const cityOptions = [
 
 export const Default: Story = {
   render: () => {
-    const [value, setValue] = useState<string | null>(null);
+    const [value, setValue] = useState<string | string[] | null>(null);
 
     return (
       <Select
@@ -46,49 +53,18 @@ export const Default: Story = {
 
 export const Multi: Story = {
   render: () => {
-    const [selectedValues, setSelectedValues] = useState<string[]>([]);
-
-    const options = [
-      'Бизнес и карьера',
-      'Творчество и искусство',
-      'Иностранные языки',
-      'Дом и уют'
-    ];
-
-    const handleChange = (option: string) => {
-      setSelectedValues((prev) =>
-        prev.includes(option) ? prev.filter((item) => item !== option) : [...prev, option]
-      );
-    };
+    const [value, setValue] = useState<string | string[] | null>([]);
 
     return (
       <div style={{ '--select-width': '436px' } as CSSProperties}>
         <Select
           label='Категория навыка, которому хотите научиться'
           placeholder='Выберите категорию'
-          value={selectedValues.length > 0 ? `Выбрано: ${selectedValues.length} шт.` : null}
+          value={value}
+          onChange={setValue}
+          options={categoryOptions}
           isMulti
-        >
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '12px',
-              padding: '12px 20px'
-            }}
-          >
-            {options.map((option) => (
-              <label key={option}>
-                <input
-                  type='checkbox'
-                  checked={selectedValues.includes(option)}
-                  onChange={() => handleChange(option)}
-                />{' '}
-                {option}
-              </label>
-            ))}
-          </div>
-        </Select>
+        />
       </div>
     );
   }
@@ -96,19 +72,7 @@ export const Multi: Story = {
 
 export const WithInput: Story = {
   render: () => {
-    const [value, setValue] = useState<string | null>(null);
-    const [inputValue, setInputValue] = useState('');
-
-    const filteredOptions = cityOptions.filter((option) =>
-      option.label.toLowerCase().includes(inputValue.toLowerCase())
-    );
-
-    const handleChange = (newValue: string) => {
-      setValue(newValue);
-
-      const selectedOption = cityOptions.find((option) => option.value === newValue);
-      setInputValue(selectedOption?.label ?? '');
-    };
+    const [value, setValue] = useState<string | string[] | null>(null);
 
     return (
       <div style={{ '--select-width': '436px' } as CSSProperties}>
@@ -116,11 +80,9 @@ export const WithInput: Story = {
           label='Город'
           placeholder='Введите город'
           value={value}
-          onChange={handleChange}
-          options={filteredOptions}
+          onChange={setValue}
+          options={cityOptions}
           withInput
-          inputValue={inputValue}
-          onInputChange={setInputValue}
         />
       </div>
     );

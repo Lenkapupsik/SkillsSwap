@@ -33,6 +33,10 @@ const selectStyles = {
     ...baseStyles,
     padding: '0'
   }),
+  menu: (baseStyles) => ({
+    ...baseStyles,
+    width: 'fit-content'
+  }),
   option: (baseStyles, state) => ({
     ...baseStyles,
     color: 'var(--main-font-color, #253017)',
@@ -43,7 +47,12 @@ const selectStyles = {
       ? 'var(--hover-color, #deebc5)'
       : state.isSelected
         ? 'var(--accent-color, #abd27a)'
-        : 'var(--accent-bg-color, #ffffff)'
+        : 'var(--accent-bg-color, #ffffff)',
+
+    ':active': {
+      ...baseStyles[':active'],
+      backgroundColor: 'var(--action-color, #508826)'
+    }
   }),
   singleValue: (baseStyles) => ({
     ...baseStyles,

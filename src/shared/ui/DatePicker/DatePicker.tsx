@@ -5,7 +5,7 @@ import DatePicker, {
 import 'react-datepicker/dist/react-datepicker.css';
 import styles from './DatePicker.module.css';
 import { ru } from 'date-fns/locale';
-import { getYear, getMonth } from 'date-fns';
+import { getYear, getMonth, isValid, parse } from 'date-fns';
 import { range } from 'lodash';
 import { useRef, useState } from 'react';
 import { Button } from '../Button/Button';
@@ -183,6 +183,23 @@ export function DatePickerWithSVG({
     onChange(dateSelected);
   }
 
+  const handleKeyDown = (event) => {
+    if (event.key === 'Enter') {
+      if (calRef.current.state.inputValue) {
+        const date = parse(
+          calRef.current.state.inputValue,
+          'dd.MM.yyyy',
+          new Date()
+        );
+        if (isValid(date)) {
+          onChange(date);
+        } else {
+          setDateSelected(null);
+        }
+      }
+    }
+  };
+
   return (
     <label className={styles.react_datepicker_label}>
       {label}
@@ -207,8 +224,10 @@ export function DatePickerWithSVG({
         showPopperArrow={false}
         showDisabledMonthNavigation
         // настройка поведения программы
+        maxDate={new Date()}
         selected={dateSelected}
-        onChange={setDateSelected} // только здесь можно получить выделенную дату
+        onChange={setDateSelected}
+        onKeyDown={handleKeyDown}
         shouldCloseOnSelect={false}
         // иконка
         icon={
@@ -277,7 +296,14 @@ export function DatePickerWithSVG({
           <Button
             variant='primary'
             onClick={(event) => {
-              handleSubmit(event);
+              if (dateSelected) {
+                const date = calRef.current.state.preSelection;
+                if (isValid(date)) {
+                  handleSubmit(event);
+                } else {
+                  setDateSelected(null);
+                }
+              }
             }}
           >
             Выбрать

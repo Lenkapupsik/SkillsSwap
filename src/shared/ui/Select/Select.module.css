@@ -3,6 +3,16 @@
   width: var(--select-width, 208px);
   flex-direction: column;
   gap: 8px;
+  position: relative;
+  box-shadow: none;
+}
+
+.selectContainer {
+  border: 1px solid var(--caption-color, #69735d);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: none;
+  outline: none;
 }
 
 .label {

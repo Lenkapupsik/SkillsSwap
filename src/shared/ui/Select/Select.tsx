@@ -39,39 +39,30 @@ const selectStyles: StylesConfig<SelectOption, boolean> = {
   ...base,
   minHeight: '48px',
   padding: '12px 20px',
-  border: '1px solid var(--caption-color, #69735d)',
-  borderRadius: state.menuIsOpen ? '12px 12px 0 0' : '12px',
+  border: 'none',
+  borderBottom: state.menuIsOpen ? '1px solid var(--border-color, #e4e8df)' : 'none',
+  borderRadius: '12px',
   backgroundColor: 'var(--bg-color, #f9faf7)',
   boxShadow: 'none',
+  outline: 'none',
   cursor: 'pointer',
-
-  ...(state.menuIsOpen && {
-    borderBottomColor: 'var(--border-color, #e4e8df)',
-    borderBottomLeftRadius: '12px',
-    borderBottomRightRadius: '12px'
-  }),
-
+  transition: 'none',
   '&:hover': {
-    border: '1px solid var(--caption-color, #69735d)',
-
-    ...(state.menuIsOpen && {
-      borderBottomColor: 'var(--border-color, #e4e8df)',
-      borderBottomLeftRadius: '12px',
-      borderBottomRightRadius: '12px'
-    }),
-
-    boxShadow: 'none'
-  }
+    border: 'none',
+    borderBottom: state.menuIsOpen ? '1px solid var(--border-color, #e4e8df)' : 'none',
+    boxShadow: 'none',
+    outline: 'none',
+  },
 }),
 
- valueContainer: (base) => ({
-  ...base,
-  display: 'flex',
-  alignItems: 'center',
-  flexWrap: 'wrap',
-  gap: '8px',
-  padding: 0
-}),
+  valueContainer: (base) => ({
+    ...base,
+    display: 'flex',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: '8px',
+    padding: 0
+  }),
 
   placeholder: (base) => ({
     ...base,
@@ -83,16 +74,16 @@ const selectStyles: StylesConfig<SelectOption, boolean> = {
   }),
 
   singleValue: (base, state) => ({
-  ...base,
-  margin: 0,
-  color:
-    state.data.value === 'not-specified'
-      ? 'var(--caption-color, #69735d)'
-      : 'var(--main-font-color, #253017)',
-  fontSize: '16px',
-  lineHeight: '24px',
-  letterSpacing: '0.02em'
-}),
+    ...base,
+    margin: 0,
+    color:
+      state.data.value === 'not-specified'
+        ? 'var(--caption-color, #69735d)'
+        : 'var(--main-font-color, #253017)',
+    fontSize: '16px',
+    lineHeight: '24px',
+    letterSpacing: '0.02em'
+  }),
 
   input: (base) => ({
     ...base,
@@ -131,18 +122,22 @@ const selectStyles: StylesConfig<SelectOption, boolean> = {
     ...base,
     marginTop: 0,
     marginBottom: 0,
-    overflow: 'hidden',
-    border: '1px solid var(--caption-color, #69735d)',
-    borderTop: 'none',
-    borderRadius: '0 0 12px 12px',
+    border: 'none',
+    borderRadius: 0,
     backgroundColor: 'var(--bg-color, #f9faf7)',
-    boxShadow: 'none'
+    boxShadow: 'none',
+    position: 'relative',
+    outline: 'none'
+    
   }),
 
   menuList: (base) => ({
     ...base,
     maxHeight: '220px',
-    padding: '12px 0'
+    padding: '12px 0',
+    border: 'none',
+    borderRadius: 0,
+    boxShadow: 'none'
   }),
 
   option: (base, state) => ({
@@ -192,30 +187,30 @@ function DropdownIndicator(
     return (
       <components.DropdownIndicator {...props}>
         <button
-  className={styles.clearButton}
-  type='button'
-  aria-label='Очистить поле'
-  onMouseDown={(event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    props.onClear();
-  }}
->
-  <svg width='24' height='24' viewBox='0 0 24 24' fill='none'>
-    <path
-      d='M16.7438 8.28748L8.25847 16.7728C7.96856 17.0627 7.48772 17.0627 7.19781 16.7728C6.9079 16.4828 6.9079 16.002 7.19781 15.7121L15.6831 7.22682C15.973 6.93691 16.4538 6.93691 16.7438 7.22682C17.0337 7.51673 17.0337 7.99757 16.7438 8.28748Z'
-      fill='currentColor'
-      stroke='currentColor'
-  strokeWidth='0.7'
-    />
-    <path
-      d='M16.7438 16.7727C16.4538 17.0626 15.973 17.0626 15.6831 16.7727L7.19781 8.28741C6.9079 7.9975 6.9079 7.51666 7.19781 7.22675C7.48772 6.93684 7.96856 6.93684 8.25847 7.22675L16.7438 15.712C17.0337 16.0019 17.0337 16.4828 16.7438 16.7727Z'
-      fill='currentColor'
-      stroke='currentColor'
-  strokeWidth='0.7'
-    />
-  </svg>
-</button>
+          className={styles.clearButton}
+          type='button'
+          aria-label='Очистить поле'
+          onMouseDown={(event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            props.onClear();
+          }}
+        >
+          <svg width='24' height='24' viewBox='0 0 24 24' fill='none'>
+            <path
+              d='M16.7438 8.28748L8.25847 16.7728C7.96856 17.0627 7.48772 17.0627 7.19781 16.7728C6.9079 16.4828 6.9079 16.002 7.19781 15.7121L15.6831 7.22682C15.973 6.93691 16.4538 6.93691 16.7438 7.22682C17.0337 7.51673 17.0337 7.99757 16.7438 8.28748Z'
+              fill='currentColor'
+              stroke='currentColor'
+              strokeWidth='0.7'
+            />
+            <path
+              d='M16.7438 16.7727C16.4538 17.0626 15.973 17.0626 15.6831 16.7727L7.19781 8.28741C6.9079 7.9975 6.9079 7.51666 7.19781 7.22675C7.48772 6.93684 7.96856 6.93684 8.25847 7.22675L16.7438 15.712C17.0337 16.0019 17.0337 16.4828 16.7438 16.7727Z'
+              fill='currentColor'
+              stroke='currentColor'
+              strokeWidth='0.7'
+            />
+          </svg>
+        </button>
       </components.DropdownIndicator>
     );
   }
@@ -300,44 +295,46 @@ export function Select({
     <label className={clsx(styles.wrapper, className)}>
       {label && <span className={styles.label}>{label}</span>}
 
-      <ReactSelect<SelectOption, boolean>
-        autoFocus={autoFocus}
-        classNamePrefix={classNamePrefix}
-        isDisabled={isDisabled}
-        isMulti={isMulti}
-        isSearchable={isSearchable}
-        isClearable={false}
-        name={name}
-        inputValue={isSearchable ? inputValue : undefined}
-        onInputChange={(newValue, actionMeta) => {
-          if (actionMeta.action === 'input-change') {
-            setInputValue(newValue);
-          }
-        }}
-        onMenuOpen={() => setIsMenuOpen(true)}
-        onMenuClose={() => setIsMenuOpen(false)}
-        onChange={handleChange}
-        options={options}
-        placeholder={placeholder}
-        noOptionsMessage={noOptionsMessage}
-        value={selectedValue}
-        closeMenuOnSelect={!isMulti}
-        hideSelectedOptions={false}
-        styles={selectStyles}
-        components={{
-          DropdownIndicator: (props) => (
-            <DropdownIndicator
-  {...props}
-  showClearIcon={isSearchable && isMenuOpen}
-  onClear={() => {
-    setInputValue('');
-    onChange?.(null);
-  }}
-/>
-          ),
-          ValueContainer
-        }}
-      />
+      <div className={clsx(styles.selectContainer, { [styles.selectContainerOpen]: isMenuOpen })}>
+        <ReactSelect<SelectOption, boolean>
+          autoFocus={autoFocus}
+          classNamePrefix={classNamePrefix}
+          isDisabled={isDisabled}
+          isMulti={isMulti}
+          isSearchable={isSearchable}
+          isClearable={false}
+          name={name}
+          inputValue={isSearchable ? inputValue : undefined}
+          onInputChange={(newValue, actionMeta) => {
+            if (actionMeta.action === 'input-change') {
+              setInputValue(newValue);
+            }
+          }}
+          onMenuOpen={() => setIsMenuOpen(true)}
+          onMenuClose={() => setIsMenuOpen(false)}
+          onChange={handleChange}
+          options={options}
+          placeholder={placeholder}
+          noOptionsMessage={noOptionsMessage}
+          value={selectedValue}
+          closeMenuOnSelect={!isMulti}
+          hideSelectedOptions={false}
+          styles={selectStyles}
+          components={{
+            DropdownIndicator: (props) => (
+              <DropdownIndicator
+                {...props}
+                showClearIcon={isSearchable && isMenuOpen}
+                onClear={() => {
+                  setInputValue('');
+                  onChange?.(null);
+                }}
+              />
+            ),
+            ValueContainer
+          }}
+        />
+      </div>
     </label>
   );
 }

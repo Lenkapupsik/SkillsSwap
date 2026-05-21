@@ -1,4 +1,5 @@
 import React from 'react';
+import clsx from 'clsx';
 import { RadioButton } from '../RadioButton/RadioButton';
 import styles from './RadioGroup.module.css';
 
@@ -31,7 +32,11 @@ export function RadioGroup({
 
   return (
     <div
-      className={`${styles.radioGroup} ${styles[direction]} ${className}`}
+      className={clsx(
+        styles.radioGroup,
+        styles[direction],
+        className
+      )}
       role="radiogroup"
       aria-label={name}
     >

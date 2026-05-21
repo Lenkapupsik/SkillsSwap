@@ -1,4 +1,10 @@
-import { type ChangeEvent, type InputHTMLAttributes, useId } from 'react';
+import {
+  type ChangeEvent,
+  type InputHTMLAttributes,
+  type ReactNode,
+  useId
+} from 'react';
+import clsx from 'clsx';
 import styles from './Input.module.css';
 
 type InputStatus = 'default' | 'error' | 'success';
@@ -15,8 +21,9 @@ type InputProps = Omit<
   status?: InputStatus;
   appearance?: InputAppearance;
   className?: string;
-  leftIcon?: React.ReactNode;
-  rightButtonIcon?: React.ReactNode;
+  leftIcon?: ReactNode;
+  rightIcon?: ReactNode;
+  rightButtonIcon?: ReactNode;
   onRightButtonClick?: () => void;
   rightButtonAriaLabel?: string;
 };
@@ -29,10 +36,11 @@ export function Input({
   message,
   status = 'default',
   appearance = 'default',
-  className = '',
+  className,
   id,
   type = 'text',
   leftIcon,
+  rightIcon,
   rightButtonIcon,
   onRightButtonClick,
   rightButtonAriaLabel,
@@ -47,23 +55,22 @@ export function Input({
     Boolean(onRightButtonClick) &&
     Boolean(rightButtonAriaLabel);
 
+  const hasRightIcon = Boolean(rightIcon) && !hasRightButton;
+
   return (
-    <div className={`${styles.root} ${className}`}>
+    <div className={clsx(styles.root, className)}>
       {label ? (
         <label className={styles.label} htmlFor={inputId}>
           {label}
         </label>
       ) : null}
 
-      <div
-        className={[styles.field, styles[appearance], styles[status]].join(' ')}
-      >
+      <div className={clsx(styles.field, styles[appearance], styles[status])}>
         {leftIcon ? (
           <span className={styles.leftIcon} aria-hidden='true'>
             {leftIcon}
           </span>
         ) : null}
-
         <input
           id={inputId}
           className={styles.input}
@@ -75,7 +82,6 @@ export function Input({
           aria-invalid={status === 'error' || undefined}
           {...props}
         />
-
         {hasRightButton ? (
           <button
             type='button'
@@ -86,16 +92,20 @@ export function Input({
             {rightButtonIcon}
           </button>
         ) : null}
+        {hasRightIcon ? (
+          <span className={styles.rightIcon} aria-hidden='true'>
+            {rightIcon}
+          </span>
+        ) : null}
       </div>
 
       {message ? (
         <p
           id={messageId}
-          className={[
-            styles.message,
-            status === 'error' ? styles.errorMessage : '',
-            status === 'success' ? styles.successMessage : ''
-          ].join(' ')}
+          className={clsx(styles.message, {
+            [styles.errorMessage]: status === 'error',
+            [styles.successMessage]: status === 'success'
+          })}
         >
           {message}
         </p>

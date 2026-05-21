@@ -1,67 +1,39 @@
 .root {
-  --font-family-base: 'Roboto', sans-serif;
-  --font-weight-base: 400;
-  --font-style-base: normal;
-  --font-size-base: 16px;
-  --line-height-base: 24px;
-  --letter-spacing-base: normal;
-
-  --color-text: #253017;
-  --color-placeholder: #69735d;
-  --color-border: #69735d;
-  --color-error: #bf3920;
-  --color-success: #4c9a2a;
-  --color-bg-default: #ffffff;
-
-  width: 100%;
-}
-
-.label,
-.input,
-.input::placeholder,
-.message {
-  font-family: var(--font-family-base);
-  font-weight: var(--font-weight-base);
-  font-size: var(--font-size-base);
-  font-style: var(--font-style-base);
-  line-height: var(--line-height-base);
-  letter-spacing: var(--letter-spacing-base);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .label {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--color-text);
+  color: var(--main-font-color, #253017);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.message {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.errorMessage {
+  color: var(--error-color, #bf3920);
 }
 
 .field {
   display: flex;
   align-items: center;
-  width: 100%;
+  gap: 16px;
   min-height: 48px;
+  border: 1px solid var(--caption-color, #69735d);
   border-radius: 12px;
+  padding: 12px 12px;
+  background-color: #FFFFFF;
 }
 
-/* Варианты внешнего вида */
-.default {
-  border: 1px solid var(--color-border);
-  padding: 12px 20px;
-  background: var(--color-bg-default);
-}
+
 
 .borderless {
   border: none;
-  padding: 12px;
-  background: transparent;
-}
-
-/* Статусы */
-.error {
-  border-color: var(--color-error);
-}
-
-.success {
-  border-color: var(--color-success);
 }
 
 .input {
@@ -71,52 +43,49 @@
   border: none;
   padding: 0;
   outline: none;
-  color: var(--color-text);
-  background: transparent;
+  color: var(--main-font-color, #253017);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+  
+  caret-color: var(--action-color, #508826);
 }
 
 .input::placeholder {
-  color: var(--color-placeholder);
+  color: var(--caption-color, #69735d);
 }
 
 .leftIcon,
+.rightIcon,
 .iconButton {
   display: flex;
   flex-shrink: 0;
   justify-content: center;
   align-items: center;
-}
-
-.leftIcon {
-  margin-right: 8px;
-}
-
-.iconButton {
-  width: 24px;
-  height: 24px;
-  margin-left: 8px;
-  border: none;
-  padding: 0;
+  color:#69735D;
+  line-height: 0;
   background: transparent;
-  cursor: pointer;
 }
 
-.leftIcon img,
-.iconButton img {
+.leftIcon svg,
+.rightIcon svg,
+.iconButton svg {
   display: block;
+  flex-shrink: 0;
   width: 24px;
   height: 24px;
+  background: transparent;
 }
 
-.message {
-  margin-top: 4px;
-  color: var(--color-text);
+.leftIcon svg,
+.leftIcon svg path {
+  fill: #69735D ;
 }
 
-.errorMessage {
-  color: var(--color-error);
+.error {
+  border-color: var(--error-color, #bf3920);
 }
 
-.successMessage {
-  color: var(--color-success);
+.success {
+  border-color: var(--action-color, #508826);
 }

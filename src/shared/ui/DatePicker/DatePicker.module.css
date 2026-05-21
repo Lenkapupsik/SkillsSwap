@@ -38,33 +38,36 @@
 /* иконка у инпута */
 .react_datepicker_custom_calendar_icon {
   position: absolute;
-  top: calc((100% - 36px) / 2);
-  left: calc(100% - 44px);
+  top: calc((100% - 40px) / 2);
+  left: calc(100% - 52px);
   box-sizing: content-box;
   background-color: transparent;
+  width: 19px;
+  height: auto;
 }
 
 /* календарь */
 .react_datepicker_custom_popper {
   margin-top: -7px;
+  min-width: 280px;
 }
 
 .react_datepicker_custom_calendar {
   display: flex;
   flex-direction: column;
-  min-width: 280px;
   border: solid var(--caption-color, #69735d) 1px;
   border-radius: 12px;
 }
 
 /* ширина календаря */
-:global(.react-datepicker__children-container) {
-  min-width: 280px;
-}
+/* :global(.react-datepicker__children-container) {
+  max-height: 360px;
+} */
 
 /* хедер */
 :global(.react-datepicker__month-container),
 :global(.react-datepicker__header) {
+  padding: 0;
   border-top: solid transparent 1px;
   border-top-left-radius: 12px;
   border-top-right-radius: 12px;
@@ -84,17 +87,25 @@
   border-top-right-radius: 12px;
 }
 
+/* обертка селектора в хедере */
+.react_datepicker_header_select_label {
+  width: fit-content;
+}
+
 /* размеры ячейки названия дня недели и самого дня недели */
 div[role='gridcell'],
 div[role='columnheader'] {
-  min-width: 32px;
-  min-height: 32px;
+  min-width: 27px;
+  min-height: 27px;
 }
 
-/* текста для дней текщуего месяца */
+/* текст для дней текщуего месяца */
 :global(.react-datepicker__day) {
   color: var(--main-font-color, #253017);
-  line-height: 32px;
+  line-height: 27px;
+  font-size: 12px;
+  letter-spacing: 2%;
+  text-align: center;
 }
 
 /* цвет текста для названий дней недели */
@@ -105,11 +116,11 @@ div[role='columnheader'] span {
 /* обнуление выделения жирным текущего дня */
 :global(.react-datepicker__day--today) {
   font-weight: normal;
-  line-height: 32px;
 }
 
-/* цвет текста для дней не входящих в текущий месяц */
-:global(.react-datepicker__day--outside-month) {
+/* цвет текста для дней не входящих в текущий месяц или с будущей датой */
+:global(.react-datepicker__day--outside-month),
+:global(.react-datepicker__day--disabled) {
   color: var(--disable-text-color, #9ca197);
 }
 
@@ -150,5 +161,9 @@ div[role='columnheader'] span {
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  padding: 0 16px 16px;
+  padding: 4px 4px 8px;
+  font-family: Roboto;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 2%;
 }

@@ -4,7 +4,7 @@ import DatePicker, {
 } from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import styles from './DatePicker.module.css';
-import { ru } from 'date-fns/locale';
+import { enUS } from 'date-fns/locale';
 import { getYear, getMonth, isValid, parse } from 'date-fns';
 import { range } from 'lodash';
 import { useRef, useState } from 'react';
@@ -22,7 +22,6 @@ const selectStyles = {
   control: (baseStyles: CSSObjectWithLabel) => ({
     ...baseStyles,
     border: 'none',
-    minWidth: '105px',
     minHeight: '40px',
     boxShadow: 'none'
   }),
@@ -52,7 +51,8 @@ const selectStyles = {
     color: 'var(--main-font-color, #253017)',
     fontSize: '16px',
     lineHeight: '24px',
-    paragrafraphSpacing: '16px'
+    paragrafraphSpacing: '16px',
+    maxWidth: '80px'
   })
 };
 
@@ -81,14 +81,14 @@ export function DatePickerWithSVG({
 
   // Настройка локали для названий дней недели. В стандартном виде - с маленькой буквы
   const customLocale = {
-    ...ru,
+    ...enUS,
     localize: {
-      ...ru.localize,
+      ...enUS.localize,
       day: (index: number) => ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'][index]
     }
   };
 
-  registerLocale('ru', customLocale);
+  registerLocale('enUS', customLocale);
 
   // Названия месяцев для селектора в header
   const MONTHS = [
@@ -117,14 +117,14 @@ export function DatePickerWithSVG({
     <div
       style={{
         display: 'flex',
-        padding: '16px 32px',
+        padding: '13px 20px 0',
         justifyContent: 'center',
         backgroundColor: 'transparent',
         borderRadius: '12px'
       }}
     >
       {/* выбор месяца */}
-      <label>
+      <label className={styles.react_datepicker_header_select_label}>
         <Select
           defaultValue={{
             value: MONTHS[getMonth(date)],
@@ -141,7 +141,7 @@ export function DatePickerWithSVG({
             control: (baseStyles) => ({
               ...baseStyles,
               ...selectStyles.control(baseStyles),
-              minWidth: '105px'
+              minWidth: '80px'
             })
           }}
         />
@@ -168,7 +168,7 @@ export function DatePickerWithSVG({
             control: (baseStyles) => ({
               ...baseStyles,
               ...selectStyles.control(baseStyles),
-              minWidth: '85px'
+              minWidth: '61px'
             })
           }}
         />
@@ -205,7 +205,7 @@ export function DatePickerWithSVG({
       {label}
       <DatePicker
         ref={calRef}
-        locale={'ru'}
+        locale={'enUS'}
         // доп классы для стилей
         className={styles.react_datepicker_custom_input}
         wrapperClassName={styles.react_datepicker_custom_wrapper}

@@ -1,0 +1,58 @@
+.checkbox {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  cursor: pointer;
+}
+
+.content {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: #f0f2ee;
+  flex-shrink: 0;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+.icon path {
+  fill: #000000;
+  stroke: #000000;
+}
+
+.checked .icon path {
+  fill: #abd27a;
+  stroke: #abd27a;
+}
+
+.label {
+  font-size: 14px;
+  color: #253017;
+}
+
+.arrow {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  color: #253017;
+}

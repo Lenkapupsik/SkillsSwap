@@ -40,19 +40,27 @@ const selectStyles: StylesConfig<SelectOption, boolean> = {
   minHeight: '48px',
   padding: '12px 20px',
   border: '1px solid var(--caption-color, #69735d)',
-  borderBottomColor: state.menuIsOpen
-    ? 'var(--border-color, #e4e8df)'
-    : 'var(--caption-color, #69735d)',
-  borderRadius: state.menuIsOpen ? '12px' : '12',
+  borderRadius: state.menuIsOpen ? '12px 12px 0 0' : '12px',
   backgroundColor: 'var(--bg-color, #f9faf7)',
   boxShadow: 'none',
-  
+  cursor: 'pointer',
+
+  ...(state.menuIsOpen && {
+    borderBottomColor: 'var(--border-color, #e4e8df)',
+    borderBottomLeftRadius: '12px',
+    borderBottomRightRadius: '12px'
+  }),
+
   '&:hover': {
     border: '1px solid var(--caption-color, #69735d)',
-    borderBottomColor: state.menuIsOpen
-      ? 'var(--border-color, #e4e8df)'
-      : 'var(--caption-color, #69735d)'
-      
+
+    ...(state.menuIsOpen && {
+      borderBottomColor: 'var(--border-color, #e4e8df)',
+      borderBottomLeftRadius: '12px',
+      borderBottomRightRadius: '12px'
+    }),
+
+    boxShadow: 'none'
   }
 }),
 
@@ -299,7 +307,6 @@ export function Select({
         isMulti={isMulti}
         isSearchable={isSearchable}
         isClearable={false}
-        menuIsOpen
         name={name}
         inputValue={isSearchable ? inputValue : undefined}
         onInputChange={(newValue, actionMeta) => {

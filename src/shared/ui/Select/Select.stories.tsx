@@ -70,7 +70,7 @@ export const Multi: Story = {
   }
 };
 
-export const WithInput: Story = {
+export const WithSearch: Story = {
   render: () => {
     const [value, setValue] = useState<string | string[] | null>(null);
 
@@ -78,11 +78,11 @@ export const WithInput: Story = {
       <div style={{ '--select-width': '436px' } as CSSProperties}>
         <Select
           label='Город'
-          placeholder='Введите город'
+          placeholder='Не указан'
           value={value}
           onChange={setValue}
           options={cityOptions}
-          withInput
+          isSearchable
         />
       </div>
     );

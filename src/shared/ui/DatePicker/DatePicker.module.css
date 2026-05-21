@@ -72,6 +72,7 @@
   border-top-left-radius: 12px;
   border-top-right-radius: 12px;
   background-color: var(--accent-bg-color, #ffffff);
+  border-bottom: none;
 }
 
 /* и это хедер */

@@ -54,19 +54,17 @@ const CheckboxPartial = ({ className }: { className?: string }) => (
   </svg>
 );
 
-const ArrowUpIcon = ({ className }: { className?: string }) => (
+const ArrowUpIcon = () => (
   <svg
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    className={className}
+    width="16"
+    height="8"
+    fill="none"
     aria-hidden="true"
   >
     <path
-      d="M12 8.295L6 14.295L7.41 15.705L12 11.125L16.59 15.705L18 14.295L12 8.295Z"
       fill="currentColor"
+      d="M15.31 7.933a.69.69 0 0 1-.49-.203L8.804 1.712a1.136 1.136 0 0 0-1.606 0L1.179 7.73a.696.696 0 0 1-.978 0 .696.696 0 0 1 0-.978L6.219.734a2.53 2.53 0 0 1 3.562 0L15.8 6.752a.696.696 0 0 1 0 .978.73.73 0 0 1-.489.203"
     />
   </svg>
 );
@@ -114,7 +112,7 @@ export function Checkbox({
 
       {showRightArrow && (
         <span className={styles.arrow} aria-hidden="true">
-          <ArrowUpIcon className={styles.arrowIcon} />
+          <ArrowUpIcon />
         </span>
       )}
     </label>

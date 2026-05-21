@@ -54,11 +54,5 @@
   margin-left: auto;
   display: flex;
   align-items: center;
-}
-
-.arrowIcon {
-  width: 24px;
-  height: 24px;
   color: #253017;
-  pointer-events: none;
 }

@@ -36,24 +36,24 @@ type SelectProps = {
 
 const selectStyles: StylesConfig<SelectOption, boolean> = {
   control: (base, state) => ({
-  ...base,
-  minHeight: '48px',
-  padding: '12px 20px',
-  border: 'none',
-  borderBottom: state.menuIsOpen ? '1px solid var(--border-color, #e4e8df)' : 'none',
-  borderRadius: '12px',
-  backgroundColor: 'var(--bg-color, #f9faf7)',
-  boxShadow: 'none',
-  outline: 'none',
-  cursor: 'pointer',
-  transition: 'none',
-  '&:hover': {
+    ...base,
+    minHeight: '48px',
+    padding: '12px 20px',
     border: 'none',
     borderBottom: state.menuIsOpen ? '1px solid var(--border-color, #e4e8df)' : 'none',
+    borderRadius: '12px',
+    backgroundColor: 'var(--bg-color, #f9faf7)',
     boxShadow: 'none',
     outline: 'none',
-  },
-}),
+    cursor: 'pointer',
+    transition: 'none',
+    '&:hover': {
+      border: 'none',
+      borderBottom: state.menuIsOpen ? '1px solid var(--border-color, #e4e8df)' : 'none',
+      boxShadow: 'none',
+      outline: 'none',
+    },
+  }),
 
   valueContainer: (base) => ({
     ...base,
@@ -64,14 +64,17 @@ const selectStyles: StylesConfig<SelectOption, boolean> = {
     padding: 0
   }),
 
-  placeholder: (base) => ({
-    ...base,
-    margin: 0,
-    color: 'var(--caption-color, #69735d)',
-    fontSize: '16px',
-    lineHeight: '24px',
-    letterSpacing: '0.02em'
-  }),
+  placeholder: (base, state) => ({
+  ...base,
+  margin: 0,
+  color: 'var(--caption-color, #69735d)',
+  fontSize: '16px',
+  lineHeight: '24px',
+  letterSpacing: '0.02em',
+  display: state.isFocused || state.selectProps.inputValue
+    ? 'none'
+    : 'block',
+}),
 
   singleValue: (base, state) => ({
     ...base,
@@ -128,7 +131,6 @@ const selectStyles: StylesConfig<SelectOption, boolean> = {
     boxShadow: 'none',
     position: 'relative',
     outline: 'none'
-    
   }),
 
   menuList: (base) => ({
@@ -155,7 +157,8 @@ const selectStyles: StylesConfig<SelectOption, boolean> = {
       : 'transparent',
     cursor: 'pointer',
     ':active': {
-      backgroundColor: 'var(--border-color, #e4e8df)'
+      ...base[':active'],
+      backgroundColor: 'var(--action-color, #508826)'
     }
   }),
 
@@ -302,9 +305,9 @@ export function Select({
           isDisabled={isDisabled}
           isMulti={isMulti}
           isSearchable={isSearchable}
-          isClearable={false}
+          isClearable={isSearchable}
           name={name}
-          inputValue={isSearchable ? inputValue : undefined}
+          inputValue={inputValue}
           onInputChange={(newValue, actionMeta) => {
             if (actionMeta.action === 'input-change') {
               setInputValue(newValue);

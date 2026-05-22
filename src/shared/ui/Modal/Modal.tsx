@@ -1,4 +1,6 @@
-import { type ReactNode, useRef } from 'react';
+import { type ReactNode, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
+import FocusLock from 'react-focus-lock';
 
 import clsx from 'clsx';
 
@@ -9,15 +11,12 @@ import { useOutsideClickClose } from '../../hooks/useOutsideClickClose';
 
 import { Overlay } from '../Overlay/Overlay';
 
-type ModalPosition =
-  | 'center'
-  | 'topRight'
-  | 'topLeft';
+type ModalPosition = 'center' | 'topRight' | 'topLeft';
 
 type ModalProps = {
   children: ReactNode;
   isOpen: boolean;
-  onClose?: () => void;
+  onClose: () => void;
 
   closeOnOverlay?: boolean;
   closeOnEsc?: boolean;
@@ -47,6 +46,18 @@ export function Modal({
 }: ModalProps) {
   const modalRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
+
   useEscClose({
     isOpen: isOpen && closeOnEsc,
     onClose
@@ -55,39 +66,32 @@ export function Modal({
   useOutsideClickClose({
     isOpen: isOpen && closeOnOverlay,
     rootRef: modalRef,
-    onClose,
-    onChange: () => {}
+    onClose
   });
 
   if (!isOpen) {
     return null;
   }
 
-  return (
+  return createPortal(
     <>
       {withOverlay && (
         <Overlay onClick={onClose} />
       )}
 
-      <div
-        className={clsx(
-          styles.wrapper,
-          styles[position],
-          className
-        )}
-      >
-        <div
-          ref={modalRef}
-          className={clsx(
-            styles.modal,
-            bordered && styles.bordered
-          )}
-        >
-          <div className={styles.content}>
-            {children}
+      <div className={clsx(styles.wrapper, styles[position], className)}>
+        <FocusLock returnFocus>
+          <div
+            ref={modalRef}
+            role='dialog'
+            aria-modal='true'
+            className={clsx(styles.modal, bordered && styles.bordered)}
+          >
+            <div className={styles.content}>{children}</div>
           </div>
-        </div>
+        </FocusLock>
       </div>
-    </>
+    </>,
+    document.body
   );
 }

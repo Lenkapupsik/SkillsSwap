@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 type UseOutsideClickClose = {
   isOpen: boolean;
-  onChange: (newValue: boolean) => void;
+  onChange?: (newValue: boolean) => void;
   onClose?: () => void;
   rootRef: React.RefObject<HTMLDivElement>;
 };
@@ -19,7 +19,7 @@ export const useOutsideClickClose = ({
         const { target } = event;
         if (target instanceof Node && !rootRef.current?.contains(target)) {
           onClose?.();
-          onChange(false);
+          onChange?.(false);
         }
       } else {
         return;

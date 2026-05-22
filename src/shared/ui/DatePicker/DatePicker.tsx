@@ -5,7 +5,7 @@ import DatePicker, {
 import 'react-datepicker/dist/react-datepicker.css';
 import styles from './DatePicker.module.css';
 import { enUS } from 'date-fns/locale';
-import { getYear, getMonth, isValid, parse } from 'date-fns';
+import { getYear, getMonth, isValid, parse, isFuture } from 'date-fns';
 import { range } from 'lodash';
 import { useRef, useState } from 'react';
 import { Button } from '../Button/Button';
@@ -214,7 +214,7 @@ export function DatePickerWithSVG({
           'dd.MM.yyyy',
           new Date()
         );
-        if (isValid(date)) {
+        if (isValid(date) && !isFuture(date)) {
           onChange(date);
         } else {
           setDateSelected(null);

@@ -21,6 +21,7 @@ export const Default: Story = {
           label='Дата рождения'
           selected={date}
           onChange={setDate}
+          errorMessage='Дата рождения не введена'
         />
         <br />
         <p>Дата рождения: {date ? date.toLocaleDateString() : 'Не выбрана'}</p>

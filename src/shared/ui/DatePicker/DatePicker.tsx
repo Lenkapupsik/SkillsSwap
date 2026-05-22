@@ -15,6 +15,7 @@ type DatePickerProps = {
   label: string;
   selected: Date | null;
   onChange: (date: Date) => void;
+  errorMessage?: string;
 };
 
 // Стили для селектора в header
@@ -80,13 +81,16 @@ const CustomDropdownIndicator = (props) => {
   );
 };
 
+// Основной компонент
 export function DatePickerWithSVG({
   label,
   selected,
-  onChange
+  onChange,
+  errorMessage
 }: DatePickerProps) {
   const [dateSelected, setDateSelected] = useState(selected ? selected : null);
-  const calRef = useRef(null);
+  const [error, setError] = useState<boolean>(false);
+  const calRef = useRef<DatePicker | null>(null);
 
   // Настройка локали для названий дней недели. В стандартном виде - с маленькой буквы
   const customLocale = {
@@ -188,21 +192,24 @@ export function DatePickerWithSVG({
   // поведение кнопки "Выбрать"
   function handleSubmit(e: React.MouseEvent<HTMLButtonElement, MouseEvent>) {
     e.preventDefault();
-    calRef.current.setOpen(false);
+    calRef.current?.setOpen(false);
     onChange(dateSelected);
+    setError(dateSelected ? false : true);
   }
 
+  // поведение кнопки "Очистить"
   function handleClear(e: React.MouseEvent<HTMLButtonElement, MouseEvent>) {
     e.preventDefault();
-    calRef.current.setOpen(false);
+    calRef.current?.setOpen(false);
     setDateSelected(null);
+    setError(dateSelected ? false : true);
   }
 
   const handleKeyDown = (event) => {
     if (event.key === 'Enter') {
-      if (calRef.current.state.inputValue) {
+      if (calRef.current?.state.inputValue) {
         const date = parse(
-          calRef.current.state.inputValue,
+          calRef.current?.state.inputValue,
           'dd.MM.yyyy',
           new Date()
         );
@@ -210,6 +217,7 @@ export function DatePickerWithSVG({
           onChange(date);
         } else {
           setDateSelected(null);
+          setError(dateSelected ? false : true);
         }
       }
     }
@@ -312,7 +320,7 @@ export function DatePickerWithSVG({
             variant='primary'
             onClick={(event) => {
               if (dateSelected) {
-                const date = calRef.current.state.preSelection;
+                const date = calRef.current?.state.preSelection;
                 if (isValid(date)) {
                   handleSubmit(event);
                 } else {
@@ -325,6 +333,12 @@ export function DatePickerWithSVG({
           </Button>
         </div>
       </DatePicker>
+
+      {errorMessage ? (
+        error ? (
+          <p className={styles.message_error}>{errorMessage}</p>
+        ) : null
+      ) : null}
     </label>
   );
 }

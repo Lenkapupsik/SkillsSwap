@@ -28,7 +28,6 @@ const categoryOptions = [
 ];
 
 const cityOptions = [
-  { value: 'not-specified', label: 'Не указан' },
   { value: 'saint-petersburg', label: 'Санкт-Петербург' },
   { value: 'samara', label: 'Самара' },
   { value: 'saratov', label: 'Саратов' },
@@ -46,6 +45,7 @@ export const Default: Story = {
         value={value}
         onChange={setValue}
         options={genderOptions}
+        errorMessage='Пол не выбран'
       />
     );
   }
@@ -64,6 +64,7 @@ export const Multi: Story = {
           onChange={setValue}
           options={categoryOptions}
           isMulti
+          errorMessage='Выберите хотя бы одну категорию'
         />
       </div>
     );
@@ -83,6 +84,7 @@ export const WithSearch: Story = {
           onChange={setValue}
           options={cityOptions}
           isSearchable
+          errorMessage='Город не выбран'
         />
       </div>
     );

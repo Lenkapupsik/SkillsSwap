@@ -192,6 +192,12 @@ export function DatePickerWithSVG({
     onChange(dateSelected);
   }
 
+  function handleClear(e: React.MouseEvent<HTMLButtonElement, MouseEvent>) {
+    e.preventDefault();
+    calRef.current.setOpen(false);
+    setDateSelected(null);
+  }
+
   const handleKeyDown = (event) => {
     if (event.key === 'Enter') {
       if (calRef.current.state.inputValue) {
@@ -232,6 +238,7 @@ export function DatePickerWithSVG({
         popperPlacement='bottom-start'
         showPopperArrow={false}
         showDisabledMonthNavigation
+        calendarStartDay={1}
         // настройка поведения программы
         maxDate={new Date()}
         selected={dateSelected}
@@ -296,8 +303,7 @@ export function DatePickerWithSVG({
           <Button
             variant='secondary'
             onClick={(event) => {
-              event.preventDefault();
-              setDateSelected(null);
+              handleClear(event);
             }}
           >
             Отменить

@@ -44,3 +44,9 @@
   background-color: transparent;
   cursor: pointer;
 }
+
+.errorMessage {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--error-color, #bf3920);
+}

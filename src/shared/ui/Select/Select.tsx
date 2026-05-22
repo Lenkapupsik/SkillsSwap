@@ -32,6 +32,7 @@ type SelectProps = {
   className?: string;
   classNamePrefix?: string;
   noOptionsMessage?: () => string;
+  errorMessage?: string; // ← новое поле
 };
 
 const selectStyles: StylesConfig<SelectOption, boolean> = {
@@ -65,16 +66,16 @@ const selectStyles: StylesConfig<SelectOption, boolean> = {
   }),
 
   placeholder: (base, state) => ({
-    ...base,
-    margin: 0,
-    color: 'var(--caption-color, #69735d)',
-    fontSize: '16px',
-    lineHeight: '24px',
-    letterSpacing: '0.02em',
-    display: state.isFocused || state.selectProps.inputValue
-      ? 'none'
-      : 'block',
-  }),
+  ...base,
+  margin: 0,
+  color: 'var(--caption-color, #69735d)',
+  fontSize: '16px',
+  lineHeight: '24px',
+  letterSpacing: '0.02em',
+  display: state.selectProps.isSearchable && (state.isFocused || state.selectProps.inputValue)
+    ? 'none'
+    : 'block',
+}),
 
   singleValue: (base, state) => ({
     ...base,
@@ -278,14 +279,17 @@ export function Select({
   name,
   className,
   classNamePrefix = 'react-select',
-  noOptionsMessage = () => 'Список опций отсутствует'
+  noOptionsMessage = () => 'Список опций отсутствует',
+  errorMessage
 }: SelectProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
+  const [hasInteracted, setHasInteracted] = useState(false); // ← показываем ошибку только после взаимодействия
 
   const selectedValue = getSelectValue(options, value, isMulti);
 
   const handleChange = (newValue: SingleValue<SelectOption> | MultiValue<SelectOption>) => {
+    setHasInteracted(true);
+
     if (isMulti) {
       onChange?.((newValue as MultiValue<SelectOption>).map((option) => option.value));
       return;
@@ -293,6 +297,13 @@ export function Select({
 
     onChange?.((newValue as SingleValue<SelectOption>)?.value ?? null);
   };
+
+  const handleMenuClose = () => {
+    setIsMenuOpen(false);
+    setHasInteracted(true); // ← считаем закрытие меню взаимодействием
+  };
+
+  const showError = errorMessage && hasInteracted && !value;
 
   return (
     <label className={clsx(styles.wrapper, className)}>
@@ -307,9 +318,8 @@ export function Select({
           isSearchable={isSearchable}
           isClearable={isSearchable}
           name={name}
-
           onMenuOpen={() => setIsMenuOpen(true)}
-          onMenuClose={() => setIsMenuOpen(false)}
+          onMenuClose={handleMenuClose}
           onChange={handleChange}
           options={options}
           placeholder={placeholder}
@@ -324,7 +334,6 @@ export function Select({
                 {...props}
                 showClearIcon={isSearchable && isMenuOpen}
                 onClear={() => {
-
                   onChange?.(null);
                 }}
               />
@@ -333,6 +342,10 @@ export function Select({
           }}
         />
       </div>
+
+      {showError && (
+        <p className={styles.errorMessage}>{errorMessage}</p>
+      )}
     </label>
   );
 }

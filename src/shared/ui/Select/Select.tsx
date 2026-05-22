@@ -32,7 +32,7 @@ type SelectProps = {
   className?: string;
   classNamePrefix?: string;
   noOptionsMessage?: () => string;
-  errorMessage?: string; // ← новое поле
+  errorMessage?: string;
 };
 
 const selectStyles: StylesConfig<SelectOption, boolean> = {
@@ -66,16 +66,16 @@ const selectStyles: StylesConfig<SelectOption, boolean> = {
   }),
 
   placeholder: (base, state) => ({
-  ...base,
-  margin: 0,
-  color: 'var(--caption-color, #69735d)',
-  fontSize: '16px',
-  lineHeight: '24px',
-  letterSpacing: '0.02em',
-  display: state.selectProps.isSearchable && (state.isFocused || state.selectProps.inputValue)
-    ? 'none'
-    : 'block',
-}),
+    ...base,
+    margin: 0,
+    color: 'var(--caption-color, #69735d)',
+    fontSize: '16px',
+    lineHeight: '24px',
+    letterSpacing: '0.02em',
+    display: state.selectProps.isSearchable && (state.isFocused || state.selectProps.inputValue)
+      ? 'none'
+      : 'block',
+  }),
 
   singleValue: (base, state) => ({
     ...base,
@@ -283,27 +283,24 @@ export function Select({
   errorMessage
 }: SelectProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [hasInteracted, setHasInteracted] = useState(false); // ← показываем ошибку только после взаимодействия
+  const [err, setErr] = useState(false); // ← показываем ошибку только после взаимодействия
 
   const selectedValue = getSelectValue(options, value, isMulti);
 
   const handleChange = (newValue: SingleValue<SelectOption> | MultiValue<SelectOption>) => {
-    setHasInteracted(true);
-
     if (isMulti) {
-      onChange?.((newValue as MultiValue<SelectOption>).map((option) => option.value));
+      const newValues = (newValue as MultiValue<SelectOption>).map(
+        (option) => option.value
+      );
+      setErr(newValues.length === 0);
+      onChange?.(newValues);
       return;
     }
 
-    onChange?.((newValue as SingleValue<SelectOption>)?.value ?? null);
+    const newVal = (newValue as SingleValue<SelectOption>)?.value ?? null;
+    setErr(newVal === null);
+    onChange?.(newVal);
   };
-
-  const handleMenuClose = () => {
-    setIsMenuOpen(false);
-    setHasInteracted(true); // ← считаем закрытие меню взаимодействием
-  };
-
-  const showError = errorMessage && hasInteracted && !value;
 
   return (
     <label className={clsx(styles.wrapper, className)}>
@@ -319,7 +316,7 @@ export function Select({
           isClearable={isSearchable}
           name={name}
           onMenuOpen={() => setIsMenuOpen(true)}
-          onMenuClose={handleMenuClose}
+          onMenuClose={() => setIsMenuOpen(false)}
           onChange={handleChange}
           options={options}
           placeholder={placeholder}
@@ -343,7 +340,7 @@ export function Select({
         />
       </div>
 
-      {showError && (
+      {errorMessage && err && (
         <p className={styles.errorMessage}>{errorMessage}</p>
       )}
     </label>

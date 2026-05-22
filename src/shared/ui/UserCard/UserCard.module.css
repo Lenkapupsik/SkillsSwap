@@ -1,0 +1,130 @@
+.card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #e4e8df;
+  transition: box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-sizing: border-box;
+  width: 324px;
+}
+
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Detailed версия */
+.detailed {
+  padding: 32px;
+  gap: 24px;
+}
+
+.header {
+  display: flex;
+  gap: 16px;
+  position: relative;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.userInfo {
+  flex: 1;
+  padding-top: 28px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #253017;
+  margin: 0 0 4px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.location {
+  font-size: 14px;
+  color: #69735d;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-wrap: break-word;
+}
+
+/* Описание для detailed версии */
+.description {
+  font-family: Roboto, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: #253017;
+  margin: 0;
+  padding: 0;
+}
+
+.favorite {
+  min-width: auto;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 0;
+  right: 0;
+  flex-shrink: 0;
+  background-color: transparent;
+  color: #69735d;
+}
+
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.skillRow {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.skillLabel {
+  color: #253017;
+  flex-shrink: 0;
+  font-family: Roboto, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+}
+
+.tags {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 100%;
+}
+
+/* Стили для тегов */
+.tags > * {
+  height: 32px;
+  border-radius: 20px;
+  padding: 8px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.detailsButton {
+  width: 100%;
+  justify-content: center;
+}

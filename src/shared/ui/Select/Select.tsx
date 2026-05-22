@@ -65,16 +65,16 @@ const selectStyles: StylesConfig<SelectOption, boolean> = {
   }),
 
   placeholder: (base, state) => ({
-  ...base,
-  margin: 0,
-  color: 'var(--caption-color, #69735d)',
-  fontSize: '16px',
-  lineHeight: '24px',
-  letterSpacing: '0.02em',
-  display: state.isFocused || state.selectProps.inputValue
-    ? 'none'
-    : 'block',
-}),
+    ...base,
+    margin: 0,
+    color: 'var(--caption-color, #69735d)',
+    fontSize: '16px',
+    lineHeight: '24px',
+    letterSpacing: '0.02em',
+    display: state.isFocused || state.selectProps.inputValue
+      ? 'none'
+      : 'block',
+  }),
 
   singleValue: (base, state) => ({
     ...base,
@@ -281,7 +281,7 @@ export function Select({
   noOptionsMessage = () => 'Список опций отсутствует'
 }: SelectProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [inputValue, setInputValue] = useState('');
+
 
   const selectedValue = getSelectValue(options, value, isMulti);
 
@@ -307,12 +307,7 @@ export function Select({
           isSearchable={isSearchable}
           isClearable={isSearchable}
           name={name}
-          inputValue={inputValue}
-          onInputChange={(newValue, actionMeta) => {
-            if (actionMeta.action === 'input-change') {
-              setInputValue(newValue);
-            }
-          }}
+
           onMenuOpen={() => setIsMenuOpen(true)}
           onMenuClose={() => setIsMenuOpen(false)}
           onChange={handleChange}
@@ -329,7 +324,7 @@ export function Select({
                 {...props}
                 showClearIcon={isSearchable && isMenuOpen}
                 onClear={() => {
-                  setInputValue('');
+
                   onChange?.(null);
                 }}
               />

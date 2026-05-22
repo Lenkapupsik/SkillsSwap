@@ -14,14 +14,15 @@ type Story = StoryObj<typeof DatePickerWithSVG>;
 
 export const Default: Story = {
   render: () => {
-    const [date, setDate] = useState<Date>(null);
+    const [date, setDate] = useState<Date | null>(null);
+    
     return (
       <>
         <DatePickerWithSVG
           label='Дата рождения'
           selected={date}
           onChange={setDate}
-          errorMessage='Дата рождения не введена'
+          errorMessage={'Дата рождения не введена'}
         />
         <br />
         <p>Дата рождения: {date ? date.toLocaleDateString() : 'Не выбрана'}</p>

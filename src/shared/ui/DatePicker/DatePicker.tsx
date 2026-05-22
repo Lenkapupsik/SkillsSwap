@@ -202,7 +202,8 @@ export function DatePickerWithSVG({
     e.preventDefault();
     calRef.current?.setOpen(false);
     setDateSelected(null);
-    setError(dateSelected ? false : true);
+    onChange(null);
+    setError(true);
   }
 
   const handleKeyDown = (event) => {
@@ -217,7 +218,7 @@ export function DatePickerWithSVG({
           onChange(date);
         } else {
           setDateSelected(null);
-          setError(dateSelected ? false : true);
+          setError(date ? false : true);
         }
       }
     }

@@ -11,12 +11,17 @@
 }
 
 .message {
+  color: var(--main-font-color, #253017);
   font-size: 12px;
   line-height: 16px;
 }
 
 .errorMessage {
   color: var(--error-color, #bf3920);
+}
+
+.successMessage {
+  color: var(--action-color, #508826);
 }
 
 .field {
@@ -26,11 +31,9 @@
   min-height: 48px;
   border: 1px solid var(--caption-color, #69735d);
   border-radius: 12px;
-  padding: 12px 12px;
-  background-color: #FFFFFF;
+  padding: 12px;
+  background-color: #ffffff;
 }
-
-
 
 .borderless {
   border: none;
@@ -47,7 +50,7 @@
   font-size: 16px;
   line-height: 24px;
   letter-spacing: 0.02em;
-  
+  background: transparent;
   caret-color: var(--action-color, #508826);
 }
 
@@ -62,9 +65,19 @@
   flex-shrink: 0;
   justify-content: center;
   align-items: center;
-  color:#69735D;
+  color: var(--caption-color, #69735d);
   line-height: 0;
   background: transparent;
+}
+
+.field .leftIcon{
+  color: var(--caption-color, #69735d);
+}
+
+.iconButton {
+  border: none;
+  padding: 0;
+  cursor: pointer;
 }
 
 .leftIcon svg,
@@ -74,12 +87,6 @@
   flex-shrink: 0;
   width: 24px;
   height: 24px;
-  background: transparent;
-}
-
-.leftIcon svg,
-.leftIcon svg path {
-  fill: #69735D ;
 }
 
 .error {

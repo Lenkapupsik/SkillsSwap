@@ -26,7 +26,8 @@ type ModalProps = {
   position?: ModalPosition;
   bordered?: boolean;
 
-  className?: string;
+  wrapperClassName?: string;
+  modalClassName?: string;
 };
 
 export function Modal({
@@ -42,7 +43,8 @@ export function Modal({
   position = 'center',
   bordered = true,
 
-  className
+  wrapperClassName,
+  modalClassName,
 }: ModalProps) {
   const modalRef = useRef<HTMLDivElement>(null);
 
@@ -79,13 +81,13 @@ export function Modal({
         <Overlay onClick={onClose} />
       )}
 
-      <div className={clsx(styles.wrapper, styles[position], className)}>
+      <div className={clsx(styles.wrapper, styles[position], wrapperClassName)}>
         <FocusLock returnFocus>
           <div
             ref={modalRef}
             role='dialog'
             aria-modal='true'
-            className={clsx(styles.modal, bordered && styles.bordered)}
+            className={clsx(styles.modal, bordered && styles.bordered, modalClassName)}
           >
             <div className={styles.content}>{children}</div>
           </div>

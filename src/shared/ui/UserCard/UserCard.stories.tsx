@@ -1,4 +1,3 @@
-// src/shared/ui/UserCard/UserCard.stories.tsx
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { UserCard } from './UserCard';
 
@@ -14,78 +13,75 @@ const meta: Meta<typeof UserCard> = {
 export default meta;
 type Story = StoryObj<typeof UserCard>;
 
-// 1. Компактная версия
+const mockUser = {
+  id: 1,
+  name: 'Иван',
+  gender: 'Мужской',
+  birthdate: '14.05.1992',
+  townId: 1,
+  avatar: '/db/avatars/avatar-man-12.jpg',
+  description: 'Привет! Люблю ритм, кофе по утрам и людей, которые не боятся пробовать новое',
+};
+
 export const Compact: Story = {
   args: {
-    name: 'Иван',
+    user: mockUser,
     city: 'Санкт-Петербург',
-    age: 34,
-    avatarSrc: '/db/avatars/avatar-man-12.jpg',
-    teachSkills: [{ name: 'Игра на барабанах', category: 'Творчество и искусство' }],
+    teachSkill: { id: 1, name: 'Игра на барабанах', category: 'art' },
     learnSkills: [
-      { name: 'Тайм менеджмент', category: 'Бизнес и карьера' },
-      { name: 'Медитация', category: 'Здоровье и лайфстайл' },
+      { id: 2, name: 'Тайм менеджмент', category: 'business' },
+      { id: 3, name: 'Медитация', category: 'health' },
     ],
     isFavorite: false,
-    onFavorite: () => console.log('Избранное'),
-    onDetails: () => console.log('Подробнее'),
+    onFavorite: (id) => console.log('Избранное', id),
+    onDetails: (id) => console.log('Подробнее', id),
     variant: 'compact',
   },
 };
 
-// 2. Компактная версия с нажатым сердцем
 export const CompactWithFavorite: Story = {
   args: {
-    name: 'Иван',
+    user: mockUser,
     city: 'Санкт-Петербург',
-    age: 34,
-    avatarSrc: '/db/avatars/avatar-man-12.jpg',
-    teachSkills: [{ name: 'Игра на барабанах', category: 'Творчество и искусство' }],
+    teachSkill: { id: 1, name: 'Игра на барабанах', category: 'art' },
     learnSkills: [
-      { name: 'Тайм менеджмент', category: 'Бизнес и карьера' },
-      { name: 'Медитация', category: 'Здоровье и лайфстайл' },
+      { id: 2, name: 'Тайм менеджмент', category: 'business' },
+      { id: 3, name: 'Медитация', category: 'health' },
     ],
     isFavorite: true,
-    onFavorite: () => console.log('Избранное'),
-    onDetails: () => console.log('Подробнее'),
+    onFavorite: (id) => console.log('Избранное', id),
+    onDetails: (id) => console.log('Подробнее', id),
     variant: 'compact',
   },
 };
 
-// 3. Компактная версия со счетчиком
 export const CompactWithCounter: Story = {
   args: {
-    name: 'Анна',
+    user: { ...mockUser, name: 'Анна', birthdate: '02.11.1998', avatar: '/db/avatars/avatar-women-1.jpg' },
     city: 'Москва',
-    age: 28,
-    avatarSrc: '/db/avatars/avatar-women-1.jpg',
-    teachSkills: [{ name: 'Английский язык', category: 'Иностранные языки' }],
+    teachSkill: { id: 4, name: 'Английский язык', category: 'languages' },
     learnSkills: [
-      { name: 'Йога', category: 'Здоровье и лайфстайл' },
-      { name: 'Медитация', category: 'Здоровье и лайфстайл' },
-      { name: 'Рисование', category: 'Творчество и искусство' },
-      { name: 'Танцы', category: 'Творчество и искусство' },
-      { name: 'Испанский', category: 'Иностранные языки' },
+      { id: 5, name: 'Игра на барабанах', category: 'art' },
+      { id: 6, name: 'Медитация', category: 'health' },
+      { id: 7, name: 'Рисование', category: 'art' },
+      { id: 8, name: 'Танцы', category: 'art' },
+      { id: 9, name: 'Испанский', category: 'languages' },
     ],
     isFavorite: false,
-    onFavorite: () => console.log('Избранное'),
-    onDetails: () => console.log('Подробнее'),
+    onFavorite: (id) => console.log('Избранное', id),
+    onDetails: (id) => console.log('Подробнее', id),
     variant: 'compact',
   },
 };
 
-// 4. Подробная версия
 export const Detailed: Story = {
   args: {
-    name: 'Иван',
+    user: mockUser,
     city: 'Санкт-Петербург',
-    age: 34,
-    avatarSrc: '/db/avatars/avatar-man-12.jpg',
-    description: 'Привет! Люблю ритм, кофе по утрам и людей, которые не боятся пробовать новое',
-    teachSkills: [{ name: 'Английский язык', category: 'Иностранные языки' }],
+    teachSkill: { id: 4, name: 'Английский язык', category: 'languages' },
     learnSkills: [
-      { name: 'Тайм менеджмент', category: 'Бизнес и карьера' },
-      { name: 'Медитация', category: 'Здоровье и лайфстайл' },
+      { id: 2, name: 'Тайм менеджмент', category: 'business' },
+      { id: 3, name: 'Медитация', category: 'health' },
     ],
     variant: 'detailed',
   },

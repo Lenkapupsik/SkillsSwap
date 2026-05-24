@@ -1,157 +1,166 @@
-// src/shared/ui/UserCard/UserCard.tsx
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import clsx from 'clsx';
+import { parse, differenceInYears, isValid } from 'date-fns';
 import { Avatar } from '../Avatar/Avatar';
 import { Tag } from '../Tag/Tag';
-import type { TCategories } from '../../lib/types';
 import { Button } from '../Button/Button';
+import { Toggle } from '../Toggle/Toggle';
+import type { TCategory, TUser, TUserSkill } from '../../lib/types';
 import styles from './UserCard.module.css';
 
-const HeartIcon = () => (
-  <svg
-    width='24'
-    height='24'
-    viewBox='0 0 24 24'
-    fill='none'
-    xmlns='http://www.w3.org/2000/svg'
-    aria-hidden='true'
-  >
-    <path
-      d='M12 21.35C11.69 21.35 11.38 21.3 11.08 21.2C7.2 19.9 1 14.7 1 8.5C1 5.4 3.4 3 6.5 3C8.2 3 9.8 3.8 11 5.1C12.2 3.8 13.8 3 15.5 3C18.6 3 21 5.4 21 8.5C21 14.7 14.8 19.9 10.92 21.2C10.62 21.3 10.31 21.35 12 21.35Z'
-      fill='none'
-      stroke='currentColor'
-      strokeWidth='2'
-    />
-  </svg>
-);
-
-const FilledHeartIcon = () => (
-  <svg
-    width='24'
-    height='24'
-    viewBox='0 0 24 24'
-    fill='#ABD27A'
-    xmlns='http://www.w3.org/2000/svg'
-    aria-hidden='true'
-  >
-    <path
-      d='M12 21.35C11.69 21.35 11.38 21.3 11.08 21.2C7.2 19.9 1 14.7 1 8.5C1 5.4 3.4 3 6.5 3C8.2 3 9.8 3.8 11 5.1C12.2 3.8 13.8 3 15.5 3C18.6 3 21 5.4 21 8.5C21 14.7 14.8 19.9 10.92 21.2C10.62 21.3 10.31 21.35 12 21.35Z'
-      fill='#ABD27A'
-    />
-  </svg>
-);
-
 export interface UserCardProps {
-  name: string;
+  user: Partial<TUser>;
+  /** Навык "Может научить" */
+  teachSkill?: Partial<TUserSkill>;
+  /** Навыки "Хочет научиться" */
+  learnSkills?: Partial<TUserSkill>[];
+  /** Город пользователя */
   city?: string;
-  age?: number;
-  avatarSrc?: string;
-  description?: string;
-  teachSkills?: Array<{ name: string; category: string }>;
-  learnSkills?: Array<{ name: string; category: string }>;
-  onFavorite?: () => void;
+  /** Обработчик добавления/удаления из избранного */
+  onFavorite?: (userId: number) => void;
+  /** В избранном или нет */
   isFavorite?: boolean;
-  onDetails?: () => void;
+  /** Обработчик клика "Подробнее" */
+  onDetails?: (userId: number) => void;
+  /** Дополнительный класс */
   className?: string;
+  /** Вариант отображения */
   variant?: 'compact' | 'detailed';
 }
 
+/** Безопасный расчет возраста через date-fns */
+function calculateAge(birthdate: string): number | null {
+  if (!birthdate) return null;
+
+  try {
+    const birthDate = parse(birthdate, 'dd.MM.yyyy', new Date());
+    
+    if (!isValid(birthDate)) {
+      console.warn(`Invalid birthdate: ${birthdate}`);
+      return null;
+    }
+
+    const age = differenceInYears(new Date(), birthDate);
+    
+    if (age < 0 || age > 150) {
+      console.warn(`Unreasonable age calculated: ${age} from birthdate: ${birthdate}`);
+      return null;
+    }
+
+    return age;
+  } catch (error) {
+    console.error(`Error calculating age from birthdate: ${birthdate}`, error);
+    return null;
+  }
+}
+
+/** Возвращает правильное склонение для слова "год" */
+function getAgeSuffix(age: number): string {
+  const lastDigit = age % 10;
+  const lastTwoDigits = age % 100;
+
+  if (lastTwoDigits >= 11 && lastTwoDigits <= 19) {
+    return 'лет';
+  }
+
+  if (lastDigit === 1) {
+    return 'год';
+  }
+
+  if (lastDigit >= 2 && lastDigit <= 4) {
+    return 'года';
+  }
+
+  return 'лет';
+}
+
 export function UserCard({
-  name,
-  city,
-  age,
-  avatarSrc,
-  description,
-  teachSkills = [],
+  user,
+  teachSkill,
   learnSkills = [],
+  city,
   onFavorite,
   isFavorite = false,
   onDetails,
   className = '',
   variant = 'compact',
 }: UserCardProps) {
-  const [expanded, setExpanded] = useState(false);
+  const [expandedLearnSkills, setExpandedLearnSkills] = useState(false);
 
-  const handleDetails = () => {
-    if (variant === 'detailed') return;
-    setExpanded(true);
-    onDetails?.();
-  };
-
-  if (expanded && variant === 'compact') {
-    return null;
-  }
-
-  const getTagVariant = (category: string): TCategories => {
-    const categoryMap: Record<string, TCategories> = {
-      'Бизнес и карьера': 'business',
-      'Иностранные языки': 'languages',
-      'Дом и уют': 'home',
-      'Творчество и искусство': 'art',
-      'Образование и развитие': 'education',
-      'Здоровье и лайфстайл': 'health',
-      business: 'business',
-      languages: 'languages',
-      home: 'home',
-      art: 'art',
-      education: 'education',
-      health: 'health',
-    };
-    return categoryMap[category] || 'other';
-  };
-
+  const age = useMemo(() => calculateAge(user.birthdate || ''), [user.birthdate]);
   const isDetailed = variant === 'detailed';
 
-  // Определяем максимальное количество тегов для отображения
-  const maxTeachTags = isDetailed ? teachSkills.length : 1;
-  const maxLearnTags = isDetailed ? learnSkills.length : 2;
+  const handleDetails = () => {
+    if (user.id && onDetails) {
+      onDetails(user.id);
+    }
+  };
+
+  const handleFavorite = () => {
+    if (user.id && onFavorite) {
+      onFavorite(user.id);
+    }
+  };
+
+  // Формируем строку с городом и возрастом
+  const locationText = [
+    city,
+    age !== null ? `${age} ${getAgeSuffix(age)}` : null
+  ]
+    .filter(Boolean)
+    .join(', ');
+
+  // Максимальное количество тегов в строке для компактного вида
+  const MAX_VISIBLE_TAGS = 2;
+
+  // Видимые теги и скрытые
+  const visibleLearnSkills = isDetailed
+    ? expandedLearnSkills
+      ? learnSkills
+      : learnSkills.slice(0, MAX_VISIBLE_TAGS)
+    : learnSkills.slice(0, MAX_VISIBLE_TAGS);
+
+  const hiddenLearnCount = learnSkills.length - MAX_VISIBLE_TAGS;
 
   return (
     <article className={clsx(styles.card, isDetailed && styles.detailed, className)}>
       <div className={styles.header}>
         <Avatar
-          src={avatarSrc}
+          src={user.avatar}
           size="large"
-          alt={name}
-          initials={name?.charAt(0)}
+          alt={user.name || ''}
+          initials={user.name?.charAt(0) || '?'}
         />
         <div className={styles.userInfo}>
-          <h3 className={styles.name}>{name}</h3>
-          <p className={styles.location}>{city}, {age} года</p>
+          <h3 className={styles.name}>{user.name}</h3>
+          {locationText && (
+            <p className={styles.location}>{locationText}</p>
+          )}
         </div>
-        {/* Сердечко только для compact версии */}
         {!isDetailed && onFavorite && (
-          <Button
-            variant="ghost"
+          <Toggle
+            variant="icon"
+            isToggled={isFavorite}
+            onClick={handleFavorite}
+            label="Избранное"
             className={styles.favorite}
-            onClick={onFavorite}
-            aria-label="Избранное"
-          >
-            {isFavorite ? <FilledHeartIcon /> : <HeartIcon />}
-          </Button>
+          />
         )}
       </div>
 
-      {/* Описание только в detailed версии */}
-      {isDetailed && description && (
-        <p className={styles.description}>{description}</p>
+      {isDetailed && user.description && (
+        <p className={styles.description}>{user.description}</p>
       )}
 
       <div className={styles.skills}>
-        {teachSkills.length > 0 && (
+        {teachSkill && (
           <div className={styles.skillRow}>
             <span className={styles.skillLabel}>Может научить:</span>
             <div className={styles.tags}>
-              {teachSkills.slice(0, maxTeachTags).map((skill, idx) => (
-                <Tag
-                  key={idx}
-                  label={skill.name}
-                  variant={getTagVariant(skill.category)}
-                />
-              ))}
-              {!isDetailed && teachSkills.length > maxTeachTags && (
-                <Tag label={`+${teachSkills.length - maxTeachTags}`} variant="other" />
-              )}
+              <Tag
+                label={teachSkill.name || ''}
+                variant={(teachSkill.category as TCategory) || 'other'}
+              />
             </div>
           </div>
         )}
@@ -160,22 +169,33 @@ export function UserCard({
           <div className={styles.skillRow}>
             <span className={styles.skillLabel}>Хочет научиться:</span>
             <div className={styles.tags}>
-              {learnSkills.slice(0, maxLearnTags).map((skill, idx) => (
+              {visibleLearnSkills.map((skill, idx) => (
                 <Tag
-                  key={idx}
-                  label={skill.name}
-                  variant={getTagVariant(skill.category)}
+                  key={skill.id || idx}
+                  label={skill.name || ''}
+                  variant={(skill.category as TCategory) || 'other'}
                 />
               ))}
-              {!isDetailed && learnSkills.length > maxLearnTags && (
-                <Tag label={`+${learnSkills.length - maxLearnTags}`} variant="other" />
+              {!isDetailed && hiddenLearnCount > 0 && (
+                <Tag
+                  label={`+${hiddenLearnCount}`}
+                  variant="other"
+                />
+              )}
+              {isDetailed && hiddenLearnCount > 0 && !expandedLearnSkills && (
+                <button
+                  className={styles.showMoreTags}
+                  onClick={() => setExpandedLearnSkills(true)}
+                  type="button"
+                >
+                  +{hiddenLearnCount}
+                </button>
               )}
             </div>
           </div>
         )}
       </div>
 
-      {/* Кнопка только для compact версии */}
       {!isDetailed && (
         <Button variant="primary" className={styles.detailsButton} onClick={handleDetails}>
           Подробнее

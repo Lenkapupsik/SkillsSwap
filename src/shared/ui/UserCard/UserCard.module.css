@@ -8,22 +8,26 @@
   flex-direction: column;
   gap: 20px;
   box-sizing: border-box;
-  width: 324px;
+  max-width: 324px;
+  min-width: 324px;
+  max-height: 368px;
 }
 
 .card:hover {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-/* Detailed версия */
 .detailed {
+  max-width: 324px;
+  min-width: 324px;
+  min-height: 444px;
   padding: 32px;
-  gap: 24px;
+  gap: 14px;
 }
 
 .header {
   display: flex;
-  gap: 16px;
+  gap: 14px;
   position: relative;
   align-items: flex-start;
   width: 100%;
@@ -33,53 +37,72 @@
   flex: 1;
   padding-top: 28px;
   min-width: 0;
-  overflow: hidden;
 }
 
 .name {
-  font-size: 18px;
-  font-weight: 600;
+  font-family: 'Jost', sans-serif;
+
   color: #253017;
   margin: 0 0 4px 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: -1.1%;
+  vertical-align: middle;
+
 }
 
 .location {
-  font-size: 14px;
+
   color: #69735d;
   margin: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  word-wrap: break-word;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 2%;
+  vertical-align: middle;
+
 }
 
-/* Описание для detailed версии */
 .description {
-  font-family: Roboto, sans-serif;
+  font-family: 'Roboto', sans-serif;
   font-weight: 400;
   font-size: 16px;
   line-height: 24px;
   color: #253017;
   margin: 0;
   padding: 0;
+  text-align: justify;
+  padding-top: 5px;
+  padding-right: 47px;
+  padding-bottom: 10px;
+  /* Ограничение тремя строками */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+
 }
 
 .favorite {
-  min-width: auto;
-  padding: 0;
-  width: 24px;
-  height: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   position: absolute;
   top: 0;
   right: 0;
-  flex-shrink: 0;
-  background-color: transparent;
-  color: #69735d;
+}
+
+.detailed .skills {
+  gap: 28px;
+}
+
+.detailed .skillRow {
+  gap: 12px;
 }
 
 .skills {
@@ -92,18 +115,24 @@
 .skillRow {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 6px;
   width: 100%;
 }
 
 .skillLabel {
   color: #253017;
   flex-shrink: 0;
-  font-family: Roboto, sans-serif;
-  font-weight: 500;
-  font-size: 16px;
+  font-family: 'Roboto', sans-serif;
+
   line-height: 24px;
   letter-spacing: 0.02em;
+
+  font-weight: 500;
+  font-style: Medium;
+  font-size: 16px;
+
+  vertical-align: middle;
+
 }
 
 .tags {
@@ -112,16 +141,28 @@
   flex-wrap: wrap;
   gap: 4px;
   width: 100%;
+  align-items: center;
 }
 
-/* Стили для тегов */
-.tags > * {
+.showMoreTags {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   height: 32px;
   border-radius: 20px;
   padding: 8px 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  line-height: 16px;
+  color: #253017;
+  background-color: #f2f4ef;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.showMoreTags:hover {
+  background-color: #e4e8df;
 }
 
 .detailsButton {

@@ -1,129 +1,87 @@
+// src/shared/ui/UserCard/UserCard.tsx
 import { useState, useMemo } from 'react';
 import clsx from 'clsx';
-import { parse, differenceInYears, isValid } from 'date-fns';
 import { Avatar } from '../Avatar/Avatar';
 import { Tag } from '../Tag/Tag';
 import { Button } from '../Button/Button';
 import { Toggle } from '../Toggle/Toggle';
 import type { TCategory, TUser, TUserSkill } from '../../lib/types';
+import { calculateAge, getAgeSuffix } from '../../lib/utils/age';
 import styles from './UserCard.module.css';
 
 export interface UserCardProps {
   user: Partial<TUser>;
-  /** Навык "Может научить" */
-  teachSkill?: Partial<TUserSkill>;
-  /** Навыки "Хочет научиться" */
-  learnSkills?: Partial<TUserSkill>[];
-  /** Город пользователя */
   city?: string;
-  /** Обработчик добавления/удаления из избранного */
-  onFavorite?: (userId: number) => void;
-  /** В избранном или нет */
+  teachSkill?: Partial<TUserSkill>;
+  learnSkills?: Partial<TUserSkill>[];
   isFavorite?: boolean;
-  /** Обработчик клика "Подробнее" */
+  onFavorite?: (userId: number) => void;
   onDetails?: (userId: number) => void;
-  /** Дополнительный класс */
   className?: string;
-  /** Вариант отображения */
   variant?: 'compact' | 'detailed';
+  /** Максимальное видимых тегов (0 или null = показать все) */
+  maxVisibleTags?: number | null;
 }
 
-/** Безопасный расчет возраста через date-fns */
-function calculateAge(birthdate: string): number | null {
-  if (!birthdate) return null;
 
-  try {
-    const birthDate = parse(birthdate, 'dd.MM.yyyy', new Date());
-    
-    if (!isValid(birthDate)) {
-      console.warn(`Invalid birthdate: ${birthdate}`);
-      return null;
-    }
+// Хелперы
 
-    const age = differenceInYears(new Date(), birthDate);
-    
-    if (age < 0 || age > 150) {
-      console.warn(`Unreasonable age calculated: ${age} from birthdate: ${birthdate}`);
-      return null;
-    }
 
-    return age;
-  } catch (error) {
-    console.error(`Error calculating age from birthdate: ${birthdate}`, error);
-    return null;
-  }
+function getVisibleSkills(
+  skills: Partial<TUserSkill>[],
+  max: number | null | undefined,
+  isExpanded: boolean,
+): Partial<TUserSkill>[] {
+  const showAll = max === 0 || max === null || max === undefined;
+  if (showAll || isExpanded) return skills;
+  return skills.slice(0, max);
 }
 
-/** Возвращает правильное склонение для слова "год" */
-function getAgeSuffix(age: number): string {
-  const lastDigit = age % 10;
-  const lastTwoDigits = age % 100;
-
-  if (lastTwoDigits >= 11 && lastTwoDigits <= 19) {
-    return 'лет';
-  }
-
-  if (lastDigit === 1) {
-    return 'год';
-  }
-
-  if (lastDigit >= 2 && lastDigit <= 4) {
-    return 'года';
-  }
-
-  return 'лет';
+function getHiddenCount(
+  total: number,
+  max: number | null | undefined,
+): number {
+  const showAll = max === 0 || max === null || max === undefined;
+  return showAll ? 0 : total - max;
 }
+
+
+// Компонент
 
 export function UserCard({
   user,
+  city,
   teachSkill,
   learnSkills = [],
-  city,
-  onFavorite,
   isFavorite = false,
+  onFavorite,
   onDetails,
   className = '',
   variant = 'compact',
+  maxVisibleTags = 2,
 }: UserCardProps) {
   const [expandedLearnSkills, setExpandedLearnSkills] = useState(false);
-
   const age = useMemo(() => calculateAge(user.birthdate || ''), [user.birthdate]);
   const isDetailed = variant === 'detailed';
 
-  const handleDetails = () => {
-    if (user.id && onDetails) {
-      onDetails(user.id);
-    }
-  };
-
-  const handleFavorite = () => {
-    if (user.id && onFavorite) {
-      onFavorite(user.id);
-    }
-  };
-
-  // Формируем строку с городом и возрастом
-  const locationText = [
-    city,
-    age !== null ? `${age} ${getAgeSuffix(age)}` : null
-  ]
+  const locationText = [city, age !== null ? `${age} ${getAgeSuffix(age)}` : null]
     .filter(Boolean)
     .join(', ');
 
-  // Максимальное количество тегов в строке для компактного вида
-  const MAX_VISIBLE_TAGS = 2;
+  const handleFavorite = () => {
+    if (user.id && onFavorite) onFavorite(user.id);
+  };
 
-  // Видимые теги и скрытые
-  const visibleLearnSkills = isDetailed
-    ? expandedLearnSkills
-      ? learnSkills
-      : learnSkills.slice(0, MAX_VISIBLE_TAGS)
-    : learnSkills.slice(0, MAX_VISIBLE_TAGS);
+  const handleDetails = () => {
+    if (user.id && onDetails) onDetails(user.id);
+  };
 
-  const hiddenLearnCount = learnSkills.length - MAX_VISIBLE_TAGS;
+  const visibleLearnSkills = getVisibleSkills(learnSkills, maxVisibleTags, expandedLearnSkills);
+  const hiddenLearnCount = getHiddenCount(learnSkills.length, maxVisibleTags);
 
   return (
     <article className={clsx(styles.card, isDetailed && styles.detailed, className)}>
+      {/* Header */}
       <div className={styles.header}>
         <Avatar
           src={user.avatar}
@@ -133,9 +91,7 @@ export function UserCard({
         />
         <div className={styles.userInfo}>
           <h3 className={styles.name}>{user.name}</h3>
-          {locationText && (
-            <p className={styles.location}>{locationText}</p>
-          )}
+          {locationText && <p className={styles.location}>{locationText}</p>}
         </div>
         {!isDetailed && onFavorite && (
           <Toggle
@@ -148,10 +104,12 @@ export function UserCard({
         )}
       </div>
 
+      {/* Description */}
       {isDetailed && user.description && (
         <p className={styles.description}>{user.description}</p>
       )}
 
+      {/* Skills */}
       <div className={styles.skills}>
         {teachSkill && (
           <div className={styles.skillRow}>
@@ -168,7 +126,7 @@ export function UserCard({
         {learnSkills.length > 0 && (
           <div className={styles.skillRow}>
             <span className={styles.skillLabel}>Хочет научиться:</span>
-            <div className={styles.tags}>
+            <div className={clsx(styles.tags, expandedLearnSkills && styles.tagsExpanded)}>
               {visibleLearnSkills.map((skill, idx) => (
                 <Tag
                   key={skill.id || idx}
@@ -176,17 +134,11 @@ export function UserCard({
                   variant={(skill.category as TCategory) || 'other'}
                 />
               ))}
-              {!isDetailed && hiddenLearnCount > 0 && (
-                <Tag
-                  label={`+${hiddenLearnCount}`}
-                  variant="other"
-                />
-              )}
-              {isDetailed && hiddenLearnCount > 0 && !expandedLearnSkills && (
+              {hiddenLearnCount > 0 && !expandedLearnSkills && (
                 <button
-                  className={styles.showMoreTags}
-                  onClick={() => setExpandedLearnSkills(true)}
                   type="button"
+                  className={styles.expandTagsBtn}
+                  onClick={() => setExpandedLearnSkills(true)}
                 >
                   +{hiddenLearnCount}
                 </button>
@@ -196,6 +148,7 @@ export function UserCard({
         )}
       </div>
 
+      {/* Details button */}
       {!isDetailed && (
         <Button variant="primary" className={styles.detailsButton} onClick={handleDetails}>
           Подробнее

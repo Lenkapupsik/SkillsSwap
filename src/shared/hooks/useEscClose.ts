@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 type UseEscCloseProps = {
   isOpen: boolean;
-  onClose?: () => void;
+  onClose: () => void;
 };
 
 export const useEscClose = ({
@@ -16,7 +16,7 @@ export const useEscClose = ({
 
     const handleEsc = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        onClose?.();
+        onClose();
       }
     };
 

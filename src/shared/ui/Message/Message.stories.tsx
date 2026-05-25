@@ -10,7 +10,7 @@ const unreadMessage: ProfileMessage = {
   senderId: 'user-1',
   recipientId: 'user-2',
   status: 'unread',
-  type: 'accepted',
+  title: 'Николай принял ваш обмен',
   message: 'Перейдите в профиль, чтобы обсудить детали',
   createdAt: new Date()
 };
@@ -20,7 +20,7 @@ const readMessage: ProfileMessage = {
   senderId: 'user-3',
   recipientId: 'user-2',
   status: 'read',
-  type: 'offered',
+  title: 'Олег предлагает вам обмен',
   message: 'Примите обмен, чтобы обсудить детали',
   createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000)
 };
@@ -31,7 +31,6 @@ const meta = {
   tags: ['autodocs'],
   args: {
     message: unreadMessage,
-    title: 'Николай принял ваш обмен',
     buttonText: 'Перейти',
     onButtonClick: handleButtonClick
   }
@@ -46,7 +45,6 @@ export const Unread: Story = {};
 export const Read: Story = {
   args: {
     message: readMessage,
-    title: 'Олег предлагает вам обмен',
     onButtonClick: undefined
   }
 };

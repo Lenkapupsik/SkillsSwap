@@ -25,8 +25,7 @@ const DefaultIcon = () => (
 );
 
 export type MessageProps = {
-  message: Pick<ProfileMessage, 'status' | 'type' | 'message' | 'createdAt'>;
-  title: string;
+  message: Pick<ProfileMessage, 'status' | 'title' | 'message' | 'createdAt'>;
   buttonText?: string;
   icon?: ReactNode;
   className?: string;
@@ -35,7 +34,6 @@ export type MessageProps = {
 
 export function Message({
   message,
-  title,
   buttonText = 'Перейти',
   icon = <DefaultIcon />,
   className = '',
@@ -52,7 +50,7 @@ export function Message({
 
       <div className={styles.content}>
         <div className={styles.header}>
-          <h3 className={styles.title}>{title}</h3>
+          <h3 className={styles.title}>{message.title}</h3>
           <span className={styles.date}>{date}</span>
         </div>
 

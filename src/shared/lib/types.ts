@@ -9,14 +9,12 @@ export type TCategories =
 
 export type MessageStatus = 'read' | 'unread';
 
-export type MessageType = 'offered' | 'accepted';
-
 export type ProfileMessage = {
   id: string;
   senderId: string;
   recipientId: string;
   status: MessageStatus;
-  type: MessageType;
+  title: string;
   message: string;
   createdAt: Date;
 };

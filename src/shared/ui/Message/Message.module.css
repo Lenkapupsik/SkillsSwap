@@ -1,0 +1,53 @@
+.message {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+}
+
+.icon svg {
+  display: block;
+  width: 38px;
+  height: 38px;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.title {
+  margin: 0;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+}
+
+.date {
+  flex-shrink: 0;
+  color: var(--caption-color);
+  line-height: 24px;
+  letter-spacing: 0.02em;
+}
+
+.text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+}
+
+.button {
+  margin-top: 16px;
+}

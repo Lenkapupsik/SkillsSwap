@@ -5,33 +5,40 @@ import { Avatar } from '../Avatar/Avatar';
 import { Tag } from '../Tag/Tag';
 import { Button } from '../Button/Button';
 import { Toggle } from '../Toggle/Toggle';
-import type { TCategory, TUser, TUserSkill } from '../../lib/types';
+import type { TUser, TSkill, TSubcategory } from '../../lib/types';
 import { calculateAge, getAgeSuffix } from '../../lib/utils/age';
 import styles from './UserCard.module.css';
 
 export interface UserCardProps {
+  /** Пользователь */
   user: Partial<TUser>;
+  /** Город */
   city?: string;
-  teachSkill?: Partial<TUserSkill>;
-  learnSkills?: Partial<TUserSkill>[];
+  /** Навык "Может научить" */
+  teachSkill?: TSkill;
+  /** Подкатегории "Хочет научиться" */
+  learnSkills?: TSubcategory[];
+  /** В избранном или нет */
   isFavorite?: boolean;
+  /** Обработчик клика на сердечко */
   onFavorite?: (userId: number) => void;
+  /** Обработчик клика "Подробнее" */
   onDetails?: (userId: number) => void;
+  /** Дополнительный класс */
   className?: string;
+  /** Вариант отображения */
   variant?: 'compact' | 'detailed';
   /** Максимальное видимых тегов (0 или null = показать все) */
   maxVisibleTags?: number | null;
 }
 
-
 // Хелперы
 
-
 function getVisibleSkills(
-  skills: Partial<TUserSkill>[],
+  skills: TSubcategory[],
   max: number | null | undefined,
   isExpanded: boolean,
-): Partial<TUserSkill>[] {
+): TSubcategory[] {
   const showAll = max === 0 || max === null || max === undefined;
   if (showAll || isExpanded) return skills;
   return skills.slice(0, max);
@@ -44,7 +51,6 @@ function getHiddenCount(
   const showAll = max === 0 || max === null || max === undefined;
   return showAll ? 0 : total - max;
 }
-
 
 // Компонент
 
@@ -116,8 +122,8 @@ export function UserCard({
             <span className={styles.skillLabel}>Может научить:</span>
             <div className={styles.tags}>
               <Tag
-                label={teachSkill.name || ''}
-                variant={(teachSkill.category as TCategory) || 'other'}
+                label={teachSkill.name}
+                variant="other"
               />
             </div>
           </div>
@@ -127,11 +133,11 @@ export function UserCard({
           <div className={styles.skillRow}>
             <span className={styles.skillLabel}>Хочет научиться:</span>
             <div className={clsx(styles.tags, expandedLearnSkills && styles.tagsExpanded)}>
-              {visibleLearnSkills.map((skill, idx) => (
+              {visibleLearnSkills.map((skill) => (
                 <Tag
-                  key={skill.id || idx}
-                  label={skill.name || ''}
-                  variant={(skill.category as TCategory) || 'other'}
+                  key={skill.id}
+                  label={skill.name}
+                  variant={skill.category}
                 />
               ))}
               {hiddenLearnCount > 0 && !expandedLearnSkills && (

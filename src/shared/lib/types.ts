@@ -1,8 +1,6 @@
-export type TCategories =
-  | 'languages'
-  | 'business'
-  | 'health'
-  | 'art'
-  | 'home'
-  | 'education'
-  | 'other';
+export type TCategory = {
+  id: number;
+  label: string;
+  name: string;
+  url: string;
+};

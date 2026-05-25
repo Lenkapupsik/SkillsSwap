@@ -13,8 +13,10 @@ type Story = StoryObj<typeof Tag>;
 
 export const Default: Story = {
   args: {
-    label: 'Английский язык',
-    variant: 'languages'
+    category: {
+      label: 'Английский язык',
+      name: 'languages',
+    }
   }
 };
 
@@ -28,13 +30,54 @@ export const AllVariants: Story = {
         alignItems: 'flex-start'
       }}
     >
-      <Tag label='Английский язык' variant='languages' />
-      <Tag label='Тайм менеджмент' variant='business' />
-      <Tag label='Медитация' variant='health' />
-      <Tag label='Бизнес-план' variant='art' />
-      <Tag label='Игра на барабанах' variant='education' />
-      <Tag label='Реставрация мебели' variant='home' />
-      <Tag label='+2' variant='other' />
+      <Tag
+        category={{
+          label: 'Английский язык',
+          name: 'languages',
+        }}
+      />
+
+      <Tag
+        category={{
+          label: 'Тайм менеджмент',
+          name: 'business',
+        }}
+      />
+
+      <Tag
+        category={{
+          label: 'Медитация',
+          name: 'health',
+        }}
+      />
+
+      <Tag
+        category={{
+          label: 'Бизнес-план',
+          name: 'art',
+        }}
+      />
+
+      <Tag
+        category={{
+          label: 'Игра на барабанах',
+          name: 'education',
+        }}
+      />
+
+      <Tag
+        category={{
+          label: 'Реставрация мебели',
+          name: 'home',
+        }}
+      />
+
+      <Tag
+        category={{
+          label: '+2',
+          name: 'other',
+        }}
+      />
     </div>
   )
 };

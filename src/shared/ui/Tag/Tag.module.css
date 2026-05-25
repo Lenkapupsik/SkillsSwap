@@ -10,32 +10,29 @@
   line-height: 16px;
   letter-spacing: 0.02em;
   max-height:32px;
+  background-color: var(--skill-other-color);
 }
 
 .languages {
-  background-color: #ebe5c5;
+  background-color: var(--skill-languages-color);
 }
 
 .business {
-  background-color: #e3f0f4;
+  background-color: var(--skill-business-color);
 }
 
 .health {
-  background-color: #e4f5e1;
+  background-color: var(--skill-health-color);
 }
 
 .art {
-  background-color: #ede3f6;
+  background-color: var(--skill-art-color);
 }
 
 .home {
-  background-color: #f5e8e2;
+  background-color: var(--skill-home-color);
 }
 
 .education {
-  background-color: #f7e3f1;
-}
-
-.other {
-  background-color: #e8ecf6;
+  background-color: var(--skill-education-color);
 }

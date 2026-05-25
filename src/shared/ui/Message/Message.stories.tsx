@@ -1,25 +1,39 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import type { ProfileMessage } from '../../lib/types';
 import { Message } from './Message';
+
+const handleButtonClick = () => {};
+
+const unreadMessage: ProfileMessage = {
+  id: '1',
+  senderId: 'user-1',
+  recipientId: 'user-2',
+  status: 'unread',
+  type: 'accepted',
+  message: 'Перейдите в профиль, чтобы обсудить детали',
+  createdAt: new Date()
+};
+
+const readMessage: ProfileMessage = {
+  id: '2',
+  senderId: 'user-3',
+  recipientId: 'user-2',
+  status: 'read',
+  type: 'offered',
+  message: 'Примите обмен, чтобы обсудить детали',
+  createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000)
+};
 
 const meta = {
   title: 'shared/Message',
   component: Message,
   tags: ['autodocs'],
-  argTypes: {
-    date: {
-      control: 'text'
-    },
-    onButtonClick: {
-      action: 'button clicked'
-    }
-  },
   args: {
+    message: unreadMessage,
     title: 'Николай принял ваш обмен',
-    text: 'Перейдите в профиль, чтобы обсудить детали',
-    date: 'сегодня',
     buttonText: 'Перейти',
-    onButtonClick: () => {}
+    onButtonClick: handleButtonClick
   }
 } satisfies Meta<typeof Message>;
 
@@ -31,9 +45,8 @@ export const Unread: Story = {};
 
 export const Read: Story = {
   args: {
+    message: readMessage,
     title: 'Олег предлагает вам обмен',
-    text: 'Примите обмен, чтобы обсудить детали',
-    date: 'вчера',
     onButtonClick: undefined
   }
 };

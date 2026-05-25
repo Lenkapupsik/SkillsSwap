@@ -1,6 +1,8 @@
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
 
+import { formatMessageDate } from '../../lib/formatMessageDate';
+import type { ProfileMessage } from '../../lib/types';
 import { Button } from '../Button/Button';
 import styles from './Message.module.css';
 
@@ -23,9 +25,8 @@ const DefaultIcon = () => (
 );
 
 export type MessageProps = {
+  message: Pick<ProfileMessage, 'status' | 'type' | 'message' | 'createdAt'>;
   title: string;
-  text: string;
-  date: string;
   buttonText?: string;
   icon?: ReactNode;
   className?: string;
@@ -33,14 +34,16 @@ export type MessageProps = {
 };
 
 export function Message({
+  message,
   title,
-  text,
-  date,
   buttonText = 'Перейти',
   icon = <DefaultIcon />,
   className = '',
   onButtonClick
 }: MessageProps) {
+  const date = formatMessageDate(message.createdAt);
+  const hasButton = message.status === 'unread' && onButtonClick;
+
   return (
     <article className={clsx(styles.message, className)}>
       <div className={styles.icon} aria-hidden='true'>
@@ -53,9 +56,9 @@ export function Message({
           <span className={styles.date}>{date}</span>
         </div>
 
-        <p className={styles.text}>{text}</p>
+        <p className={styles.text}>{message.message}</p>
 
-        {onButtonClick && (
+        {hasButton && (
           <Button
             className={styles.button}
             variant='primary'

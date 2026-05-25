@@ -13,7 +13,7 @@ type Story = StoryObj<typeof Profile>
 export const Default: Story = {
   args: {
     name: 'Мария',
-    avatarUrl: 'https://i.pravatar.cc/',
+    avatarUrl: '/db/avatars/avatar-women-1.jpg',
     onNotificationClick: () => console.log('notification'),
     onFavouritesClick: () => console.log('favourites'),
     onProfileClick: () => console.log('profile'),

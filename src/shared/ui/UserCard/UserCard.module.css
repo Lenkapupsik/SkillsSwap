@@ -1,5 +1,5 @@
 .card {
-  background-color: #ffffff;
+  background-color: var(--accent-bg-color, #ffffff);
   border-radius: 12px;
   padding: 20px;
   transition: box-shadow 0.2s;
@@ -43,7 +43,7 @@
   font-family: 'Jost', sans-serif;
   font-size: 18px;
   font-weight: 600;
-  color: #253017;
+  color: var(--main-font-color, #253017);
   margin: 0 0 4px 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -52,13 +52,11 @@
 
 .credentials {
   font-size: 12px;
-  color: #253017;
+  color: var(--main-font-color, #253017);
   margin: 0;
   font-family: 'Roboto', sans-serif;
-font-weight: 400;
-line-height: 16px;
-
-
+  font-weight: 400;
+  line-height: 16px;
 }
 
 .description {
@@ -66,7 +64,7 @@ line-height: 16px;
   font-weight: 400;
   font-size: 16px;
   line-height: 24px;
-  color: #253017;
+  color: var(--main-font-color, #253017);
   padding-top: 5px;
   padding-right: 47px;
   margin: 0;
@@ -94,8 +92,6 @@ line-height: 16px;
   flex-shrink: 0;
 }
 
-
-
 .skillRow {
   display: flex;
   flex-direction: column;
@@ -104,7 +100,7 @@ line-height: 16px;
 }
 
 .skillLabel {
-  color: #253017;
+  color: var(--main-font-color, #253017);
   font-family: 'Roboto', sans-serif;
   font-weight: 500;
   font-size: 16px;
@@ -144,8 +140,8 @@ line-height: 16px;
   font-weight: 400;
   font-size: 12px;
   line-height: 16px;
-  color: #253017;
-  background-color: #E8ECF7;
+  color: var(--main-font-color, #253017);
+  background-color: var(--tag-additional-color, #e8ecf7);
   border: none;
   cursor: pointer;
   white-space: nowrap;
@@ -153,7 +149,7 @@ line-height: 16px;
 }
 
 .expandTagsBtn:hover {
-  background-color: #e4e8df;
+  background-color: var(--hover-color, #deebc5)
 }
 
 .detailsButton {
@@ -165,13 +161,13 @@ line-height: 16px;
 
 /*detailed*/
 
-.detailed .header{
-  gap:10px;
+.detailed .header {
+  gap: 10px;
 }
 
-.detailed .skillRow{
+.detailed .skillRow {
   gap: 12px;
 }
-.detailed .skills{
+.detailed .skills {
   gap: 26px;
 }

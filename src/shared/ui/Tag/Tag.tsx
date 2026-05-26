@@ -1,15 +1,27 @@
 import clsx from 'clsx';
 
-import type { TCategories } from '../../lib/types';
+import type { TSubcategory } from '../../lib/types';
 
 import styles from './Tag.module.css';
 
 type TagProps = {
-  label: string;
-  variant: TCategories;
+  category: Pick<TSubcategory, 'name' | 'category'>;
   className?: string;
 };
 
-export function Tag({ label, variant, className }: TagProps) {
-  return <span className={clsx(styles.tag, styles[variant], className)}>{label}</span>;
+export function Tag({
+  category,
+  className
+}: TagProps) {
+  return (
+    <span
+      className={clsx(
+        styles.tag,
+        styles[category.category.name],
+        className
+      )}
+    >
+      {category.name}
+    </span>
+  );
 }

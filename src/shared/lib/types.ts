@@ -30,7 +30,6 @@ export type TTown = {
 export type TSubcategory = {
   id: string;
   name: string;
-  label: string;
   category: TCategory;
 };
 
@@ -38,7 +37,6 @@ export type TSubcategory = {
 export type TSkill = {
   id: string;
   name: string;
-  label: string;
   description: string;
   subCategory: TSubcategory;
   images: string[];

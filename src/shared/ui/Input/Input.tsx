@@ -8,9 +8,34 @@ import {
 import clsx from 'clsx';
 import styles from './Input.module.css';
 
+const DefaultEyeIcon = () => (
+  <svg
+    width='24'
+    height='24'
+    viewBox='0 0 24 24'
+    fill='none'
+    xmlns='http://www.w3.org/2000/svg'
+    aria-hidden='true'
+  >
+    <path
+      d='M1 12C2.73 7.61 7 4.5 12 4.5C17 4.5 21.27 7.61 23 12C21.27 16.39 17 19.5 12 19.5C7 19.5 2.73 16.39 1 12Z'
+      stroke='currentColor'
+      strokeWidth='1.5'
+      strokeLinecap='round'
+      strokeLinejoin='round'
+    />
+    <path
+      d='M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z'
+      stroke='currentColor'
+      strokeWidth='1.5'
+      strokeLinecap='round'
+      strokeLinejoin='round'
+    />
+  </svg>
+);
+
 type InputStatus = 'default' | 'error' | 'success';
 type InputAppearance = 'default' | 'borderless';
-
 type InputProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
   'onChange' | 'value'
@@ -25,7 +50,7 @@ type InputProps = Omit<
   fieldClassName?: string;
   leftIcon?: ReactNode;
   rightIcon?: ReactNode;
-  rightButtonIcon?: ReactNode;
+  rightButtonIcon?: ReactNode | null;
   onRightButtonClick?: (event: MouseEvent<HTMLButtonElement>) => void;
   rightButtonAriaLabel?: string;
 };
@@ -53,12 +78,20 @@ export function Input({
   const inputId = id ?? generatedId;
   const messageId = message ? `${inputId}-message` : undefined;
 
-  const hasRightButton =
-    Boolean(rightButtonIcon) &&
-    Boolean(onRightButtonClick) &&
-    Boolean(rightButtonAriaLabel);
+  const resolvedRightButtonIcon =
+    rightButtonIcon === undefined ? (
+      type === 'password' ? (
+        <DefaultEyeIcon />
+      ) : null
+    ) : (
+      rightButtonIcon
+    );
+  const resolvedRightButtonAriaLabel =
+    rightButtonAriaLabel ??
+    (type === 'password' ? 'Показать пароль' : undefined);
 
-  const hasRightIcon = Boolean(rightIcon) && !hasRightButton;
+  const showRightButton =
+    resolvedRightButtonIcon !== null && Boolean(onRightButtonClick);
 
   return (
     <div className={clsx(styles.root, className)}>
@@ -92,17 +125,17 @@ export function Input({
           aria-invalid={status === 'error' || undefined}
           {...props}
         />
-        {hasRightButton ? (
+        {showRightButton ? (
           <button
             type='button'
             className={styles.iconButton}
             onClick={(event) => onRightButtonClick?.(event)}
-            aria-label={rightButtonAriaLabel}
+            aria-label={resolvedRightButtonAriaLabel}
           >
-            {rightButtonIcon}
+            {resolvedRightButtonIcon}
           </button>
         ) : null}
-        {hasRightIcon ? (
+        {!showRightButton && rightIcon ? (
           <span className={styles.rightIcon} aria-hidden='true'>
             {rightIcon}
           </span>

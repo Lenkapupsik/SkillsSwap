@@ -2,17 +2,20 @@ import { useEffect, useRef, useState } from 'react'
 import clsx from 'clsx'
 import styles from './Profile.module.css'
 
-const ThemeToggleIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M10.4255 20C10.2674 20 10.1092 20 9.95112 19.9907C4.74232 19.7582 0.389249 15.5632 0.0264936 10.4474C-0.289755 6.05715 2.24954 1.95522 6.34216 0.234459C7.50484 -0.249215 8.11874 0.122842 8.37918 0.392583C8.63962 0.653023 9.00237 1.25762 8.5187 2.36449C8.09083 3.35044 7.8769 4.4015 7.8862 5.48047C7.90481 9.601 11.3277 13.0983 15.5041 13.2658C16.1087 13.2937 16.704 13.2472 17.2806 13.1448C18.5084 12.9216 19.02 13.4146 19.2153 13.7308C19.4107 14.0471 19.6339 14.7261 18.8898 15.7306C16.9179 18.4281 13.7833 20 10.4255 20ZM1.41241 10.3451C1.72866 14.7726 5.50504 18.4002 10.0069 18.5955C13.0671 18.7443 15.9691 17.3491 17.755 14.9121C17.8945 14.7168 17.9597 14.5773 17.9876 14.5029C17.9038 14.4936 17.755 14.4843 17.5225 14.5308C16.8435 14.6517 16.1366 14.6982 15.439 14.6703C10.5278 14.475 6.50959 10.3544 6.48169 5.49907C6.48169 4.21547 6.73283 2.97838 7.2444 1.8157C7.33742 1.61107 7.35602 1.47155 7.36532 1.39714C7.28161 1.39714 7.13279 1.41574 6.89095 1.51806C3.3471 3.00629 1.15197 6.55943 1.41241 10.3451Z" fill="#253017"/>
-  </svg>
-)
-
 const NotificationsIcon = () => (
   <svg width="19" height="20" viewBox="0 0 19 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <path d="M0.778958 12.243C0.587258 13.4976 1.44316 14.3679 2.49076 14.8017C6.50746 16.4667 12.0965 16.4667 16.1132 14.8017C17.1608 14.3679 18.0167 13.4967 17.825 12.243C17.708 11.4717 17.1257 10.83 16.6946 10.2027C16.1303 9.3711 16.0745 8.4648 16.0736 7.5C16.0745 3.7722 13.0433 0.75 9.30196 0.75C5.56066 0.75 2.52946 3.7722 2.52946 7.5C2.52946 8.4648 2.47366 9.372 1.90846 10.2027C1.47826 10.83 0.896858 11.4717 0.778958 12.243Z" stroke="#253017" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
     <path d="M5.70117 16.0508C6.11337 17.6033 7.56957 18.7508 9.30117 18.7508C11.0337 18.7508 12.4881 17.6033 12.9012 16.0508" stroke="#253017" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
   </svg>
+)
+
+const NotificationsUnreadIcon = () => (
+  <svg width="26" height="26" viewBox="-2 -4 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M0.778958 12.243C0.587258 13.4976 1.44316 14.3679 2.49076 14.8017C6.50746 16.4667 12.0965 16.4667 16.1132 14.8017C17.1608 14.3679 18.0167 13.4967 17.825 12.243C17.708 11.4717 17.1257 10.83 16.6946 10.2027C16.1303 9.3711 16.0745 8.4648 16.0736 7.5C16.0745 3.7722 13.0433 0.75 9.30196 0.75C5.56066 0.75 2.52946 3.7722 2.52946 7.5C2.52946 8.4648 2.47366 9.372 1.90846 10.2027C1.47826 10.83 0.896858 11.4717 0.778958 12.243Z" stroke="#253017" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M5.70117 16.0508C6.11337 17.6033 7.56957 18.7508 9.30117 18.7508C11.0337 18.7508 12.4881 17.6033 12.9012 16.0508" stroke="#253017" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx="18" cy="6" r="6" fill="#E0796E"/>  
+  </svg>
+
 )
 
 const FavouritesIcon = () => (
@@ -32,7 +35,7 @@ const LogoutIcon = () => (
 interface ProfileProps {
   name: string
   avatarUrl?: string
-  onThemeClick?: () => void
+  hasUnreadNotifications?: boolean
   onNotificationClick?: () => void
   onFavouritesClick?: () => void
   onProfileClick?: () => void
@@ -43,7 +46,7 @@ interface ProfileProps {
 export const Profile = ({
   name,
   avatarUrl,
-  onThemeClick,
+  hasUnreadNotifications,
   onNotificationClick,
   onFavouritesClick,
   onProfileClick,
@@ -75,11 +78,14 @@ export const Profile = ({
     <div ref={containerRef} className={clsx(styles.profile, className)}>
 
       <div className={styles.icons}>
-        <button type="button" className={styles.iconButton} onClick={onThemeClick} aria-label="Переключить тему">
-          <ThemeToggleIcon />
-        </button>
-        <button type="button" className={styles.iconButton} onClick={onNotificationClick} aria-label="Уведомления">
-          <NotificationsIcon />
+        <button
+          type="button"
+          className={styles.iconButton}
+          onClick={onNotificationClick}
+          aria-label="Уведомления"
+          aria-pressed={hasUnreadNotifications}
+        >
+          {hasUnreadNotifications ? <NotificationsUnreadIcon /> : <NotificationsIcon />}
         </button>
         <button type="button" className={styles.iconButton} onClick={onFavouritesClick} aria-label="Избранное">
           <FavouritesIcon />

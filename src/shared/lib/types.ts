@@ -1,53 +1,60 @@
-/** Категории навыков */
-export type TCategory =
-  | 'business'
-  | 'languages'
-  | 'home'
-  | 'art'
-  | 'education'
-  | 'health'
-  | 'other';
+// Статус сообщения
+export type MessageStatus = 'read' | 'unread';
 
-/** Город */
-export interface TTown {
-  id: number;
+// Сообщение в профиле
+export type ProfileMessage = {
+  id: string;
+  senderId: string;
+  recipientId: string;
+  status: MessageStatus;
+  title: string;
+  message: string;
+  createdAt: Date;
+};
+
+// Категория скилла
+export type TCategory = {
+  id: string;
   name: string;
-}
+  label: string;
+  url: string;
+};
 
-/** Подкатегория */
-export interface TSubcategory {
-  id: number;
+// Город
+export type TTown = {
+  id: string;
   name: string;
-  categoryId: number;
-}
+};
 
-/** Навык (из skills.json) */
-export interface TSkill {
-  id: number;
-  name: string;
-  description: string;
-  subCategoryId: number;
-  images: string[];
-}
-
-/** Навык пользователя (связка с категорией для тегов) */
-export interface TUserSkill {
-  id: number;
+// Подкатегория скилла
+export type TSubcategory = {
+  id: string;
   name: string;
   category: TCategory;
-}
+};
 
-/** Пользователь */
+// Навык
+export type TSkill = {
+  id: string;
+  name: string;
+  description: string;
+  subCategory: TSubcategory;
+  images: string[];
+};
+
+// Пользователь
 export interface TUser {
-  id: number;
+  id: string;
   name: string;
   gender: string;
-  birthdate: string; // 'DD.MM.YYYY'
-  townId: number;
-  skillId: number; // основной навык (может научить)
-  subcategoriesId: number[]; // хочет научиться
-  createdAt: string;
+  birthdate: Date;
+  town: TTown;
+  skill: TSkill; // основной навык (может научить)
+  subcategories: TSubcategory[]; // хочет научиться
+  createdAt: Date;
   avatar: string;
   favorite: number[]; // id избранных пользователей
   description: string;
+  email: string;
+  password: string;
 }

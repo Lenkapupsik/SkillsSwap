@@ -1,29 +1,22 @@
-// src/shared/ui/UserCard/UserCard.tsx
 import { useState, useMemo } from 'react';
 import clsx from 'clsx';
 import { Avatar } from '../Avatar/Avatar';
 import { Tag } from '../Tag/Tag';
 import { Button } from '../Button/Button';
 import { Toggle } from '../Toggle/Toggle';
-import type { TUser, TSkill, TSubcategory } from '../../lib/types';
+import type { TUser } from '../../lib/types';
 import { calculateAge, getAgeSuffix } from '../../lib/utils/age';
 import styles from './UserCard.module.css';
 
 export interface UserCardProps {
   /** Пользователь */
   user: Partial<TUser>;
-  /** Город */
-  city?: string;
-  /** Навык "Может научить" */
-  teachSkill?: TSkill;
-  /** Подкатегории "Хочет научиться" */
-  learnSkills?: TSubcategory[];
   /** В избранном или нет */
   isFavorite?: boolean;
   /** Обработчик клика на сердечко */
-  onFavorite?: (userId: number) => void;
+  onFavorite?: (userId: string) => void;
   /** Обработчик клика "Подробнее" */
-  onDetails?: (userId: number) => void;
+  onDetails?: (userId: string) => void;
   /** Дополнительный класс */
   className?: string;
   /** Вариант отображения */
@@ -34,20 +27,13 @@ export interface UserCardProps {
 
 // Хелперы
 
-function getVisibleSkills(
-  skills: TSubcategory[],
-  max: number | null | undefined,
-  isExpanded: boolean,
-): TSubcategory[] {
+function getVisibleSkills<T>(skills: T[], max: number | null | undefined, isExpanded: boolean): T[] {
   const showAll = max === 0 || max === null || max === undefined;
   if (showAll || isExpanded) return skills;
   return skills.slice(0, max);
 }
 
-function getHiddenCount(
-  total: number,
-  max: number | null | undefined,
-): number {
+function getHiddenCount(total: number, max: number | null | undefined): number {
   const showAll = max === 0 || max === null || max === undefined;
   return showAll ? 0 : total - max;
 }
@@ -56,9 +42,6 @@ function getHiddenCount(
 
 export function UserCard({
   user,
-  city,
-  teachSkill,
-  learnSkills = [],
   isFavorite = false,
   onFavorite,
   onDetails,
@@ -67,10 +50,10 @@ export function UserCard({
   maxVisibleTags = 2,
 }: UserCardProps) {
   const [expandedLearnSkills, setExpandedLearnSkills] = useState(false);
-  const age = useMemo(() => calculateAge(user.birthdate || ''), [user.birthdate]);
+ const age = useMemo(() => calculateAge(user.birthdate), [user.birthdate]);
   const isDetailed = variant === 'detailed';
 
-  const locationText = [city, age !== null ? `${age} ${getAgeSuffix(age)}` : null]
+  const credentials = [user.town?.name, age !== null ? `${age} ${getAgeSuffix(age)}` : null]
     .filter(Boolean)
     .join(', ');
 
@@ -82,6 +65,7 @@ export function UserCard({
     if (user.id && onDetails) onDetails(user.id);
   };
 
+  const learnSkills = user.subcategories || [];
   const visibleLearnSkills = getVisibleSkills(learnSkills, maxVisibleTags, expandedLearnSkills);
   const hiddenLearnCount = getHiddenCount(learnSkills.length, maxVisibleTags);
 
@@ -97,7 +81,7 @@ export function UserCard({
         />
         <div className={styles.userInfo}>
           <h3 className={styles.name}>{user.name}</h3>
-          {locationText && <p className={styles.location}>{locationText}</p>}
+          {credentials && <p className={styles.credentials}>{credentials}</p>}
         </div>
         {!isDetailed && onFavorite && (
           <Toggle
@@ -117,13 +101,13 @@ export function UserCard({
 
       {/* Skills */}
       <div className={styles.skills}>
-        {teachSkill && (
+        {user.skill && (
           <div className={styles.skillRow}>
             <span className={styles.skillLabel}>Может научить:</span>
             <div className={styles.tags}>
               <Tag
-                label={teachSkill.name}
-                variant="other"
+                label={user.skill.name}
+                variant={user.skill.subCategory.category.name}
               />
             </div>
           </div>
@@ -137,7 +121,7 @@ export function UserCard({
                 <Tag
                   key={skill.id}
                   label={skill.name}
-                  variant={skill.category}
+                  variant={skill.category.name}
                 />
               ))}
               {hiddenLearnCount > 0 && !expandedLearnSkills && (

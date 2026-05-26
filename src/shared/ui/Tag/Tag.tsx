@@ -1,11 +1,11 @@
 import clsx from 'clsx';
 
-import type { TCategory } from '../../lib/types';
+import type { TSubcategory } from '../../lib/types';
 
 import styles from './Tag.module.css';
 
 type TagProps = {
-  category: Pick<TCategory, 'label' | 'name'>;
+  category: Pick<TSubcategory, 'name' | 'category'>;
   className?: string;
 };
 
@@ -17,11 +17,11 @@ export function Tag({
     <span
       className={clsx(
         styles.tag,
-        styles[category.name],
+        styles[category.category.name],
         className
       )}
     >
-      {category.label}
+      {category.name}
     </span>
   );
 }

@@ -22,7 +22,6 @@
   cursor: pointer;
   flex-shrink: 0;
   border-radius: 8px;
-  transition: background 0.15s ease;
 }
 
 .avatarWrapper {
@@ -38,7 +37,6 @@
   background: transparent;
   cursor: pointer;
   border-radius: 8px;
-  transition: background 0.2s ease;
 }
 
 .name {

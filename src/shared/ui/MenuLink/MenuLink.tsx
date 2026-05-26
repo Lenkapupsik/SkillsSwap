@@ -1,24 +1,30 @@
-import type { ElementType } from 'react';
-import { clsx } from 'clsx';
+import clsx from 'clsx';
+import { NavLink } from 'react-router-dom';
 import styles from './MenuLink.module.css';
 
-type MenuLink = {
-  menuLinkHref: string;
-  menuLinkText: string;
-  menuLinkIcon?: ElementType;
+type MenuLinkProps = {
+  to: string;
+  label: string;
+  Icon?: React.ReactNode;
   className?: string;
+  classNameIcon?: string;
 };
 
 export const MenuLink = ({
-  menuLinkHref,
-  menuLinkText,
-  menuLinkIcon: Icon,
-  className
-}: MenuLink) => {
+  to,
+  label,
+  Icon,
+  className,
+  classNameIcon
+}: MenuLinkProps) => {
   return (
-    <a href={menuLinkHref} className={clsx(styles.link, className)}>
-      {menuLinkText}
-      {Icon && <Icon className={styles.icon} />}
-    </a>
+    <NavLink to={to} className={clsx(styles.link, className)}>
+      {label}
+      {Icon && (
+        <span className={clsx(styles.nav_link_icon, classNameIcon)}>
+          {Icon}
+        </span>
+      )}
+    </NavLink>
   );
 };

@@ -1,20 +1,7 @@
-import { useState } from 'react';
-import DatePickerWithSVG from '../shared/ui/DatePicker/DatePicker';
 import './App.css';
 
 function App() {
-  const [date, setDate] = useState(null);
-  return (
-    <>
-      <DatePickerWithSVG
-        label='Дата рождения'
-        selected={date}
-        onChange={setDate}
-      />
-      <br />
-      <p>Дата рождения: {date ? date.toLocaleDateString() : 'Не выбрана'}</p>
-    </>
-  );
+  return <></>;
 }
 
 export default App;

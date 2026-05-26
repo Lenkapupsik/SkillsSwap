@@ -25,14 +25,6 @@
   transition: background 0.15s ease;
 }
 
-.iconButton:hover {
-  background: #E4E8DF;
-}
-
-.iconButton:active {
-  background: #DEEBC5;
-}
-
 .avatarWrapper {
   position: relative;
 }
@@ -47,14 +39,6 @@
   cursor: pointer;
   border-radius: 8px;
   transition: background 0.2s ease;
-}
-
-.avatarButton:hover {
-  background: #E4E8DF;
-}
-
-.avatarButton:active {
-  background: #DEEBC5;
 }
 
 .name {

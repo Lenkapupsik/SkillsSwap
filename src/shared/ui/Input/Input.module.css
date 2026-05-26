@@ -67,11 +67,17 @@
   align-items: center;
   color: var(--caption-color, #69735d);
   line-height: 0;
-  background: transparent;
+  background-color: transparent;
 }
 
-.field .leftIcon{
-  color: var(--caption-color, #69735d);
+.leftIcon svg,
+.rightIcon svg,
+.iconButton svg {
+  display: block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  background-color: transparent;
 }
 
 .iconButton {

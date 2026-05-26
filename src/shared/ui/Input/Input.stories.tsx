@@ -95,25 +95,6 @@ const EyeSlashIcon = () => (
   </svg>
 );
 
-const ArrowDownIcon = () => (
-  <svg
-    width='24'
-    height='24'
-    viewBox='0 0 24 24'
-    fill='none'
-    xmlns='http://www.w3.org/2000/svg'
-    aria-hidden='true'
-  >
-    <path
-      d='M6 9L12 15L18 9'
-      stroke='currentColor'
-      strokeWidth='1.5'
-      strokeLinecap='round'
-      strokeLinejoin='round'
-    />
-  </svg>
-);
-
 const CloseIcon = () => (
   <svg
     width='24'
@@ -225,13 +206,5 @@ export const PasswordVisible: Story = {
     rightButtonAriaLabel: 'Скрыть пароль',
     message: 'Пароль должен содержать не менее 8 знаков',
     onRightButtonClick: fn()
-  }
-};
-
-export const CitySelect: Story = {
-  args: {
-    label: 'Город',
-    placeholder: 'Выберите город',
-    rightIcon: <ArrowDownIcon />
   }
 };

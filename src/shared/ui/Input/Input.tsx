@@ -1,6 +1,7 @@
 import {
   type ChangeEvent,
   type InputHTMLAttributes,
+  type MouseEvent,
   type ReactNode,
   useId
 } from 'react';
@@ -21,10 +22,11 @@ type InputProps = Omit<
   status?: InputStatus;
   appearance?: InputAppearance;
   className?: string;
+  fieldClassName?: string;
   leftIcon?: ReactNode;
   rightIcon?: ReactNode;
   rightButtonIcon?: ReactNode;
-  onRightButtonClick?: () => void;
+  onRightButtonClick?: (event: MouseEvent<HTMLButtonElement>) => void;
   rightButtonAriaLabel?: string;
 };
 
@@ -37,6 +39,7 @@ export function Input({
   status = 'default',
   appearance = 'default',
   className,
+  fieldClassName,
   id,
   type = 'text',
   leftIcon,
@@ -65,7 +68,14 @@ export function Input({
         </label>
       ) : null}
 
-      <div className={clsx(styles.field, styles[appearance], styles[status])}>
+      <div
+        className={clsx(
+          styles.field,
+          styles[appearance],
+          styles[status],
+          fieldClassName
+        )}
+      >
         {leftIcon ? (
           <span className={styles.leftIcon} aria-hidden='true'>
             {leftIcon}
@@ -86,7 +96,7 @@ export function Input({
           <button
             type='button'
             className={styles.iconButton}
-            onClick={onRightButtonClick}
+            onClick={(event) => onRightButtonClick?.(event)}
             aria-label={rightButtonAriaLabel}
           >
             {rightButtonIcon}

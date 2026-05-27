@@ -1,0 +1,64 @@
+.wrapper {
+  position: fixed;
+  inset: 0;
+
+  z-index: 2;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.topRight {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+
+  padding-top: 94px;
+  padding-right: 40px;
+}
+
+.topLeft {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+
+  padding-top: 104px;
+  padding-left: 36px;
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+
+  width: fit-content;
+  max-width: 100%;
+
+  height: fit-content;
+  max-height: 1040px;
+
+  overflow-y: auto;
+
+  padding: 60px;
+
+  background-color: var(--accent-bg-color);
+
+  border-radius: 12px;
+
+  box-sizing: border-box;
+}
+
+.bordered {
+  border: 1px solid var(--caption-color);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+
+  background-color: transparent;
+}

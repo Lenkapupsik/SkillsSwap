@@ -1,5 +1,6 @@
 @import '../fonts/font.module.css';
 @import '../styles/light.css';
+@import '../styles/skills.css';
 
 /* Reset and base styles  */
 * {
@@ -7,14 +8,17 @@
   margin: 0px;
   border: none;
   font-family: 'Roboto', sans-serif;
-  background-color: var(--bg-color, #f9faf7);
-  color: var(--main-font-color, #253017);
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color, #f9faf7);
+  color: var(--main-font-color, #253017);
 }
 
 /* Links */

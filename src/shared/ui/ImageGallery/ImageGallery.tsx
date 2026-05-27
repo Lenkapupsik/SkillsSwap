@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import { useMemo, useRef, useState } from 'react';
-
+import 'react-image-gallery/styles/image-gallery.css';
 import ImageGalleryLib, { type ImageGalleryRef } from 'react-image-gallery';
 
 import styles from './ImageGallery.module.css';

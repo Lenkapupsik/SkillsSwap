@@ -10,7 +10,7 @@
   padding: 32px 36px;
   background-color: var(--bg-color);
 }
-  
+
 .logoWrap {
   grid-area: logo;
   width: fit-content;
@@ -60,11 +60,6 @@
   outline: 2px solid var(--accent-font-color);
   outline-offset: 4px;
   color: var(--hover-color);
-}
-
-.navLink:global(.active) {
-  color: var(--caption-color);
-  font-weight: 700;
 }
 
 .disabled {

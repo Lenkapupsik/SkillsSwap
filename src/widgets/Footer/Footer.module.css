@@ -5,7 +5,7 @@
     'logo .'
     '. nav'
     'copy .';
-  row-gap: 24px;
+  row-gap: 20px;
   column-gap: 160px;
   padding: 32px 36px;
    background-color: #f3f3f3;
@@ -61,23 +61,19 @@
   outline-offset: 4px;
 }
 
-.disabled {
+.navLink:global(.active) {
   color: #373737;
-  font-family: 'Roboto', sans-serif;
-  font-weight: 400;
-  font-size: 16px;
-  font-style: normal;
-  line-height: 24px;
-  letter-spacing: 0.02em;
-  text-decoration: none;
+}
+
+.disabled {
   cursor: default;
   pointer-events: none;
-  white-space: nowrap;
 }
 
 .copy {
   grid-area: copy;
+  padding-top: 12px;
   color: #9a9a9a;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.2;
 }

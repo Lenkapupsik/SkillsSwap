@@ -1,9 +1,9 @@
 import clsx from 'clsx';
-// import { MenuLink } from '';
-import { Logo } from '../../ui/Logo/Logo';
+import { MenuLink } from '../../shared/ui/MenuLink/MenuLink';
+import { Logo } from '../../shared/ui/Logo/Logo';
 import styles from './Footer.module.css';
 
-type FooteeLink = {
+type FooterLink = {
   label: string;
   to?: string;
   disabled?: boolean;
@@ -13,7 +13,7 @@ type FooterProps = {
   className?: string;
 };
 
-const footerLinks: FooteeLink[] = [
+const footerLinks: FooterLink[] = [
   { label: 'О проекте', to: '/about' },
   { label: 'Все навыки', to: '/skills' },
   { label: 'Контакты', disabled: true },
@@ -25,7 +25,9 @@ const footerLinks: FooteeLink[] = [
 export const Footer = ({ className }: FooterProps) => {
   return (
     <footer className={clsx(styles.footer, className)}>
-      <Logo href='/' />
+      <div className={styles.logoWrap}>
+        <Logo href='/' />
+      </div>
       <nav className={styles.nav} aria-label='Навигация в футере'>
         <ul className={styles.navList}>
           {footerLinks.map((link) => (
@@ -38,14 +40,11 @@ export const Footer = ({ className }: FooterProps) => {
                   {link.label}
                 </span>
               ) : (
-                <a href={link.to} className={styles.navLink}>
-                  {link.label}
-                </a> //TODO: заменить на MenuLink:
-                // <MenuLink
-                //   to={link.to!}
-                //   label={link.label}
-                //   className={styles.navLink}
-                // />
+                <MenuLink
+                  to={link.to!}
+                  label={link.label}
+                  className={styles.navLink}
+                />
               )}
             </li>
           ))}

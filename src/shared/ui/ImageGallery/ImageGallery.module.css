@@ -1,0 +1,269 @@
+.galleryContainer {
+  width: 440px;
+  min-width: 440px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* ===== LAYOUT ===== */
+
+:global(.custom-image-gallery .image-gallery-content) {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: nowrap;
+}
+
+/* ===== MAIN IMAGE ===== */
+
+:global(.custom-image-gallery .image-gallery-slide-wrapper) {
+  width: 324px;
+  min-width: 324px;
+  flex-shrink: 0;
+}
+
+:global(.custom-image-gallery .image-gallery-slides) {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+:global(.custom-image-gallery .image-gallery-image) {
+  width: 324px;
+  height: 324px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+/* ===== THUMBNAILS WRAPPER ===== */
+
+:global(
+  .custom-image-gallery
+    .image-gallery-thumbnails-wrapper.right
+),
+:global(
+  .custom-image-gallery
+    .image-gallery-thumbnails-wrapper.image-gallery-thumbnails-right
+) {
+  width: 92px;
+  min-width: 92px;
+  max-width: 92px;
+  flex-shrink: 0;
+  margin-left: 0;
+}
+
+/* ===== THUMBNAILS CONTAINER ===== */
+
+:global(
+  .custom-image-gallery
+    .image-gallery-thumbnails-container
+) {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+}
+
+/* ===== THUMB ===== */
+
+:global(
+  .custom-image-gallery
+    .image-gallery-thumbnail
+) {
+  width: 92px;
+  height: 92px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f5f5f5;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* ===== HOVER ===== */
+
+:global(
+  .custom-image-gallery
+    .image-gallery-thumbnail:hover
+) {
+  opacity: 0.85;
+  transform: scale(1.03);
+}
+
+/* ===== ACTIVE ===== */
+
+:global(
+  .custom-image-gallery
+    .image-gallery-thumbnail.active
+) {
+  opacity: 0.7;
+}
+
+/* ===== THUMB INNER ===== */
+
+:global(
+  .custom-image-gallery
+    .image-gallery-thumbnail-inner
+) {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+/* ===== THUMB IMAGE ===== */
+
+:global(
+  .custom-image-gallery
+    img.image-gallery-thumbnail-image
+) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 12px;
+}
+
+/* ===== SHOW ONLY 3 THUMBS ===== */
+
+:global(
+  .custom-image-gallery
+    .image-gallery-thumbnail:nth-child(n + 4)
+) {
+  display: none;
+}
+
+/* ===== HIDE DEFAULT ICONS ===== */
+
+:global(
+  .custom-image-gallery
+    .image-gallery-icon
+) {
+  display: none;
+}
+
+/* ===== NAVIGATION ===== */
+
+.navButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background-color: #e4e8df;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  z-index: 10;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.navButton:hover {
+  opacity: 0.8;
+}
+
+.navButton:focus-visible {
+  outline: 2px solid #69735d;
+  outline-offset: 2px;
+  background-color: #cfd4c7;
+}
+
+.navLeft {
+  left: 16px;
+}
+
+.navRight {
+  right: 16px;
+}
+
+/* ===== CUSTOM THUMB ===== */
+
+.thumbWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.thumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 12px;
+}
+
+/* ===== COUNTER ===== */
+
+.thumbOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.thumbOverlayText {
+  font-family: Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  color: black;
+}
+
+@media (max-width: 768px) {
+  :global(
+    .custom-image-gallery
+      .image-gallery-content
+  ) {
+    flex-wrap: nowrap;
+  }
+
+  :global(
+    .custom-image-gallery
+      .image-gallery-thumbnails-wrapper.right
+  ),
+  :global(
+    .custom-image-gallery
+      .image-gallery-thumbnails-wrapper.image-gallery-thumbnails-right
+  ) {
+    width: 92px;
+    min-width: 92px;
+    max-width: 92px;
+    flex-shrink: 0;
+    margin-left: 0;
+  }
+
+  :global(
+    .custom-image-gallery
+      .image-gallery-slide-wrapper
+  ) {
+    min-width: 324px;
+    flex-shrink: 0;
+  }
+}

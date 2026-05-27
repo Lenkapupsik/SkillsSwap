@@ -15,3 +15,11 @@ type Story = StoryObj<typeof ProgressBar>;
 export const Default: Story = {
   render: () => <ProgressBar total={3} done={2} />
 };
+
+export const Step0: Story = {
+  render: () => <ProgressBar total={3} done={0} />
+};
+
+export const StepAll: Story = {
+  render: () => <ProgressBar total={3} done={3} />
+};

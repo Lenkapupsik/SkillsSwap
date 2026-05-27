@@ -14,15 +14,15 @@ const Icon = () => (
 );
 
 type ProgressBarProps = {
-  total: number;
-  done: number;
+  totalSteps: number;
+  currentStep: number;
 };
 
-export function ProgressBar({ total, done }: ProgressBarProps) {
+export function ProgressBar({ totalSteps, currentStep }: ProgressBarProps) {
   const progressBar = [];
 
-  for (let i = 0; i < total; i++) {
-    if (i < done) {
+  for (let i = 0; i < totalSteps; i++) {
+    if (i < currentStep) {
       progressBar.push(
         <div className={styles.complete}>
           <Icon />

@@ -4,7 +4,8 @@ import { Tag } from './Tag';
 
 const meta: Meta<typeof Tag> = {
   title: 'shared/Tag',
-  component: Tag
+  component: Tag,
+  tags: ['autodocs']
 };
 
 export default meta;
@@ -13,8 +14,8 @@ type Story = StoryObj<typeof Tag>;
 
 export const Default: Story = {
   args: {
-    label: 'Английский язык',
-    variant: 'languages'
+    label: 'Иностранные языки',
+    categoryName: 'languages'
   }
 };
 
@@ -23,18 +24,17 @@ export const AllVariants: Story = {
     <div
       style={{
         display: 'flex',
-        flexDirection: 'column',
-        gap: '32px',
-        alignItems: 'flex-start'
+        flexWrap: 'wrap',
+        gap: '16px'
       }}
     >
-      <Tag label='Английский язык' variant='languages' />
-      <Tag label='Тайм менеджмент' variant='business' />
-      <Tag label='Медитация' variant='health' />
-      <Tag label='Бизнес-план' variant='art' />
-      <Tag label='Игра на барабанах' variant='education' />
-      <Tag label='Реставрация мебели' variant='home' />
-      <Tag label='+2' variant='other' />
+      <Tag label='Иностранные языки' categoryName='languages' />
+      <Tag label='Тайм-менеджмент' categoryName='business' />
+      <Tag label='Йога и медитация' categoryName='health' />
+      <Tag label='Фотография' categoryName='art' />
+      <Tag label='Скорочтение' categoryName='education' />
+      <Tag label='Приготовление еды' categoryName='home' />
+      <Tag label='+2' categoryName='' />
     </div>
   )
 };

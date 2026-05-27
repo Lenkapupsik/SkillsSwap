@@ -5,16 +5,18 @@ const meta: Meta<typeof DragAndDrop> = {
   title: 'UI/PhotoUploader',
   component: DragAndDrop,
   parameters: {
-    layout: 'centered',
+    layout: 'centered'
   },
   tags: ['autodocs'],
   argTypes: {
-    maxFiles: { control: { type: 'number', min: 1, max: 10 }, defaultValue: 5 },
+    maxFiles: {
+      control: { type: 'number', min: 1, max: 10 },
+      defaultValue: 5
+    },
     maxSizeMB: {
       control: { type: 'number', min: 1, max: 20 },
       defaultValue: 5
-    },
-    onChange: { action: 'onChange' }
+    }
   }
 };
 
@@ -26,6 +28,13 @@ export const Default: Story = {
     mainText: 'Перетащите или выберите изображения навыка',
     subText: 'Выбрать изображения',
     maxFiles: 5,
-    maxSizeMB: 5
+    maxSizeMB: 5,
+    onChange: (files: File[]) => {
+      // Преобразуем File[] в данные, которые можно хранить в sessionStorage
+      const fileNames = files.map(file => file.name);
+      console.log('Сохранённые файлы:', fileNames);
+      sessionStorage.setItem('uploadedFiles', JSON.stringify(fileNames));
+      // Примечание: сами File-объекты нельзя напрямую сохранить в sessionStorage!
+    }
   }
 };

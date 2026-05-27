@@ -110,7 +110,7 @@ export const DragAndDrop: React.FC<DragAndDropProps> = ({
 
   useEffect(() => {
     return () => previews.forEach((url) => URL.revokeObjectURL(url));
-  }, []);
+  }, [previews]);
 
   const { getRootProps, getInputProps, isDragActive, isDragReject } =
     useDropzone({

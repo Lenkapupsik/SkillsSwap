@@ -1,23 +1,17 @@
 import clsx from 'clsx';
-import {
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import { useMemo, useRef, useState } from 'react';
 
-import ImageGalleryLib from 'react-image-gallery';
+import ImageGalleryLib, { type ImageGalleryRef } from 'react-image-gallery';
 
 import styles from './ImageGallery.module.css';
 
 export interface GalleryItem {
   original: string;
   thumbnail?: string;
-  originalAlt?: string;
-  thumbnailAlt?: string;
 }
 
 type ImageGalleryProps = {
-  items: GalleryItem[];
+  items: string[];
   containerClassName?: string;
   onSlide?: (index: number) => void;
 };
@@ -27,23 +21,19 @@ const VISIBLE_THUMBS = 3;
 export function ImageGallery({
   items,
   containerClassName,
-  onSlide,
+  onSlide
 }: ImageGalleryProps) {
-  const galleryRef = useRef<any>(null);
+  const galleryRef = useRef<ImageGalleryRef>(null);
 
-  const [currentIndex, setCurrentIndex] =
-    useState(0);
+  const [currentIndex, setCurrentIndex] = useState(0);
 
   const galleryItems = useMemo(
     () =>
       items.map((item) => ({
-        original: item.original,
-        thumbnail:
-          item.thumbnail || item.original,
-        originalAlt: item.originalAlt,
-        thumbnailAlt: item.thumbnailAlt,
+        original: item,
+        thumbnail: item
       })),
-    [items],
+    [items]
   );
 
   const total = galleryItems.length;
@@ -58,49 +48,30 @@ export function ImageGallery({
     onSlide?.(index);
   };
 
-  const renderThumbInner = (
-    item: GalleryItem,
-  ) => {
+  const renderThumbInner = (item: GalleryItem) => {
     const index = galleryItems.findIndex(
-      (galleryItem) =>
-        galleryItem.original === item.original,
+      (galleryItem) => galleryItem.original === item.original
     );
 
-    const visibleEnd =
-      currentIndex + VISIBLE_THUMBS - 1;
+    const visibleEnd = currentIndex + VISIBLE_THUMBS - 1;
 
-    const isLastVisible =
-      index === visibleEnd;
+    const isLastVisible = index === visibleEnd;
 
-    const overlayCount = Math.max(
-      total - currentIndex - 2,
-      0,
-    );
+    const overlayCount = Math.max(total - currentIndex - 2, 0);
 
-    const showOverlay =
-      isLastVisible && overlayCount > 0;
+    const showOverlay = isLastVisible && overlayCount > 0;
 
     return (
       <div className={styles.thumbWrapper}>
         <img
           src={item.thumbnail || item.original}
-          alt={
-            item.thumbnailAlt ||
-            item.originalAlt ||
-            `Миниатюра ${index + 1}`
-          }
+          alt={`Миниатюра ${index + 1}`}
           className={styles.thumbImg}
         />
 
         {showOverlay && (
           <div className={styles.thumbOverlay}>
-            <span
-              className={
-                styles.thumbOverlayText
-              }
-            >
-              +{overlayCount}
-            </span>
+            <span className={styles.thumbOverlayText}>+{overlayCount}</span>
           </div>
         )}
       </div>
@@ -108,17 +79,12 @@ export function ImageGallery({
   };
 
   return (
-    <div
-      className={clsx(
-        styles.galleryContainer,
-        containerClassName,
-      )}
-    >
+    <div className={clsx(styles.galleryContainer, containerClassName)}>
       <ImageGalleryLib
         ref={galleryRef}
         items={galleryItems}
         onSlide={handleSlide}
-        additionalClass="custom-image-gallery"
+        additionalClass='custom-image-gallery'
         showPlayButton={false}
         showFullscreenButton={false}
         showBullets={false}
@@ -127,65 +93,43 @@ export function ImageGallery({
         infinite={false}
         lazyLoad
         slideDuration={350}
-        thumbnailPosition="right"
+        thumbnailPosition='right'
         startIndex={0}
         renderThumbInner={renderThumbInner}
-        renderLeftNav={(
-          onClick,
-          disabled,
-        ) => (
+        renderLeftNav={(onClick, disabled) => (
           <button
-            type="button"
-            className={clsx(
-              styles.navButton,
-              styles.navLeft,
-            )}
+            type='button'
+            className={clsx(styles.navButton, styles.navLeft)}
             onClick={onClick}
             disabled={disabled}
-            aria-label="Previous image"
+            aria-label='Previous image'
           >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-            >
+            <svg width='16' height='16' viewBox='0 0 16 16' fill='none'>
               <path
-                d="M10 12L6 8L10 4"
-                stroke="#69735D"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+                d='M10 12L6 8L10 4'
+                stroke='#69735D'
+                strokeWidth='1.5'
+                strokeLinecap='round'
+                strokeLinejoin='round'
               />
             </svg>
           </button>
         )}
-        renderRightNav={(
-          onClick,
-          disabled,
-        ) => (
+        renderRightNav={(onClick, disabled) => (
           <button
-            type="button"
-            className={clsx(
-              styles.navButton,
-              styles.navRight,
-            )}
+            type='button'
+            className={clsx(styles.navButton, styles.navRight)}
             onClick={onClick}
             disabled={disabled}
-            aria-label="Next image"
+            aria-label='Next image'
           >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-            >
+            <svg width='16' height='16' viewBox='0 0 16 16' fill='none'>
               <path
-                d="M6 12L10 8L6 4"
-                stroke="#69735D"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+                d='M6 12L10 8L6 4'
+                stroke='#69735D'
+                strokeWidth='1.5'
+                strokeLinecap='round'
+                strokeLinejoin='round'
               />
             </svg>
           </button>
@@ -193,6 +137,6 @@ export function ImageGallery({
       />
     </div>
   );
-};
+}
 
 export default ImageGallery;

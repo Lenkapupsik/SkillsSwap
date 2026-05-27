@@ -11,20 +11,12 @@
   transition: background-color 0.2s ease;
 }
 
-.toggle:hover {
-  background-color: var(--caption-color, #69735d);
-}
-
 .toggle:disabled {
   cursor: not-allowed;
   opacity: 0.6;
 }
 
 .toggled {
-  background-color: var(--button-color, #abd27a);
-}
-
-.toggled:hover {
   background-color: var(--button-color, #abd27a);
 }
 

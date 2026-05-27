@@ -1,0 +1,8 @@
+.progress_bar {
+  display: flex;
+  gap: 16px;
+}
+
+.complete svg rect {
+  fill: var(--accent-color, #abd27a);
+}

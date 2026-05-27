@@ -62,7 +62,7 @@
 }
 
 .navLink:global(.active) {
-  color: #373737;
+  color: #9a9a9a;
 }
 
 .disabled {

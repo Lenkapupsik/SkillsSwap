@@ -126,15 +126,8 @@
   border-color: transparent;
 }
 
-.ghost:hover:not(:disabled) {
-  background-color: var(--disable-color);
-  border-color: transparent;
-}
-
-.ghost:active:not(:disabled) {
-  color: var(--main-font-color);
-  background-color: var(--hover-color);
-  border-color: transparent;
+.ghost:focus {
+  outline: none;
 }
 
 .ghost:disabled {

@@ -1,56 +1,58 @@
-.catalog_section {
+.catalogSection {
   width: 100%;
-  max-width: 100%;
-  margin: 0 auto 50px auto;
+  margin-bottom: 48px;
 }
 
-.catalog_header {
+.catalogHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 24px;
 }
 
-.catalog_title {
+.catalogTitle {
+  color: #000000;
+  font-size: 24px;
+  font-weight: 600;
   margin: 0;
-  color: var(--main-font-color, #253017);
-  font-family: 'Jost', sans-serif;
-  font-weight: 700;
-  font-size: 28px;
 }
 
-/* Сетка с 3 колонками */
-.vertical {
+/* Сетка карточек по ТЗ */
+.cardsGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
-  width: fit-content;
+  width: 100%;
 }
 
-/* Горизонтальный вариант */
-.horizontal {
-  display: flex;
-  gap: 24px;
-  padding-bottom: 15px;
-  overflow: auto;
-  overflow: hidden;
+
+.cardsGrid.vertical {
+  grid-template-columns: repeat(3, minmax(min-content, max-content));
+  justify-content: start;
 }
 
-.horizontal_container {
-  position: relative;
-  max-width: 1368px;
-  max-height: 368px;
+
+.cardsGrid.horizontal {
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-auto-flow: column;
+  overflow-x: auto;
 }
 
-.left_navigation {
-  position: absolute;
-  top: 152px;
-  left: -16px;
-  transform: rotate(180deg);
+.seeAllBtn {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid #000000;
+  background: transparent;
+  color: #0c0c0c;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
 }
 
-.right_navigation {
-  position: absolute;
-  top: 152px;
-  right: -22px;
+.seeAllBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.emptyText {
+  color: #8c8c8c;
+  font-style: italic;
 }

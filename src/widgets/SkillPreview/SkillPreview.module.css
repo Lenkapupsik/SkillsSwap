@@ -1,0 +1,105 @@
+.skill_container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 904px;
+  border-radius: 12px;
+  background-color: var(--accent-bg-color, #ffffff);
+}
+
+.skill_title {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skill_title__text {
+  vertical-align: middle;
+  font-family: Jost;
+  font-weight: 500;
+  font-size: 24px;
+  font-style: Medium;
+  line-height: 28px;
+  letter-spacing: -1.1%;
+  text-align: center;
+}
+
+.skill_title__subtext {
+  vertical-align: middle;
+  font-family: Roboto;
+  font-weight: 400;
+  font-size: 12px;
+  font-style: Regular;
+  line-height: 16px;
+  letter-spacing: 2%;
+  text-align: center;
+}
+
+.skill_content {
+  display: flex;
+  justify-content: space-between;
+  max-height: 324px;
+}
+
+.skill_content_description {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 400px;
+}
+
+.skill_content_container {
+  display: flex;
+  flex-direction: column;
+}
+
+.skill_content_description__header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.skill_content_description__title {
+  vertical-align: middle;
+  font-family: Jost;
+  font-weight: 500;
+  font-size: 32px;
+  font-style: Medium;
+  line-height: 40px;
+  letter-spacing: -1.1%;
+}
+
+.skill_content_description__category {
+  vertical-align: middle;
+  color: var(--caption-color, #69735d);
+  font-family: Roboto;
+  font-weight: 400;
+  font-size: 12px;
+  font-style: Regular;
+  line-height: 16px;
+  letter-spacing: 2%;
+}
+
+.skill_content_description__text {
+  margin-top: 20px;
+  font-family: Roboto;
+  font-weight: 400;
+  font-size: 16px;
+  font-style: Regular;
+  line-height: 24px;
+  letter-spacing: 2%;
+}
+
+.skill_content_gallery {
+  max-height: 324px;
+}
+
+.skill_content_actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.button_icon:hover path {
+  fill: var(--caption-color, #69735d);
+}

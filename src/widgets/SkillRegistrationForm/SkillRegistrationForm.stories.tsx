@@ -488,6 +488,8 @@ export const Default: Story = {
       category=''
       subCategory=''
       description=''
+      nameStatus='error'
+      nameMessage='Должно быть указано'
     />
   )
 };

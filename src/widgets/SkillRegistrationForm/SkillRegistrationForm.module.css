@@ -25,3 +25,7 @@
   min-width: 208px;
   width: 100%;
 }
+
+textarea_container {
+  min-height: 96px;
+}

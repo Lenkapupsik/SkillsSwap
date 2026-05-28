@@ -107,4 +107,9 @@
   height: 100%;
   width: 100%;
   resize: none;
+  min-height: 96px;
+}
+
+.textarea:focus {
+  outline: none;
 }

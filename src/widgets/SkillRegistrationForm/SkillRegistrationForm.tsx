@@ -1,6 +1,6 @@
 import type { ChangeEvent } from 'react';
 import { DragAndDrop } from '../../shared/ui/DragAndDrop/DragAndDrop';
-import { Input } from '../../shared/ui/Input/Input';
+import { Input, type InputStatus } from '../../shared/ui/Input/Input';
 import { Select } from '../../shared/ui/Select/Select';
 import styles from './SkillRegistrationForm.module.css';
 import type { TCategory, TSubcategory } from '../../shared/lib/types';
@@ -18,6 +18,12 @@ type SkillRegistrationFormProps = {
   category: string;
   subCategory: string;
   description: string;
+  nameStatus?: InputStatus;
+  descriptionStatus?: InputStatus;
+  nameMessage?: string;
+  descriptionMessage?: string;
+  categoryError?: string;
+  subCategoryError?: string;
 };
 
 export function SkillRegistrationForm({
@@ -31,7 +37,13 @@ export function SkillRegistrationForm({
   skillName,
   category,
   subCategory,
-  description
+  description,
+  nameStatus,
+  descriptionStatus,
+  nameMessage,
+  descriptionMessage,
+  categoryError,
+  subCategoryError
 }: SkillRegistrationFormProps) {
   const categoriesOptions = categories.map((category) => ({
     value: category.name,
@@ -51,6 +63,8 @@ export function SkillRegistrationForm({
           value={skillName}
           label='Название навыка'
           placeholder='Введите название вашего навыка'
+          status={nameStatus}
+          message={nameMessage}
         />
         <Select
           onChange={onCategorySelect}
@@ -59,6 +73,7 @@ export function SkillRegistrationForm({
           label='Категория навыка'
           placeholder='Выберите категорию навыка'
           className={styles.select}
+          errorMessage={categoryError}
         />
         <Select
           onChange={onSubCategorySelect}
@@ -67,6 +82,7 @@ export function SkillRegistrationForm({
           label='Подкатегория навыка'
           placeholder='Выберите подкатегорию навыка'
           className={styles.select}
+          errorMessage={subCategoryError}
         />
         <Input
           onChange={onDescriptionInput}
@@ -74,12 +90,19 @@ export function SkillRegistrationForm({
           value={description}
           label='Описание'
           placeholder='Коротко опишите, чему можете научить'
+          className={styles.textarea_container}
+          status={descriptionStatus}
+          message={descriptionMessage}
         />
         <DragAndDrop onChange={onFilesDrop} />
       </div>
       <div className={styles.form_actions}>
-        <Button type='button' variant='secondary' className={styles.button}>Назад</Button>
-        <Button type='button' className={styles.button}>Продолжить</Button>
+        <Button type='button' variant='secondary' className={styles.button}>
+          Назад
+        </Button>
+        <Button type='button' className={styles.button}>
+          Продолжить
+        </Button>
       </div>
     </section>
   );

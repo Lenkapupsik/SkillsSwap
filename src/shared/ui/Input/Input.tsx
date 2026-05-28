@@ -9,7 +9,7 @@ import {
 import clsx from 'clsx';
 import styles from './Input.module.css';
 
-type InputStatus = 'default' | 'error' | 'success';
+export type InputStatus = 'default' | 'error' | 'success';
 type InputAppearance = 'default' | 'borderless';
 type InputProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
@@ -68,7 +68,7 @@ export function Input({
     (type === 'password' ? 'Показать пароль' : undefined);
 
   return (
-    <div className={clsx(styles.root, className)}>
+    <div className={clsx(styles.root)}>
       {label ? (
         <label className={styles.label} htmlFor={inputId}>
           {label}
@@ -92,7 +92,7 @@ export function Input({
           <input
             ref={ref}
             id={inputId}
-            className={styles.input}
+            className={clsx(styles.input, className)}
             type={type}
             value={value}
             onChange={onChange}
@@ -132,7 +132,7 @@ export function Input({
           <textarea
             ref={textareaRef}
             id={inputId}
-            className={styles.textarea}
+            className={clsx(styles.textarea, className)}
             value={value}
             onChange={onAreatextChange}
             placeholder={placeholder}

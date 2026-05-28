@@ -53,7 +53,8 @@ export interface TUser {
   subcategories: TSubcategory[]; // хочет научиться
   createdAt: Date;
   avatar: string;
-  favorite: number[]; // id избранных пользователей
+  favoriteByYou?: number[]; // id избранных пользователей
+  favoriteToYou?: number[]; // id пользователей, которые добавили вас в избранное
   description: string;
   email: string;
   password: string;

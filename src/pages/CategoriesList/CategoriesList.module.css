@@ -1,0 +1,97 @@
+.categoriesList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 120px;
+  row-gap: 40px;
+  width: 100%;
+  background-color: var(--color-white, #ffffff);
+  min-width: 1136px;
+  grid-auto-flow: column;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(3, auto);
+  place-items: stretch;
+}
+
+.category {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.categoryHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--color-light-green, #eef6df);
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-text-primary, #2f3f24);
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.subCategories {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0 0 0 44px;
+  list-style: none;
+}
+
+.subCategory {
+  color: var(--color-text-primary, #2f3f24);
+  font-family: Roboto;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 2%;
+  vertical-align: middle;
+}
+
+.business {
+  background-color: var(--skill-business-color, #eee7f7);
+}
+
+.languages {
+  background-color: var(--skill-languages-color, #ebe5c5);
+}
+
+.health {
+  background-color: var(--skill-health-color, #e9f7e7);
+}
+
+.art {
+  background-color: var(--skill-art-color, #f7e7f2);
+}
+
+.home {
+  background-color: var(--skill-home-color, #f7ebe5);
+}
+
+.education {
+  background-color: var(--skill-education-color, #e7f2f6);
+}
+
+.other {
+  background-color: var(--skill-other-color, #e8ecf7);
+}

@@ -1,163 +1,153 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import users from '../../../public/db/users.json';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CardCatalog } from './CardCatalog';
-import type { TUser } from '../../shared/lib/types';
-import React from 'react';
+import type { TCategory, TUser } from '../../shared/lib/types';
+import { Button } from '../../shared/ui/Button/Button';
+
+const mockCategory: TCategory = {
+  id: 'cat-1',
+  name: 'art',
+  label: 'Творчество и искусство',
+  url: '/db/icons/palette.svg'
+};
+
+const mockTown = {
+  id: 'town-1',
+  name: 'Санкт-Петербург'
+};
+
+const mockUser: Partial<TUser> = {
+  id: '100',
+  name: 'Иван',
+  gender: 'Мужской',
+  birthdate: new Date('1992-05-14'),
+  town: mockTown,
+  avatar: '/db/avatars/avatar-man-12.jpg',
+  description:
+    'Привет! Люблю ритм, кофе по утрам и людей, которые не боятся пробовать новое',
+  skill: {
+    id: 'skill-1',
+    name: 'Игра на барабанах',
+    description: 'Учу играть на барабанах',
+    subCategory: {
+      id: 'sub-1',
+      name: 'Музыка',
+      category: mockCategory
+    },
+    images: []
+  },
+  subcategories: [
+    {
+      id: 'sub-2',
+      name: 'Тайм менеджмент',
+      category: { id: 'cat-2', name: 'business', label: 'Бизнес', url: '' }
+    },
+    {
+      id: 'sub-3',
+      name: 'Медитация',
+      category: { id: 'cat-3', name: 'health', label: 'Здоровье', url: '' }
+    }
+  ]
+};
+
+// Преобразуем данные из JSON в массив TUser (если структура совпадает)
+const mockUsers = users as unknown as TUser[];
+const typedUsers = [mockUser, ...mockUsers] as TUser[];
 
 const meta: Meta<typeof CardCatalog> = {
   title: 'Widgets/CardCatalog',
   component: CardCatalog,
+  parameters: {
+    layout: 'fullscreen'
+  },
   tags: ['autodocs'],
-  decorators: [
-    (Story) => (
-
-      <div style={{ padding: '40px', backgroundColor: '#f9f9f9', minHeight: '100vh' }}>
-        <Story />
-      </div>
-    ),
-  ],
+  argTypes: {
+    direction: {
+      control: 'radio',
+      options: ['horizontal', 'vertical'],
+      description: 'Направление отображения карточек'
+    },
+    title: {
+      control: 'text',
+      description: 'Заголовок каталога'
+    },
+    isInfinite: {
+      control: 'boolean',
+      description: 'Включить бесконечную прокрутку'
+    }
+  }
 };
 
 export default meta;
 type Story = StoryObj<typeof CardCatalog>;
 
-const mockUsers: TUser[] = [
-  {
-    id: '1',
-    name: 'Анна',
-    gender: 'female',
-    birthdate: new Date('1998-05-14'),
-    town: { id: '1', name: 'Санкт-Петербург' },
-    avatar: 'https://i.pravatar.cc/150?img=49',
-    createdAt: new Date(),
-    favorite: [],
-    description: 'Привет! Изучаю языки.',
-    email: 'anna@test.com',
-    password: 'password123',
-    skill: {
-      id: '2',
-      name: 'Английский язык',
-      description: 'Разговорный английский',
-      images: [],
-      subCategory: {
-        id: 'sub-1',
-        name: 'Языки',
-        category: { id: 'cat-1', name: 'Edu', label: 'Образование', url: '/edu' }
-      }
-    },
-    subcategories: [
-      { id: 'sub-22', name: 'Тайм-менеджмент', category: { id: 'cat-2', name: 'Biz', label: 'Бизнес', url: '/biz' } },
-      { id: 'sub-27', name: 'Медитация', category: { id: 'cat-3', name: 'Health', label: 'Здоровье', url: '/health' } }
-    ]
-  },
-  {
-    id: '2',
-    name: 'Максим',
-    gender: 'male',
-    birthdate: new Date('1995-03-20'),
-    town: { id: '11', name: 'Москва' },
-    avatar: 'https://i.pravatar.cc/150?img=12',
-    createdAt: new Date(),
-    favorite: [],
-    description: 'Привет всем!',
-    email: 'max@test.com',
-    password: 'password123',
-    skill: {
-      id: '1',
-      name: 'Бизнес-план',
-      description: 'Анализ стартапов',
-      images: [],
-      subCategory: {
-        id: 'sub-2',
-        name: 'Бизнес',
-        category: { id: 'cat-2', name: 'Biz', label: 'Бизнес', url: '/biz' }
-      }
-    },
-    subcategories: [
-      { id: 'sub-27', name: 'Медитация', category: { id: 'cat-3', name: 'Health', label: 'Здоровье', url: '/health' } }
-    ]
-  },
-  {
-    id: '3',
-    name: 'Екатерина',
-    gender: 'female',
-    birthdate: new Date('2001-09-21'),
-    town: { id: '3', name: 'Казань' },
-    avatar: 'https://i.pravatar.cc/150?img=26',
-    createdAt: new Date(),
-    favorite: [],
-    description: 'Творческая личность.',
-    email: 'katya@test.com',
-    password: 'password123',
-    skill: {
-      id: '3',
-      name: 'Игра на барабанах',
-      description: 'Чувство ритма',
-      images: [],
-      subCategory: {
-        id: 'sub-3',
-        name: 'Музыка',
-        category: { id: 'cat-4', name: 'Art', label: 'Творчество', url: '/art' }
-      }
-    },
-    subcategories: [
-      { id: 'sub-22', name: 'Тайм-менеджмент', category: { id: 'cat-2', name: 'Biz', label: 'Бизнес', url: '/biz' } }
-    ]
-  },
-  {
-    id: '4',
-    name: 'Илья',
-    gender: 'male',
-    birthdate: new Date('1996-01-17'),
-    town: { id: '4', name: 'Новосибирск' },
-    avatar: 'https://i.pravatar.cc/150?img=8',
-    createdAt: new Date(),
-    favorite: [],
-    description: 'Люблю анализировать.',
-    email: 'ilya@test.com',
-    password: 'password123',
-    skill: {
-      id: '4',
-      name: 'Управление рисками',
-      description: 'Аналитика',
-      images: [],
-      subCategory: {
-        id: 'sub-2',
-        name: 'Бизнес',
-        category: { id: 'cat-2', name: 'Biz', label: 'Бизнес', url: '/biz' }
-      }
-    },
-    subcategories: []
-  }
-];
-
-export const DefaultLimited: Story = {
-  args: {
-    title: 'Популярное',
-    isInfinite: false,
-    items: mockUsers,
-    children: (
-      <button 
-        style={{ 
-          padding: '8px 16px', 
-          borderRadius: '20px', 
-          border: '1px solid #1a1a1a', 
-          background: 'transparent', 
-          color: '#1a1a1a', 
-          cursor: 'pointer',
-          fontSize: '14px',
-          fontWeight: 600
-        }}
-      >
-        Смотреть все &gt;
-      </button>
-    )
-  },
+const handleDetails = (userId: string) => {
+  console.log('Открыть профиль пользователя:', userId);
 };
 
-export const InfiniteGrid: Story = {
+const handleFavorite = (userId: string) => {
+  console.log('Переключить избранное для пользователя:', userId);
+};
+
+export const Default: Story = {
   args: {
-    title: 'Рекомендуем',
+    title: 'Каталог пользователей',
+    direction: 'vertical',
+    isInfinite: false,
+    users: typedUsers,
+    onDetails: handleDetails,
+    onFavorite: handleFavorite
+  }
+};
+
+export const WithViewAllAndNoScroll: Story = {
+  args: {
+    title: 'Пользователи',
+    direction: 'vertical',
+    isInfinite: false,
+    users: typedUsers,
+    onDetails: handleDetails,
+    onFavorite: handleFavorite,
+    initialItemCount: 3,
+    children: <Button> Смотреть все </Button>
+  }
+};
+
+export const InfiniteVerticalScroll: Story = {
+  args: {
+    title: 'Бесконечная прокрутка (вертикаль)',
+    direction: 'vertical',
     isInfinite: true,
-    items: mockUsers,
+    users: typedUsers,
+    onDetails: handleDetails,
+    onFavorite: handleFavorite,
+    initialItemCount: 3
   },
+  render: (args) => <CardCatalog {...args} />
+};
+
+export const HorizontalWithInfinte: Story = {
+  args: {
+    title: 'Горизонтальный каталог',
+    direction: 'horizontal',
+    isInfinite: true,
+    users: typedUsers,
+    onDetails: handleDetails,
+    onFavorite: handleFavorite,
+    initialItemCount: 3
+  },
+  render: (args) => <CardCatalog {...args} />
+};
+
+export const HorizontalNoInfinite: Story = {
+  args: {
+    title: 'Горизонтальный каталог',
+    direction: 'horizontal',
+    isInfinite: false,
+    users: typedUsers,
+    onDetails: handleDetails,
+    onFavorite: handleFavorite,
+    initialItemCount: 3
+  },
+  render: (args) => <CardCatalog {...args} />
 };

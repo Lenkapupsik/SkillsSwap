@@ -1,59 +1,66 @@
+import clsx from 'clsx';
+import type { TCategory, TSubcategory } from '../../shared/lib/types';
 import styles from './CategoriesList.module.css';
-
-type Category = {
-  id: number;
-  label: string;
-  name: string;
-  url: string;
-};
-
-type SubCategory = {
-  id: number;
-  name: string;
-  categoryId: number;
-};
+import { Modal } from '../../shared/ui/Modal/Modal';
 
 type CategoriesListProps = {
-  categories: Category[];
-  subCategories: SubCategory[];
+  categories: TCategory[];
+  subCategories: TSubcategory[];
+  onClose: () => void;
+  isOpen: boolean;
 };
 
 export function CategoriesList({
   categories,
-  subCategories
+  subCategories,
+  onClose,
+  isOpen
 }: CategoriesListProps) {
   return (
-    <section className={styles.categoriesList}>
-      {categories.map((category) => {
-        const categorySubCategories = subCategories.filter(
-          (subCategory) => subCategory.categoryId === category.id
-        );
+    <Modal
+      onClose={onClose}
+      isOpen={isOpen}
+      closeOnOverlay={true}
+      closeOnEsc={true}
+      withOverlay={false}
+      position='topLeft'
+      bordered={true}
+      modalClassName={styles.modal}
+    >
+      <section className={styles.categoriesList}>
+        {categories.map((category) => {
+          const categorySubCategories = subCategories.filter(
+            (subCategory) => subCategory.category.id === category.id
+          );
 
-        return (
-          <article className={styles.category} key={category.id}>
-            <div className={styles.categoryHeader}>
-              <span className={styles.iconWrapper}>
-                <img
-                  className={styles.icon}
-                  src={category.url}
-                  alt=""
-                  aria-hidden="true"
-                />
-              </span>
+          return (
+            <article className={styles.category} key={category.id}>
+              <div className={styles.categoryHeader}>
+                <span
+                  className={clsx(styles[category.name], styles.iconWrapper)}
+                >
+                  <img
+                    className={styles.icon}
+                    src={category.url}
+                    alt=''
+                    aria-hidden='true'
+                  />
+                </span>
 
-              <h3 className={styles.title}>{category.label}</h3>
-            </div>
+                <h3 className={styles.title}>{category.label}</h3>
+              </div>
 
-            <ul className={styles.subCategories}>
-              {categorySubCategories.map((subCategory) => (
-                <li className={styles.subCategory} key={subCategory.id}>
-                  {subCategory.name}
-                </li>
-              ))}
-            </ul>
-          </article>
-        );
-      })}
-    </section>
+              <ul className={styles.subCategories}>
+                {categorySubCategories.map((subCategory) => (
+                  <li className={styles.subCategory} key={subCategory.id}>
+                    {subCategory.name}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          );
+        })}
+      </section>
+    </Modal>
   );
 }

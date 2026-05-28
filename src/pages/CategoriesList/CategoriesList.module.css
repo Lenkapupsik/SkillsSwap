@@ -4,8 +4,12 @@
   column-gap: 120px;
   row-gap: 40px;
   width: 100%;
-  padding: 40px 72px;
   background-color: var(--color-white, #ffffff);
+  min-width: 1136px;
+  grid-auto-flow: column;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(3, auto);
+  place-items: stretch;
 }
 
 .category {
@@ -55,6 +59,39 @@
 
 .subCategory {
   color: var(--color-text-primary, #2f3f24);
+  font-family: Roboto;
+  font-weight: 400;
+  font-style: Regular;
   font-size: 16px;
-  line-height: 1.3;
+  line-height: 24px;
+  letter-spacing: 2%;
+  vertical-align: middle;
+}
+
+.business {
+  background-color: var(--skill-business-color, #eee7f7);
+}
+
+.languages {
+  background-color: var(--skill-languages-color, #ebe5c5);
+}
+
+.health {
+  background-color: var(--skill-health-color, #e9f7e7);
+}
+
+.art {
+  background-color: var(--skill-art-color, #f7e7f2);
+}
+
+.home {
+  background-color: var(--skill-home-color, #f7ebe5);
+}
+
+.education {
+  background-color: var(--skill-education-color, #e7f2f6);
+}
+
+.other {
+  background-color: var(--skill-other-color, #e8ecf7);
 }

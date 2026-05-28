@@ -1,4 +1,4 @@
-export const arrowLeft = () => (
+export const ArrowLeft = () => (
   <svg
     width='24'
     height='24'
@@ -17,7 +17,7 @@ export const arrowLeft = () => (
   </svg>
 );
 
-export const add = () => (
+export const Add = () => (
   <svg
     width='24'
     height='24'
@@ -36,7 +36,7 @@ export const add = () => (
   </svg>
 );
 
-export const cross = () => (
+export const Cross = () => (
   <svg
     width='24'
     height='24'
@@ -55,7 +55,7 @@ export const cross = () => (
   </svg>
 );
 
-export const sort = () => (
+export const Sort = () => (
   <svg
     width='24'
     height='24'
@@ -82,7 +82,7 @@ export const sort = () => (
   </svg>
 );
 
-export const chevronUp = () => (
+export const ChevronUp = () => (
   <svg
     width='24'
     height='24'
@@ -97,7 +97,7 @@ export const chevronUp = () => (
   </svg>
 );
 
-export const chevronDown = () => (
+export const ChevronDown = () => (
   <svg
     width='24'
     height='24'
@@ -112,7 +112,7 @@ export const chevronDown = () => (
   </svg>
 );
 
-export const chevronRight = () => (
+export const ChevronRight = () => (
   <svg
     width='24'
     height='24'
@@ -127,7 +127,7 @@ export const chevronRight = () => (
   </svg>
 );
 
-export const arrowSquaerRight = () => (
+export const ArrowSquaerRight = () => (
   <svg
     width='24'
     height='24'
@@ -146,7 +146,7 @@ export const arrowSquaerRight = () => (
   </svg>
 );
 
-export const arrowSquaerLeft = () => (
+export const ArrowSquaerLeft = () => (
   <svg
     width='24'
     height='24'
@@ -165,7 +165,7 @@ export const arrowSquaerLeft = () => (
   </svg>
 );
 
-export const search = () => (
+export const Search = () => (
   <svg
     width='24'
     height='24'
@@ -184,7 +184,7 @@ export const search = () => (
   </svg>
 );
 
-export const done = () => (
+export const Done = () => (
   <svg
     width='24'
     height='24'
@@ -206,7 +206,7 @@ export const done = () => (
   </svg>
 );
 
-export const plusCircle = () => (
+export const PlusCircle = () => (
   <svg
     width='24'
     height='24'
@@ -229,7 +229,7 @@ export const plusCircle = () => (
   </svg>
 );
 
-export const moreSquare = () => (
+export const MoreSquare = () => (
   <svg
     width='24'
     height='24'
@@ -256,7 +256,7 @@ export const moreSquare = () => (
   </svg>
 );
 
-export const like = () => (
+export const Like = () => (
   <svg
     width='24'
     height='24'
@@ -271,7 +271,7 @@ export const like = () => (
   </svg>
 );
 
-export const notification = () => (
+export const Notification = () => (
   <svg
     width='24'
     height='24'
@@ -296,7 +296,7 @@ export const notification = () => (
   </svg>
 );
 
-export const moon = () => (
+export const Moon = () => (
   <svg
     width='24'
     height='24'
@@ -311,7 +311,7 @@ export const moon = () => (
   </svg>
 );
 
-export const sun = () => (
+export const Sun = () => (
   <svg
     width='24'
     height='24'
@@ -330,7 +330,7 @@ export const sun = () => (
   </svg>
 );
 
-export const edit = () => (
+export const Edit = () => (
   <svg
     width='24'
     height='24'
@@ -353,7 +353,7 @@ export const edit = () => (
   </svg>
 );
 
-export const clock = () => (
+export const Clock = () => (
   <svg
     width='24'
     height='24'
@@ -372,7 +372,7 @@ export const clock = () => (
   </svg>
 );
 
-export const user = () => (
+export const User = () => (
   <svg
     width='24'
     height='24'
@@ -391,7 +391,7 @@ export const user = () => (
   </svg>
 );
 
-export const userCircle = () => (
+export const UserCircle = () => (
   <svg
     width='24'
     height='24'
@@ -409,7 +409,7 @@ export const userCircle = () => (
   </svg>
 );
 
-export const galleryAdd = () => (
+export const GalleryAdd = () => (
   <svg
     width='24'
     height='24'
@@ -440,7 +440,7 @@ export const galleryAdd = () => (
   </svg>
 );
 
-export const galleryEdit = () => (
+export const GalleryEdit = () => (
   <svg
     width='24'
     height='24'
@@ -471,7 +471,7 @@ export const galleryEdit = () => (
   </svg>
 );
 
-export const home = () => (
+export const Home = () => (
   <svg
     width='24'
     height='24'
@@ -490,7 +490,7 @@ export const home = () => (
   </svg>
 );
 
-export const global = () => (
+export const Global = () => (
   <svg
     width='24'
     height='24'
@@ -521,7 +521,7 @@ export const global = () => (
   </svg>
 );
 
-export const briefcase = () => (
+export const Briefcase = () => (
   <svg
     width='24'
     height='24'
@@ -552,7 +552,7 @@ export const briefcase = () => (
   </svg>
 );
 
-export const book = () => (
+export const Book = () => (
   <svg
     width='24'
     height='24'
@@ -579,7 +579,7 @@ export const book = () => (
   </svg>
 );
 
-export const eye = () => (
+export const Eye = () => (
   <svg
     width='24'
     height='24'
@@ -598,7 +598,7 @@ export const eye = () => (
   </svg>
 );
 
-export const eyeSlash = () => (
+export const EyeSlash = () => (
   <svg
     width='24'
     height='24'
@@ -633,7 +633,7 @@ export const eyeSlash = () => (
   </svg>
 );
 
-export const share = () => (
+export const Share = () => (
   <svg
     width='24'
     height='24'
@@ -663,7 +663,7 @@ export const share = () => (
   </svg>
 );
 
-export const idea = () => (
+export const Idea = () => (
   <svg
     width='24'
     height='24'
@@ -681,7 +681,7 @@ export const idea = () => (
   </svg>
 );
 
-export const checkboxEmpty = () => (
+export const CheckboxEmpty = () => (
   <svg
     width='24'
     height='24'
@@ -697,7 +697,7 @@ export const checkboxEmpty = () => (
   </svg>
 );
 
-export const checkboxRemove = () => (
+export const CheckboxRemove = () => (
   <svg
     width='24'
     height='24'
@@ -712,7 +712,7 @@ export const checkboxRemove = () => (
   </svg>
 );
 
-export const checkboxDone = () => (
+export const CheckboxDone = () => (
   <svg
     width='24'
     height='24'
@@ -727,7 +727,7 @@ export const checkboxDone = () => (
   </svg>
 );
 
-export const likeFull = () => (
+export const LikeFull = () => (
   <svg
     width='24'
     height='24'
@@ -746,7 +746,7 @@ export const likeFull = () => (
   </svg>
 );
 
-export const radioButtonEmpty = () => (
+export const RadioButtonEmpty = () => (
   <svg
     width='24'
     height='24'
@@ -761,7 +761,7 @@ export const radioButtonEmpty = () => (
   </svg>
 );
 
-export const radioButtonActive = () => (
+export const RadioButtonActive = () => (
   <svg
     width='24'
     height='24'
@@ -777,7 +777,7 @@ export const radioButtonActive = () => (
   </svg>
 );
 
-export const logout = () => (
+export const Logout = () => (
   <svg
     width='24'
     height='24'
@@ -800,7 +800,7 @@ export const logout = () => (
   </svg>
 );
 
-export const scrollSquare = () => (
+export const ScrollSquare = () => (
   <svg
     width='24'
     height='24'
@@ -823,7 +823,7 @@ export const scrollSquare = () => (
   </svg>
 );
 
-export const scroll = () => (
+export const Scroll = () => (
   <svg
     width='24'
     height='24'
@@ -842,7 +842,7 @@ export const scroll = () => (
   </svg>
 );
 
-export const filterSquare = () => (
+export const FilterSquare = () => (
   <svg
     width='24'
     height='24'
@@ -861,7 +861,7 @@ export const filterSquare = () => (
   </svg>
 );
 
-export const messageText = () => (
+export const MessageText = () => (
   <svg
     width='24'
     height='24'
@@ -884,7 +884,7 @@ export const messageText = () => (
   </svg>
 );
 
-export const request = () => (
+export const Request = () => (
   <svg
     width='24'
     height='24'
@@ -903,7 +903,7 @@ export const request = () => (
   </svg>
 );
 
-export const lifeStyle = () => (
+export const LifeStyle = () => (
   <svg
     width='24'
     height='24'
@@ -928,7 +928,7 @@ export const lifeStyle = () => (
   </svg>
 );
 
-export const palette = () => (
+export const Palette = () => (
   <svg
     width='24'
     height='24'
@@ -965,7 +965,7 @@ export const palette = () => (
   </svg>
 );
 
-export const squareLeft = () => (
+export const SquareLeft = () => (
   <svg
     width='20'
     height='20'
@@ -980,7 +980,7 @@ export const squareLeft = () => (
   </svg>
 );
 
-export const squareRight = () => (
+export const SquareRight = () => (
   <svg
     width='20'
     height='20'
@@ -995,7 +995,7 @@ export const squareRight = () => (
   </svg>
 );
 
-export const calendar = () => (
+export const Calendar = () => (
   <svg
     width='24'
     height='24'

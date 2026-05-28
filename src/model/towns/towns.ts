@@ -18,4 +18,16 @@ const towns: TownsMap = (mockTowns as TMockTown[]).reduce((acc, town) => {
   return acc;
 }, {} as TownsMap);
 
+export function getTownById(id: string): TTown {
+  if (mockTowns[id]) {
+    return mockTowns[id];
+  } else {
+    throw new Error(`Town with id ${id} not found`);
+  }
+}
+
+export function getAllTowns(): TTown[] {
+  return Object.values(mockTowns);
+}
+
 export default towns;

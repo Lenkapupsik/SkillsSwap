@@ -58,3 +58,14 @@ export interface TUser {
   email: string;
   password: string;
 }
+
+
+export type SkillTypeFilterValue = 'all' | 'learn' | 'teach';
+
+/** Единый объект состояния всех фильтров */
+export interface FiltersState {
+  skillType: SkillTypeFilterValue;
+  gender: 'all' | 'male' | 'female';
+  cityIds: string[];
+  skillIds: string[];
+}

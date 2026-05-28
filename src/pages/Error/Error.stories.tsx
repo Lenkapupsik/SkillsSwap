@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { MemoryRouter } from 'react-router-dom'
-import { Error } from './Error'
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { MemoryRouter } from 'react-router-dom';
+import { Error } from './Error';
 
 const meta: Meta<typeof Error> = {
   title: 'pages/Error',
@@ -10,11 +10,13 @@ const meta: Meta<typeof Error> = {
       <MemoryRouter>
         <Story />
       </MemoryRouter>
-    ),
-  ],
-}
-export default meta
+    )
+  ]
+};
+export default meta;
 
-type Story = StoryObj<typeof Error>
+type Story = StoryObj<typeof Error>;
 
-export const Default: Story = {}
+export const Default: Story = {
+  render: () => <Error errorCode={404} />
+};

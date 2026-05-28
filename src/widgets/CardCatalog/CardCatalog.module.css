@@ -1,0 +1,56 @@
+.catalog_section {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto 50px auto;
+}
+
+.catalog_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.catalog_title {
+  margin: 0;
+  color: var(--main-font-color, #253017);
+  font-family: 'Jost', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+}
+
+/* Сетка с 3 колонками */
+.vertical {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  width: fit-content;
+}
+
+/* Горизонтальный вариант */
+.horizontal {
+  display: flex;
+  gap: 24px;
+  padding-bottom: 15px;
+  overflow: auto;
+  overflow: hidden;
+}
+
+.horizontal_container {
+  position: relative;
+  max-width: 1368px;
+  max-height: 368px;
+}
+
+.left_navigation {
+  position: absolute;
+  top: 152px;
+  left: -16px;
+  transform: rotate(180deg);
+}
+
+.right_navigation {
+  position: absolute;
+  top: 152px;
+  right: -22px;
+}

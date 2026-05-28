@@ -10,6 +10,7 @@
   width: 324px;
   min-height: 368px;
   height: auto;
+  min-width: 324px;
 }
 
 .card:hover {

@@ -1,7 +1,13 @@
 .message {
   display: flex;
+  flex-direction: column;
   gap: 12px;
   width: 100%;
+}
+
+.message_container {
+  display: flex;
+  gap: 8px;
 }
 
 .icon {
@@ -17,6 +23,8 @@
 }
 
 .content {
+  display: flex;
+  flex-direction: column;
   flex: 1;
   min-width: 0;
 }
@@ -49,5 +57,5 @@
 }
 
 .button {
-  margin-top: 16px;
+  width: fit-content;
 }

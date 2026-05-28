@@ -107,7 +107,7 @@ export function UserCard({
             <div className={styles.tags}>
               <Tag
                 label={user.skill.name}
-                variant={user.skill.subCategory.category.name}
+                categoryName={user.skill.subCategory.category.name}
               />
             </div>
           </div>
@@ -121,7 +121,7 @@ export function UserCard({
                 <Tag
                   key={skill.id}
                   label={skill.name}
-                  variant={skill.category.name}
+                  categoryName={skill.category.name}
                 />
               ))}
               {hiddenLearnCount > 0 && !expandedLearnSkills && (

@@ -325,6 +325,7 @@ export function Select({
           closeMenuOnSelect={!isMulti}
           hideSelectedOptions={false}
           styles={selectStyles}
+          menuPosition='fixed'
           components={{
             DropdownIndicator: (props) => (
               <DropdownIndicator

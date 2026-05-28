@@ -17,6 +17,7 @@ type InputProps = Omit<
 > & {
   value: string;
   onChange: (event: ChangeEvent<HTMLInputElement>) => void;
+  onAreatextChange?: (event: ChangeEvent<HTMLTextAreaElement>) => void;
   label?: string;
   message?: string;
   status?: InputStatus;
@@ -29,12 +30,15 @@ type InputProps = Omit<
   onRightButtonClick?: (event: MouseEvent<HTMLButtonElement>) => void;
   rightButtonAriaLabel?: string;
   ref?: RefObject<HTMLInputElement>;
+  textareaRef?: RefObject<HTMLTextAreaElement>;
   disabled?: boolean;
+  variant?: 'text' | 'textarea';
 };
 
 export function Input({
   value,
   onChange,
+  onAreatextChange,
   label,
   placeholder,
   message,
@@ -50,7 +54,9 @@ export function Input({
   onRightButtonClick,
   rightButtonAriaLabel,
   ref,
+  textareaRef,
   disabled = false,
+  variant = 'text',
   ...props
 }: InputProps) {
   const generatedId = useId();
@@ -69,48 +75,73 @@ export function Input({
         </label>
       ) : null}
 
-      <div
-        className={clsx(
-          styles.field,
-          styles[appearance],
-          styles[status],
-          fieldClassName
-        )}
-      >
-        {leftIcon ? (
-          <span className={styles.leftIcon} aria-hidden='true'>
-            {leftIcon}
-          </span>
-        ) : null}
-        <input
-          ref={ref}
-          id={inputId}
-          className={styles.input}
-          type={type}
-          value={value}
-          onChange={onChange}
-          placeholder={placeholder}
-          disabled={disabled}
-          aria-describedby={messageId}
-          aria-invalid={status === 'error' || undefined}
-          {...props}
-        />
-        {rightButtonIcon && (
-          <button
-            type='button'
-            className={styles.iconButton}
-            onClick={(event) => onRightButtonClick?.(event)}
-            aria-label={resolvedRightButtonAriaLabel}
-          >
-            {rightButtonIcon}
-          </button>
-        )}
-        {!rightButtonIcon && rightIcon ? (
-          <span className={styles.rightIcon} aria-hidden='true'>
-            {rightIcon}
-          </span>
-        ) : null}
-      </div>
+      {variant === 'text' && (
+        <div
+          className={clsx(
+            styles.field,
+            styles[appearance],
+            styles[status],
+            fieldClassName
+          )}
+        >
+          {leftIcon ? (
+            <span className={styles.leftIcon} aria-hidden='true'>
+              {leftIcon}
+            </span>
+          ) : null}
+          <input
+            ref={ref}
+            id={inputId}
+            className={styles.input}
+            type={type}
+            value={value}
+            onChange={onChange}
+            placeholder={placeholder}
+            disabled={disabled}
+            aria-describedby={messageId}
+            aria-invalid={status === 'error' || undefined}
+            {...props}
+          />
+          {rightButtonIcon && (
+            <button
+              type='button'
+              className={styles.iconButton}
+              onClick={(event) => onRightButtonClick?.(event)}
+              aria-label={resolvedRightButtonAriaLabel}
+            >
+              {rightButtonIcon}
+            </button>
+          )}
+          {!rightButtonIcon && rightIcon ? (
+            <span className={styles.rightIcon} aria-hidden='true'>
+              {rightIcon}
+            </span>
+          ) : null}
+        </div>
+      )}
+
+      {variant === 'textarea' && (
+        <div
+          className={clsx(
+            styles.field,
+            styles[appearance],
+            styles[status],
+            fieldClassName
+          )}
+        >
+          <textarea
+            ref={textareaRef}
+            id={inputId}
+            className={styles.textarea}
+            value={value}
+            onChange={onAreatextChange}
+            placeholder={placeholder}
+            disabled={disabled}
+            aria-describedby={messageId}
+            aria-invalid={status === 'error' || undefined}
+          />
+        </div>
+      )}
 
       {message ? (
         <p

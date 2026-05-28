@@ -102,3 +102,9 @@
 .success {
   border-color: var(--action-color, #508826);
 }
+
+.textarea {
+  height: 100%;
+  width: 100%;
+  resize: none;
+}

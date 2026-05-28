@@ -191,3 +191,12 @@ export const PasswordVisible: Story = {
     onRightButtonClick: fn()
   }
 };
+
+export const Textarea: Story = {
+  args: {
+    placeholder: 'Написать текст',
+    variant: 'textarea',
+    value:
+      'Lorem ipsum dolor sit amet consectetur adipisicing elit. Temporibus facilis nihil, atque pariatur adipisci officiis error quis, incidunt, quae labore ut alias maiores natus ea reiciendis dicta porro ab voluptatum.'
+  }
+};

@@ -13,7 +13,7 @@ const images: string[] = [
 ];
 
 const meta: Meta<typeof ImageGallery> = {
-  title: 'Shared/ImageGallery',
+  title: 'UI/ImageGallery',
   component: ImageGallery,
   parameters: {
     layout: 'centered'

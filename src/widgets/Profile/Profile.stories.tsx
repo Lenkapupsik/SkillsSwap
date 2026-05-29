@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Profile } from './Profile'
 
 const meta: Meta<typeof Profile> = {
-  title: 'shared/components/Profile',
+  title: 'Widgets/Profile',
   component: Profile,
   parameters: {
     layout: 'centered',

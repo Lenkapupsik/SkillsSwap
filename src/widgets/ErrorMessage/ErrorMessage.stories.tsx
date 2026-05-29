@@ -3,7 +3,7 @@ import { ErrorMessage } from './ErrorMessage';
 import { BrowserRouter } from 'react-router-dom';
 
 const meta: Meta<typeof ErrorMessage> = {
-  title: 'Shared/ErrorMessage',
+  title: 'Widgets/ErrorMessage',
   component: ErrorMessage,
   tags: ['autodocs'],
   parameters: {

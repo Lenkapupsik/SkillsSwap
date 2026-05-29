@@ -44,7 +44,7 @@ const messages: TProfileMessage[] = [
 ];
 
 const meta = {
-  title: 'widgets/MessageBoard',
+  title: 'Widgets/MessageBoard',
   component: MessageBoard,
   parameters: {
     layout: 'center'

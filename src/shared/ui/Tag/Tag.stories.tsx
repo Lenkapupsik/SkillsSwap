@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Tag } from './Tag';
 
 const meta: Meta<typeof Tag> = {
-  title: 'shared/Tag',
+  title: 'UI/Tag',
   component: Tag,
   tags: ['autodocs']
 };

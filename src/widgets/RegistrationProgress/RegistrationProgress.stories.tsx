@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { RegistrationProgress } from './RegistrationProgress';
 
 const meta: Meta<typeof RegistrationProgress> = {
-  title: 'Shared/RegistrationProgress',
+  title: 'Widgets/RegistrationProgress',
   component: RegistrationProgress,
   tags: ['autodocs']
 };

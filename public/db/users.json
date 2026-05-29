@@ -9,10 +9,11 @@
     "subcategoriesId": ["22", "27"],
     "createdAt": "10.03.2026",
     "avatar": "/db/avatars/avatar-women-1.jpg",
-    "favorite": ["3", "5", "8", "12"],
+    "favoriteByYou": ["10", "11", "12", "13"],
     "description": "Привет! Люблю изучать языки, уютные кофейни и путешествия без чёткого плана.",
     "email": "1@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "2",
@@ -24,10 +25,11 @@
     "subcategoriesId": ["36", "42"],
     "createdAt": "12.03.2026",
     "avatar": "/db/avatars/avatar-man-1.jpg",
-    "favorite": ["1", "4", "9"],
+    "favoriteByYou": ["10", "11", "12", "13"],
     "description": "Привет! Работаю с командами и люблю превращать хаос в понятную систему.",
     "email": "2@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "3",
@@ -39,10 +41,11 @@
     "subcategoriesId": ["9", "11"],
     "createdAt": "05.02.2026",
     "avatar": "/db/avatars/avatar-women-2.jpg",
-    "favorite": ["2", "7", "10"],
+    "favoriteByYou": ["10", "11", "12", "13"],
     "description": "Привет! Обожаю атмосферные фото, музыку в наушниках и долгие прогулки по городу.",
     "email": "3@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "4",
@@ -54,10 +57,11 @@
     "subcategoriesId": ["23", "24"],
     "createdAt": "14.04.2026",
     "avatar": "/db/avatars/avatar-man-2.jpg",
-    "favorite": ["1", "6", "11"],
+    "favoriteByYou": ["10", "11", "12", "13"],
     "description": "Привет! Люблю планировать, вести заметки и искать баланс между работой и отдыхом.",
     "email": "4@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "5",
@@ -69,10 +73,11 @@
     "subcategoriesId": ["30", "35"],
     "createdAt": "20.01.2026",
     "avatar": "/db/avatars/avatar-women-3.jpg",
-    "favorite": ["4", "7", "15"],
+    "favoriteByYou": ["10", "11", "12", "13"],
     "description": "Привет! Пеку десерты для друзей и считаю, что уют начинается с кухни.",
     "email": "5@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "6",
@@ -84,10 +89,11 @@
     "subcategoriesId": ["6", "8"],
     "createdAt": "18.02.2026",
     "avatar": "/db/avatars/avatar-man-3.jpg",
-    "favorite": ["2", "5", "9"],
+    "favoriteByYou": ["10", "11", "12", "13"],
     "description": "Привет! Снимаю и монтирую видео, люблю динамичные кадры и хороший звук.",
     "email": "6@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": 7,
@@ -99,10 +105,11 @@
     "subcategoriesId": ["18", "21"],
     "createdAt": "25.03.2026",
     "avatar": "/db/avatars/avatar-women-4.jpg",
-    "favorite": ["1", "3", "8"],
+    "favoriteByYou": ["10", "11", "12", "13"],
     "description": "Привет! Практикую йогу и люблю спокойные вечера без лишней суеты.",
     "email": "7@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "8",
@@ -114,10 +121,11 @@
     "subcategoriesId": ["7", "30"],
     "createdAt": "11.04.2026",
     "avatar": "/db/avatars/avatar-man-4.jpg",
-    "favorite": ["6", "12", "14"],
+    "favoriteByYou": ["10", "11", "12", "13"],
     "description": "Привет! Интересуюсь азиатской культурой и учу китайский для путешествий.",
     "email": "8@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "9",
@@ -129,10 +137,11 @@
     "subcategoriesId": ["22", "29"],
     "createdAt": "09.01.2026",
     "avatar": "/db/avatars/avatar-women-5.jpg",
-    "favorite": ["2", "5", "7"],
+    "favoriteByYou": ["10", "11", "12", "13"],
     "description": "Привет! Люблю осознанность, спокойные прогулки и разговоры по душам.",
     "email": "9@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "10",
@@ -144,10 +153,11 @@
     "subcategoriesId": ["40", "41"],
     "createdAt": "16.04.2026",
     "avatar": "/db/avatars/avatar-man-5.jpg",
-    "favorite": ["1", "4", "8"],
+    "favoriteByYou": ["21", "22", "23"],
     "description": "Привет! Изучаю техники быстрого обучения и люблю делиться полезными лайфхаками.",
     "email": "10@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
   },
   {
     "id": "11",
@@ -159,10 +169,11 @@
     "subcategoriesId": ["9", "13"],
     "createdAt": "04.04.2026",
     "avatar": "/db/avatars/avatar-women-6.jpg",
-    "favorite": ["1", "7", "10"],
+    "favoriteByYou": ["21", "22", "23"],
     "description": "Привет! Люблю визуальное искусство, пленочную фотографию и атмосферные выставки.",
     "email": "11@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
   },
   {
     "id": "12",
@@ -174,10 +185,11 @@
     "subcategoriesId": ["37", "40"],
     "createdAt": "11.02.2026",
     "avatar": "/db/avatars/avatar-man-6.jpg",
-    "favorite": ["2", "4", "8"],
+    "favoriteByYou": ["21", "22", "23"],
     "description": "Привет! Интересуюсь эффективной работой команд и здоровым образом жизни.",
     "email": "12@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
   },
   {
     "id": "13",
@@ -189,10 +201,11 @@
     "subcategoriesId": ["23", "24"],
     "createdAt": "20.03.2026",
     "avatar": "/db/avatars/avatar-women-7.jpg",
-    "favorite": ["5", "11", "16"],
+    "favoriteByYou": ["21", "22", "23"],
     "description": "Привет! Люблю спокойствие, растяжку и прогулки на свежем воздухе.",
     "email": "13@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
   },
   {
     "id": "14",
@@ -204,10 +217,11 @@
     "subcategoriesId": ["5", "6"],
     "createdAt": "01.04.2026",
     "avatar": "/db/avatars/avatar-man-7.jpg",
-    "favorite": ["1", "3", "12"],
+    "favoriteByYou": ["21", "22", "23"],
     "description": "Привет! Создаю видео для соцсетей и люблю рассказывать истории через монтаж.",
     "email": "14@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "15",
@@ -219,10 +233,11 @@
     "subcategoriesId": ["30", "33"],
     "createdAt": "13.01.2026",
     "avatar": "/db/avatars/avatar-women-8.jpg",
-    "favorite": ["2", "9", "14"],
+    "favoriteByYou": ["21", "22", "23"],
     "description": "Привет! Обожаю языки, сериалы в оригинале и новые знакомства.",
     "email": "15@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "16",
@@ -234,10 +249,11 @@
     "subcategoriesId": ["19", "21"],
     "createdAt": "06.03.2026",
     "avatar": "/db/avatars/avatar-man-8.jpg",
-    "favorite": ["6", "10", "15"],
+    "favoriteByYou": ["21", "22", "23"],
     "description": "Привет! Люблю порядок, планирование и удобные системы хранения.",
     "email": "16@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "17",
@@ -249,10 +265,11 @@
     "subcategoriesId": ["34", "35"],
     "createdAt": "28.02.2026",
     "avatar": "/db/avatars/avatar-women-9.jpg",
-    "favorite": ["3", "8", "11"],
+    "favoriteByYou": ["21", "22", "23"],
     "description": "Привет! Люблю готовить для близких и делать уютные домашние ужины.",
     "email": "17@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "18",
@@ -264,10 +281,11 @@
     "subcategoriesId": ["24", "25"],
     "createdAt": "17.04.2026",
     "avatar": "/db/avatars/avatar-man-9.jpg",
-    "favorite": ["1", "7"],
+    "favoriteByYou": ["21", "22", "23"],
     "description": "Привет! Увлекаюсь азиатской культурой, музыкой и изучением языков.",
     "email": "18@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "19",
@@ -279,10 +297,11 @@
     "subcategoriesId": ["18", "29"],
     "createdAt": "19.03.2026",
     "avatar": "/db/avatars/avatar-women-10.jpg",
-    "favorite": ["4", "12", "18"],
+    "favoriteByYou": ["21", "22", "23"],
     "description": "Привет! Практикую mindfulness и люблю творческие занятия для души.",
     "email": "19@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "20",
@@ -294,10 +313,11 @@
     "subcategoriesId": ["9", "10"],
     "createdAt": "08.04.2026",
     "avatar": "/db/avatars/avatar-man-10.jpg",
-    "favorite": ["5", "9", "17"],
+    "favoriteByYou": [],
     "description": "Привет! Интересуюсь саморазвитием и люблю читать по несколько книг одновременно.",
     "email": "20@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "21",
@@ -309,10 +329,11 @@
     "subcategoriesId": ["31", "33"],
     "createdAt": "21.04.2026",
     "avatar": "/db/avatars/avatar-women-11.jpg",
-    "favorite": ["2", "8", "20"],
+    "favoriteByYou": [],
     "description": "Привет! Люблю снимать людей и искать красивые детали в обычных вещах.",
     "email": "21@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": ["10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]
   },
   {
     "id": "22",
@@ -324,10 +345,11 @@
     "subcategoriesId": ["23", "29"],
     "createdAt": "24.02.2026",
     "avatar": "/db/avatars/avatar-man-11.jpg",
-    "favorite": ["1", "6", "16"],
+    "favoriteByYou": [],
     "description": "Привет! Работаю в digital и люблю развивать людей внутри команды.",
     "email": "22@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": ["10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]
   },
   {
     "id": "23",
@@ -339,10 +361,11 @@
     "subcategoriesId": ["17", "21"],
     "createdAt": "07.03.2026",
     "avatar": "/db/avatars/avatar-women-12.jpg",
-    "favorite": ["3", "10", "14"],
+    "favoriteByYou": [],
     "description": "Привет! Йога помогает мне держать баланс и сохранять спокойствие каждый день.",
     "email": "23@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": ["10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]
   },
   {
     "id": "24",
@@ -354,10 +377,11 @@
     "subcategoriesId": ["2", "4"],
     "createdAt": "30.01.2026",
     "avatar": "/db/avatars/avatar-man-12.jpg",
-    "favorite": ["4", "11"],
+    "favoriteByYou": [],
     "description": "Привет! Монтирую видео и люблю делать визуал, который цепляет внимание.",
     "email": "24@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "25",
@@ -369,10 +393,11 @@
     "subcategoriesId": ["36", "38"],
     "createdAt": "09.02.2026",
     "avatar": "/db/avatars/avatar-women-13.jpg",
-    "favorite": ["6", "9", "15"],
+    "favoriteByYou": [],
     "description": "Привет! Люблю английский, путешествия и атмосферу маленьких европейских городов.",
     "email": "25@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "26",
@@ -384,10 +409,11 @@
     "subcategoriesId": ["10", "11"],
     "createdAt": "02.04.2026",
     "avatar": "/db/avatars/avatar-women-14.jpg",
-    "favorite": ["2", "5", "18"],
+    "favoriteByYou": [],
     "description": "Привет! Обожаю готовить десерты, пробовать новые рецепты и устраивать домашние вечера.",
     "email": "26@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "27",
@@ -399,10 +425,11 @@
     "subcategoriesId": ["22", "23"],
     "createdAt": "15.03.2026",
     "avatar": "/db/avatars/avatar-man-13.jpg",
-    "favorite": ["1", "9", "21", "34", "40"],
+    "favoriteByYou": [],
     "description": "Привет! Люблю продуктивность, чёткие планы и красивые фотографии городов.",
     "email": "27@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "28",
@@ -414,10 +441,11 @@
     "subcategoriesId": ["30", "35"],
     "createdAt": "11.01.2026",
     "avatar": "/db/avatars/avatar-women-15.jpg",
-    "favorite": ["4", "7", "16"],
+    "favoriteByYou": [],
     "description": "Привет! Интересуюсь психологией, осознанностью и практиками внутреннего баланса.",
     "email": "28@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "29",
@@ -429,10 +457,11 @@
     "subcategoriesId": ["6", "7"],
     "createdAt": "27.02.2026",
     "avatar": "/db/avatars/avatar-man-14.jpg",
-    "favorite": ["3", "8", "12"],
+    "favoriteByYou": [],
     "description": "Привет! Люблю изучать языки, азиатскую культуру и смотреть фильмы в оригинале.",
     "email": "29@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "30",
@@ -444,10 +473,11 @@
     "subcategoriesId": ["37", "41"],
     "createdAt": "18.04.2026",
     "avatar": "/db/avatars/avatar-women-16.jpg",
-    "favorite": ["5", "11", "20", "26"],
+    "favoriteByYou": [],
     "description": "Привет! Люблю ловить красивые моменты на камеру и вдохновляться путешествиями.",
     "email": "30@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "31",
@@ -459,10 +489,11 @@
     "subcategoriesId": ["22", "28"],
     "createdAt": "12.02.2026",
     "avatar": "/db/avatars/avatar-women-17.jpg",
-    "favorite": ["2", "6", "14", "15"],
+    "favoriteByYou": [],
     "description": "Привет! Люблю спокойные тренировки, творчество и атмосферные вечера с книгой.",
     "email": "31@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "32",
@@ -474,10 +505,11 @@
     "subcategoriesId": ["18", "37"],
     "createdAt": "08.03.2026",
     "avatar": "/db/avatars/avatar-man-15.jpg",
-    "favorite": ["5", "8"],
+    "favoriteByYou": [],
     "description": "Привет! Работаю в IT и люблю выстраивать процессы, которые реально работают.",
     "email": "32@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "33",
@@ -489,10 +521,11 @@
     "subcategoriesId": ["23", "24"],
     "createdAt": "27.04.2026",
     "avatar": "/db/avatars/avatar-women-18.jpg",
-    "favorite": ["3", "9", "21"],
+    "favoriteByYou": [],
     "description": "Привет! Люблю английский, кино в оригинале и творческие проекты.",
     "email": "33@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "34",
@@ -504,10 +537,11 @@
     "subcategoriesId": ["30", "31"],
     "createdAt": "14.04.2026",
     "avatar": "/db/avatars/avatar-man-16.jpg",
-    "favorite": ["4", "10"],
+    "favoriteByYou": [],
     "description": "Привет! Монтирую видео и интересуюсь современными образовательными форматами.",
     "email": "34@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "35",
@@ -519,10 +553,11 @@
     "subcategoriesId": ["39", "42"],
     "createdAt": "05.01.2026",
     "avatar": "/db/avatars/avatar-women-19.jpg",
-    "favorite": ["1", "6", "15", "21"],
+    "favoriteByYou": [],
     "description": "Привет! Люблю уют, вкусную еду и спокойный ритм жизни без суеты.",
     "email": "35@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "36",
@@ -534,10 +569,11 @@
     "subcategoriesId": ["1", "3"],
     "createdAt": "18.03.2026",
     "avatar": "/db/avatars/avatar-man-17.jpg",
-    "favorite": ["2", "11", "18", "25", "28"],
+    "favoriteByYou": [],
     "description": "Привет! Изучаю китайский язык и люблю пробовать новое в обучении.",
     "email": "36@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "37",
@@ -549,10 +585,11 @@
     "subcategoriesId": ["9", "15"],
     "createdAt": "22.02.2026",
     "avatar": "/db/avatars/avatar-women-20.jpg",
-    "favorite": ["5", "7", "16"],
+    "favoriteByYou": [],
     "description": "Привет! Обожаю фотографию, музыку и красивые кадры в путешествиях.",
     "email": "37@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "38",
@@ -564,10 +601,11 @@
     "subcategoriesId": ["2", "8"],
     "createdAt": "09.04.2026",
     "avatar": "/db/avatars/avatar-man-18.jpg",
-    "favorite": ["1", "12", "20"],
+    "favoriteByYou": [],
     "description": "Привет! Интересуюсь развитием памяти, скорочтением и обучением без стресса.",
     "email": "38@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "39",
@@ -579,10 +617,11 @@
     "subcategoriesId": ["19", "21"],
     "createdAt": "16.01.2026",
     "avatar": "/db/avatars/avatar-women-21.jpg",
-    "favorite": ["6", "9", "13"],
+    "favoriteByYou": [],
     "description": "Привет! Практикую mindfulness и люблю проводить время на природе.",
     "email": "39@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   },
   {
     "id": "40",
@@ -594,9 +633,10 @@
     "subcategoriesId": ["25", "27"],
     "createdAt": "29.03.2026",
     "avatar": "/db/avatars/avatar-women-22.jpg",
-    "favorite": ["8", "14"],
+    "favoriteByYou": [],
     "description": "Привет! Люблю йогу, музыку и людей, которые вдохновляют на развитие.",
     "email": "40@yandex.ru",
-    "password": "12345678"
+    "password": "12345678",
+    "likes": []
   }
 ]

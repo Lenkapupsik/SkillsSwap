@@ -26,15 +26,15 @@ const categories: CategoryMap = (mockCategories as TMockCategory[]).reduce(
 );
 
 export function getCategoryById(id: string): TCategory {
-  if (mockCategories[id]) {
-    return mockCategories[id];
+  if (categories[id]) {
+    return categories[id];
   } else {
     throw new Error(`Category with id ${id} not found`);
   }
 }
 
 export function getAllCategories(): TCategory[] {
-  return Object.values(mockCategories);
+  return Object.values(categories);
 }
 
 export default categories;

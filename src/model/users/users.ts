@@ -3,8 +3,10 @@ import { getSubcategoryById } from '../subCategories/subCategories';
 import { getSkillById } from '../skills/skills';
 import { getTownById } from '../towns/towns';
 import type { TUser } from '../../shared/lib/types';
+import { v4 as uuidv4 } from 'uuid';
 
-type TSkillSearch = 'all' | 'canTeach' | 'wishToLearn';
+export type TSkillFilter = 'all' | 'teach' | 'learn';
+export type TGenderFilter = 'all' | 'male' | 'female';
 
 type TMockUser = {
   id: string;
@@ -46,11 +48,19 @@ const users: TUser[] = mockUsers.map((user: TMockUser) => {
 
 export default users;
 
-export function addUser(user: TUser): void {
-  users.push(user);
+export function addUser(user: TUser): string {
+  const newUser = {
+    ...user,
+    id: uuidv4(),
+    createdAt: new Date(),
+    favoriteByYou: [],
+    likes: []
+  };
+  users.push(newUser);
+  return newUser.id;
 }
 
-export function updateUser(user: TUser): void {
+export function updateUser(user: TUser): string {
   const currentUser = getUserById(user.id);
   if (currentUser) {
     currentUser.name = user.name;
@@ -61,6 +71,7 @@ export function updateUser(user: TUser): void {
     currentUser.description = user.description;
     currentUser.email = user.email;
   }
+  return user.id;
 }
 
 export function getAllUsers(): TUser[] {
@@ -120,9 +131,9 @@ export function filterUsersByGender(users: TUser[], gender: string): TUser[] {
   });
 }
 
-export function filterUsersBySearchType(
+export function filterUsersBySkillType(
   users: TUser[],
-  skillSearch: TSkillSearch,
+  skillSearch: TSkillFilter,
   skillId: string[],
   subCategoryId: string[]
 ): TUser[] {
@@ -141,13 +152,13 @@ export function filterUsersBySearchType(
           }
         });
       });
-    } else if (skillSearch === 'canTeach') {
+    } else if (skillSearch === 'teach') {
       users.forEach((user) => {
         if (skillId.includes(user.skill.id)) {
           result.add(user);
         }
       });
-    } else if (skillSearch === 'wishToLearn') {
+    } else if (skillSearch === 'learn') {
       users.forEach((user) => {
         subCategoryId.forEach((subId) => {
           if (user.subcategories.some((sub) => sub.id === subId)) {
@@ -158,4 +169,27 @@ export function filterUsersBySearchType(
     }
   }
   return Array.from(result);
+}
+
+export function filterUsers(
+  gender: TGenderFilter,
+  cityIds: string[],
+  skillType: TSkillFilter,
+  skillIds: string[],
+  categoryId: string[]
+): TUser[] {
+  let result: TUser[] = users;
+  if (gender) {
+    result = filterUsersByGender(result, gender);
+  }
+  if (cityIds.length > 0 && result) {
+    result = filterUsersByTown(result, cityIds);
+  }
+  if ((skillIds.length > 0 || categoryId.length > 0) && result) {
+    result = filterUsersBySkillType(result, skillType, skillIds, categoryId);
+  }
+  if (result) {
+    result = sortUsersByCreationDate(result);
+  }
+  return result;
 }

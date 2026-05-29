@@ -1,6 +1,7 @@
 import mockSkills from '../../../public/db/skills.json';
 import type { TSkill } from '../../shared/lib/types';
 import subcategories from '../subCategories/subCategories';
+import { v4 as uuidv4 } from 'uuid';
 
 type TMockSkill = {
   id: string;
@@ -26,6 +27,12 @@ const skills: SkillMap = (mockSkills as TMockSkill[]).reduce((acc, skill) => {
 }, {} as SkillMap);
 
 export default skills;
+
+export function addSkill(skill: TSkill): string {
+  const newSkill: TSkill = { ...skill, id: uuidv4() };
+  skills[newSkill.id] = newSkill;
+  return newSkill.id;
+}
 
 export function getSkillById(id: string): TSkill {
   if (skills[id]) {

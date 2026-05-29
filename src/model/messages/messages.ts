@@ -1,9 +1,17 @@
 import type { TProfileMessage } from '../../shared/lib/types';
+import { v4 as uuidv4 } from 'uuid';
 
 const messages: TProfileMessage[] = [];
 
-export function addMessage(message: TProfileMessage) {
-  messages.push(message);
+export function addMessage(message: TProfileMessage): string {
+  const newMessage: TProfileMessage = {
+    ...message,
+    id: uuidv4(),
+    status: 'unread',
+    createdAt: new Date()
+  };
+  messages.push(newMessage);
+  return newMessage.id;
 }
 
 export function getMessagesByRecipientId(userId: string): TProfileMessage[] {
@@ -19,19 +27,24 @@ export function markMessageAsRead(messageId: string) {
   if (message) {
     message.status = 'read';
   }
+  return message;
 }
-export function clearMessages(userId: string) {
+export function clearMessages(userId: string): string {
   messages.forEach((message) => {
     if (message.senderId !== userId && message.status === 'read') {
       messages.splice(messages.indexOf(message), 1);
     }
   });
+  return userId;
 }
 
-export function readAllMessages(userId: string) {
+export function readAllMessages(userId: string): string {
   messages.forEach((message) => {
     if (message.recipientId === userId && message.status === 'unread') {
       message.status = 'read';
     }
   });
+  return userId;
 }
+
+export default messages;

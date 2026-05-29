@@ -55,14 +55,14 @@ export interface TUser {
   avatar: string;
   favoriteByYou?: string[]; // id избранных пользователей
   likes?: string[]; // id пользователей, которые добавили вас в избранное
-  description: string;
+  description?: string;
   email: string;
   password: string;
 }
 
 export type TNewUser = Omit<
   TUser,
-  'id' | 'createdAt' | 'favoriteByYou' | 'likes'
+  'id' | 'createdAt' | 'favoriteByYou' | 'likes' | 'description'
 >;
 
 export type TNewMessage = Omit<TProfileMessage, 'id' | 'createdAt'>;

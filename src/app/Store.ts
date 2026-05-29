@@ -3,10 +3,11 @@ import { combineSlices, configureStore } from '@reduxjs/toolkit';
 import {
   useDispatch as dispatchHook,
   useSelector as selectorHook,
-  type TypedUseSelectorHook
+  type TypedUseSelectorHook,
 } from 'react-redux';
+import authSlice from '../features/auth/authSlice';
 
-const rootReducer = combineSlices();
+const rootReducer = combineSlices(authSlice);
 
 const store = configureStore({
   reducer: rootReducer,

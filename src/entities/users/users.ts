@@ -46,9 +46,11 @@ const users: TUser[] = mockUsers.map((user: TMockUser) => {
   };
 });
 
+let currentUser = null;
+
 export default users;
 
-export function registerUser(user: TNewUser): string {
+export function registerUser(user: TNewUser): TUser {
   if (getUserByEmail(user.email)) {
     throw new Error('Email is already used');
   }
@@ -60,35 +62,48 @@ export function registerUser(user: TNewUser): string {
     likes: []
   };
   users.push(newUser);
-  return newUser.id;
+  return newUser;
 }
 
-export function updateUser(user: TUser): string {
+export function updateUser(user: TUser): TUser {
   const potentialUser = getUserByEmail(user.email);
   if (potentialUser && potentialUser.email != user.email) {
     throw new Error('Email is already used');
   }
 
-  const currentUser = getUserById(user.id);
-  if (currentUser) {
-    currentUser.name = user.name;
-    currentUser.gender = user.gender;
-    currentUser.birthdate = user.birthdate;
-    currentUser.town = user.town;
-    currentUser.avatar = user.avatar;
-    currentUser.description = user.description;
-    currentUser.email = user.email;
+  const updatedUser = getUserById(user.id);
+  if (updatedUser) {
+    updatedUser.name = user.name;
+    updatedUser.gender = user.gender;
+    updatedUser.birthdate = user.birthdate;
+    updatedUser.town = user.town;
+    updatedUser.avatar = user.avatar;
+    updatedUser.description = user.description;
+    updatedUser.email = user.email;
   }
-  return user.id;
+  currentUser = user;
+  return user;
 }
 
-export function authorizeUser(email: string, password: string): TUser | null {
-  const user = getUserByEmail(email);
-  if (user && user.password === password) {
+export function authorizeUser(data: {
+  email: string;
+  password: string;
+}): TUser | null {
+  const user = getUserByEmail(data.email);
+  if (user && user.password === data.password) {
+    currentUser = user;
     return user;
   } else {
     return null;
   }
+}
+
+export function getCurrentUser(): TUser | null {
+  return currentUser;
+}
+
+export function logoutUser(): void {
+  currentUser = null;
 }
 
 export function getAllUsers(): TUser[] {

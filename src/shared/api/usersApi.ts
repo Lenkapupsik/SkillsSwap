@@ -1,4 +1,4 @@
-import type { TUser } from '../../shared/lib/types';
+import type { TNewUser, TUser } from '../../shared/lib/types';
 import users, {
   registerUser,
   filterUsers,
@@ -7,14 +7,15 @@ import users, {
   type TCategoryFilter,
   authorizeUser,
   sortUsersByLikes,
-  sortUsersByCreationDate
+  sortUsersByCreationDate,
+  getCurrentUser
 } from '../../entities/users/users';
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const delayTime = 3000;
 
-export const registerUserApi = (user: TUser) => {
+export const registerUserApi = (user: TNewUser) => {
   return new Promise((resolve, reject) => {
     delay(delayTime).then(() => {
       const newUserId = registerUser(user);
@@ -30,9 +31,9 @@ export const registerUserApi = (user: TUser) => {
 export const updateUserApi = (user: TUser) => {
   return new Promise((resolve, reject) => {
     delay(delayTime).then(() => {
-      const userId = updateUser(user);
-      if (userId) {
-        resolve(userId);
+      const updatedUser = updateUser(user);
+      if (updatedUser) {
+        resolve(updatedUser);
       } else {
         reject('error');
       }
@@ -40,15 +41,36 @@ export const updateUserApi = (user: TUser) => {
   });
 };
 
-export const authorizeUserApi = (email: string, password: string) => {
+export const authorizeUserApi = (data: { email: string; password: string }) => {
   return new Promise((resolve, reject) => {
     delay(delayTime).then(() => {
-      const user = authorizeUser(email, password);
+      const user = authorizeUser(data);
       if (user) {
         resolve(user);
       } else {
         reject('error');
       }
+    });
+  });
+};
+
+export const getUserApi = () => {
+  return new Promise((resolve, reject) => {
+    delay(delayTime).then(() => {
+      const user = getCurrentUser();
+      if (user) {
+        resolve(user);
+      } else {
+        reject('error');
+      }
+    });
+  });
+};
+
+export const logoutUserApi = () => {
+  return new Promise((resolve, reject) => {
+    delay(delayTime).then(() => {
+      resolve('success');
     });
   });
 };
@@ -95,18 +117,18 @@ export const filterUsersApi = (
   gender: TGenderFilter,
   cityIds: string[],
   skillType: TCategoryFilter,
-  skillIds: string[],
-  categoryId: string[]
+  subcategoryIds: string[],
+  categoryIds: string[]
 ) => {
   return new Promise((resolve, reject) => {
     delay(delayTime).then(() => {
-      const users = filterUsers(
+      const users = filterUsers({
         gender,
         cityIds,
         skillType,
-        skillIds,
-        categoryId
-      );
+        subcategoryIds,
+        categoryIds
+      });
       if (users) {
         resolve(users);
       } else {

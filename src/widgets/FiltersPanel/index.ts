@@ -9,4 +9,4 @@ export type {
   TUser,
   FiltersState,
   SkillTypeFilterValue,
-} from '../../shared/lib/types';
+} from '../../shared/lib/types'; 

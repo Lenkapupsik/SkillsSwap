@@ -1,4 +1,3 @@
-// src/widgets/FiltersPanel/FiltersPanel.stories.tsx
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FiltersPanel } from './FiltersPanel';
@@ -63,10 +62,10 @@ export const Default: Story = {
         setSkillType,
         setGender,
         toggleCity,
-        toggleSkill,
+        toggleCategory,
+        toggleSubcategory,
         resetFilters,
-        activeFiltersCount,
-      } = useFilters(emptyUsers);
+      } = useFilters(emptyUsers, mockSubcategories);
 
       return (
         <div style={{ padding: '20px', background: '#f5f7f2', minHeight: '100vh' }}>
@@ -78,9 +77,9 @@ export const Default: Story = {
             onSkillTypeChange={setSkillType}
             onGenderChange={setGender}
             onCityToggle={toggleCity}
-            onSkillToggle={toggleSkill}
+            onCategoryToggle={toggleCategory}
+            onSubcategoryToggle={toggleSubcategory}
             onReset={resetFilters}
-            activeFiltersCount={activeFiltersCount}
           />
         </div>
       );

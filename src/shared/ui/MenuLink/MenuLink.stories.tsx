@@ -4,7 +4,7 @@ import { MenuLink } from './MenuLink';
 import { BrowserRouter } from 'react-router-dom';
 
 const meta: Meta<typeof MenuLink> = {
-  title: 'shared/MenuLink',
+  title: 'UI/MenuLink',
   component: MenuLink
 };
 

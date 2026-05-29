@@ -1,4 +1,3 @@
-// src/widgets/FiltersPanel/icons.tsx
 
 /** Стрелка вниз/вверх для раскрытия подкатегорий */
 export const ChevronIcon = ({ isExpanded }: { isExpanded: boolean }) => (
@@ -24,9 +23,6 @@ export const ChevronIcon = ({ isExpanded }: { isExpanded: boolean }) => (
   </svg>
 );
 
-// src/widgets/FiltersPanel/icons.tsx
-
-// src/widgets/FiltersPanel/icons.tsx
 
 /** Крестик для кнопки сброса */
 export const CloseIcon = () => (

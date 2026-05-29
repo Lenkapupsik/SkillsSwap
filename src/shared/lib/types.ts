@@ -1,12 +1,12 @@
 // Статус сообщения
-export type MessageStatus = 'read' | 'unread';
+export type TMessageStatus = 'read' | 'unread';
 
 // Сообщение в профиле
-export type ProfileMessage = {
+export type TProfileMessage = {
   id: string;
   senderId: string;
   recipientId: string;
-  status: MessageStatus;
+  status: TMessageStatus;
   title: string;
   message: string;
   createdAt: Date;
@@ -67,5 +67,6 @@ export interface FiltersState {
   skillType: SkillTypeFilterValue;
   gender: 'all' | 'male' | 'female';
   cityIds: string[];
-  skillIds: string[];
+  categoryIds: string[];
+  subcategoryIds: string[];
 }

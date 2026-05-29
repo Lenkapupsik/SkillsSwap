@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { RadioButton } from './RadioButton';
 
 const meta: Meta<typeof RadioButton> = {
-  title: 'shared/RadioButton',
+  title: 'UI/RadioButton',
   component: RadioButton
 };
 

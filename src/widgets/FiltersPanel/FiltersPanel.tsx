@@ -1,4 +1,3 @@
-// src/widgets/FiltersPanel/FiltersPanel.tsx
 
 import { useState, useMemo, useCallback } from 'react';
 import clsx from 'clsx';
@@ -16,10 +15,10 @@ export interface FiltersPanelProps {
   onSkillTypeChange: (value: SkillTypeFilterValue) => void;
   onGenderChange: (value: FiltersState['gender']) => void;
   onCityToggle: (cityId: string, checked: boolean) => void;
-  onSkillToggle: (skillId: string, checked: boolean) => void;
+  onCategoryToggle: (categoryId: string, checked: boolean) => void;
+  onSubcategoryToggle: (subcategoryId: string, categoryId: string, checked: boolean) => void;
   onReset: () => void;
   className?: string;
-  activeFiltersCount: number;
 }
 
 export function FiltersPanel({
@@ -30,22 +29,39 @@ export function FiltersPanel({
   onSkillTypeChange,
   onGenderChange,
   onCityToggle,
-  onSkillToggle,
+  onCategoryToggle,
+  onSubcategoryToggle,
   onReset,
   className = '',
-  activeFiltersCount,
 }: FiltersPanelProps) {
   const [expandedCategories, setExpandedCategories] = useState<Set<string>>(new Set());
   const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
   const [showAllCategories, setShowAllCategories] = useState(false);
   const [showAllTowns, setShowAllTowns] = useState(false);
 
+  const subsByCategory = useMemo(() => {
+    const map = new Map<string, TSubcategory[]>();
+    subcategories.forEach(sub => {
+      const list = map.get(sub.category.id) || [];
+      list.push(sub);
+      map.set(sub.category.id, list);
+    });
+    return map;
+  }, [subcategories]);
+
+  const activeFiltersCount = useMemo(() => {
+    return (
+      (filters.skillType !== 'all' ? 1 : 0) +
+      (filters.gender !== 'all' ? 1 : 0) +
+      filters.cityIds.length +
+      filters.categoryIds.length +
+      filters.subcategoryIds.length
+    );
+  }, [filters]);
+
   const handleCategoryChange = useCallback(
     (categoryId: string, checked: boolean) => {
-      // Выбираем/снимаем категорию
-      onSkillToggle(categoryId, checked);
-
-      // Раскрываем подкатегории при выборе, скрываем при снятии
+      onCategoryToggle(categoryId, checked);
       setExpandedCategories(prev => {
         const next = new Set(prev);
         if (checked) {
@@ -56,7 +72,7 @@ export function FiltersPanel({
         return next;
       });
     },
-    [onSkillToggle]
+    [onCategoryToggle]
   );
 
   const visibleCategories = useMemo(() => {
@@ -66,10 +82,6 @@ export function FiltersPanel({
   const visibleTowns = useMemo(() => {
     return showAllTowns ? towns : towns.slice(0, 5);
   }, [towns, showAllTowns]);
-
-  const getSubcategories = (categoryId: string) => {
-    return subcategories.filter(s => s.category.id === categoryId);
-  };
 
   return (
     <aside className={clsx(styles.filtersPanel, className)}>
@@ -105,13 +117,22 @@ export function FiltersPanel({
         <h3 className={styles.sectionTitle}>Навыки</h3>
         <div className={styles.list}>
           {visibleCategories.map(category => {
+            const subs = subsByCategory.get(category.id) || [];
+            const hasSubs = subs.length > 0;
             const isExpanded = expandedCategories.has(category.id);
             const isHovered = hoveredCategory === category.id;
-            const subs = getSubcategories(category.id);
-            const hasSubs = subs.length > 0;
+
+            // Шеврон виден либо при наведении, либо когда подкатегории раскрыты
+            const showChevron = hasSubs && (isHovered || isExpanded);
+
+            const isCategorySelected = filters.categoryIds.includes(category.id);
+            const selectedSubIds = subs.filter(sub => filters.subcategoryIds.includes(sub.id));
+            const isPartial = !isCategorySelected && selectedSubIds.length > 0;
+            const checked = isCategorySelected || isPartial;
+            const variant = isPartial ? 'partial' : 'full';
 
             return (
-              <div key={category.id}>
+              <div key={category.id} className={styles.categoryItem}>
                 <div
                   className={styles.categoryRow}
                   onMouseEnter={() => setHoveredCategory(category.id)}
@@ -120,19 +141,21 @@ export function FiltersPanel({
                   <Checkbox
                     id={`category-${category.id}`}
                     label={category.name}
-                    checked={filters.skillIds.includes(category.id)}
+                    checked={checked}
+                    variant={variant}
                     onChange={e =>
                       handleCategoryChange(
                         category.id,
                         (e.target as HTMLInputElement).checked
                       )
                     }
-                    variant="full"
                   />
-                  {hasSubs && (isHovered || isExpanded) && (
+                  {hasSubs && (
                     <button
                       type="button"
-                      className={styles.expandBtn}
+                      className={clsx(styles.expandBtn, {
+                        [styles.expandBtnVisible]: showChevron,
+                      })}
                       onClick={e => {
                         e.stopPropagation();
                         setExpandedCategories(prev => {
@@ -153,18 +176,25 @@ export function FiltersPanel({
 
                 {hasSubs && isExpanded && (
                   <div className={styles.subList}>
-                    {subs.map(sub => (
-                      <Checkbox
-                        key={sub.id}
-                        id={`sub-${sub.id}`}
-                        label={sub.name}
-                        checked={filters.skillIds.includes(sub.id)}
-                        onChange={e =>
-                          onSkillToggle(sub.id, (e.target as HTMLInputElement).checked)
-                        }
-                        variant="full"
-                      />
-                    ))}
+                    {subs.map(sub => {
+                      const isSubChecked = filters.subcategoryIds.includes(sub.id);
+                      return (
+                        <Checkbox
+                          key={sub.id}
+                          id={`sub-${sub.id}`}
+                          label={sub.name}
+                          checked={isSubChecked}
+                          onChange={e =>
+                            onSubcategoryToggle(
+                              sub.id,
+                              category.id,
+                              (e.target as HTMLInputElement).checked
+                            )
+                          }
+                          variant="full"
+                        />
+                      );
+                    })}
                   </div>
                 )}
               </div>
@@ -201,21 +231,21 @@ export function FiltersPanel({
       </div>
 
       {/* Город */}
-     <div className={styles.filterSection}>
-  <h3 className={styles.sectionTitle}>Город</h3>
-  <div className={clsx(styles.list, styles.townsList)}>
-    {visibleTowns.map(town => (
-      <Checkbox
-        key={town.id}
-        id={`town-${town.id}`}
-        label={town.name}
-        checked={filters.cityIds.includes(town.id)}
-        onChange={e =>
-          onCityToggle(town.id, (e.target as HTMLInputElement).checked)
-        }
-        variant="full"
-      />
-    ))}
+      <div className={styles.filterSection}>
+        <h3 className={styles.sectionTitle}>Город</h3>
+        <div className={clsx(styles.list, styles.townsList)}>
+          {visibleTowns.map(town => (
+            <Checkbox
+              key={town.id}
+              id={`town-${town.id}`}
+              label={town.name}
+              checked={filters.cityIds.includes(town.id)}
+              onChange={e =>
+                onCityToggle(town.id, (e.target as HTMLInputElement).checked)
+              }
+              variant="full"
+            />
+          ))}
         </div>
 
         {towns.length > visibleTowns.length && (

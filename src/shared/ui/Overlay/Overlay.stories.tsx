@@ -6,7 +6,7 @@ import type {
 import { Overlay } from './Overlay';
 
 const meta: Meta<typeof Overlay> = {
-  title: 'Shared/Overlay',
+  title: 'UI/Overlay',
   component: Overlay,
   tags: ['autodocs']
 };

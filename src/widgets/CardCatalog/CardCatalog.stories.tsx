@@ -58,7 +58,24 @@ const meta: Meta<typeof CardCatalog> = {
   title: 'Widgets/CardCatalog',
   component: CardCatalog,
   parameters: {
-    layout: 'fullscreen'
+    layout: 'centered',
+    viewport: {
+      viewports: {
+        responsive: {
+          name: 'Responsive',
+          styles: {
+            width: '100%',
+            height: '100vh'
+          }
+        }
+      },
+      defaultViewport: 'responsive'
+    },
+    docs: {
+      canvas: {
+        layout: 'fullscreen'
+      }
+    }
   },
   tags: ['autodocs'],
   argTypes: {
@@ -123,7 +140,11 @@ export const InfiniteVerticalScroll: Story = {
     onFavorite: handleFavorite,
     initialItemCount: 3
   },
-  render: (args) => <CardCatalog {...args} />
+  render: (args) => (
+    <div style={{height: '368px'}}>
+      <CardCatalog {...args} />
+    </div>
+  )
 };
 
 export const HorizontalWithInfinte: Story = {

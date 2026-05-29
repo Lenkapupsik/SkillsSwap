@@ -4,7 +4,7 @@ import DatePickerWithSVG from './DatePicker';
 import { useState } from 'react';
 
 const meta: Meta<typeof DatePickerWithSVG> = {
-  title: 'shared/DatePicker',
+  title: 'UI/DatePicker',
   component: DatePickerWithSVG
 };
 

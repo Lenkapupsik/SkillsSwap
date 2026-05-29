@@ -48,7 +48,10 @@ const users: TUser[] = mockUsers.map((user: TMockUser) => {
 
 export default users;
 
-export function addUser(user: TUser): string {
+export function registerUser(user: TUser): string {
+  if (isEmailUsed(user)) {
+    throw new Error('Email is already used');
+  }
   const newUser = {
     ...user,
     id: uuidv4(),
@@ -61,6 +64,9 @@ export function addUser(user: TUser): string {
 }
 
 export function updateUser(user: TUser): string {
+  if (isEmailUsed(user)) {
+    throw new Error('Email is already used');
+  }
   const currentUser = getUserById(user.id);
   if (currentUser) {
     currentUser.name = user.name;
@@ -72,6 +78,15 @@ export function updateUser(user: TUser): string {
     currentUser.email = user.email;
   }
   return user.id;
+}
+
+export function authorizeUser(email: string, password: string): TUser | null {
+  const user = users.find((user) => user.email === email);
+  if (user && user.password === password) {
+    return user;
+  } else {
+    return null;
+  }
 }
 
 export function getAllUsers(): TUser[] {
@@ -192,4 +207,14 @@ export function filterUsers(
     result = sortUsersByCreationDate(result);
   }
   return result;
+}
+
+function isEmailUsed(user: TUser): boolean {
+  const currentUser = users.find(
+    (userSearch) => user.email === userSearch.email
+  );
+  if (!currentUser || (currentUser && currentUser.id == user.id)) {
+    return false;
+  }
+  return true;
 }

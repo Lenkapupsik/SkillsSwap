@@ -1,18 +1,21 @@
 import type { TUser } from '../../shared/lib/types';
 import users, {
-  addUser,
+  registerUser,
   filterUsers,
   updateUser,
   type TGenderFilter,
-  type TSkillFilter
-} from '../users/users';
+  type TSkillFilter,
+  authorizeUser
+} from '../../entities/users/users';
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export const addUserApi = (user: TUser) => {
+const delayTime = 3000;
+
+export const registerUserApi = (user: TUser) => {
   return new Promise((resolve, reject) => {
-    delay(3000).then(() => {
-      const newUserId = addUser(user);
+    delay(delayTime).then(() => {
+      const newUserId = registerUser(user);
       if (newUserId) {
         resolve(newUserId);
       } else {
@@ -24,7 +27,7 @@ export const addUserApi = (user: TUser) => {
 
 export const updateUserApi = (user: TUser) => {
   return new Promise((resolve, reject) => {
-    delay(3000).then(() => {
+    delay(delayTime).then(() => {
       const userId = updateUser(user);
       if (userId) {
         resolve(userId);
@@ -35,9 +38,22 @@ export const updateUserApi = (user: TUser) => {
   });
 };
 
+export const authorizeUserApi = (email: string, password: string) => {
+  return new Promise((resolve, reject) => {
+    delay(delayTime).then(() => {
+      const user = authorizeUser(email, password);
+      if (user) {
+        resolve(user);
+      } else {
+        reject('error');
+      }
+    });
+  });
+};
+
 export const getUsersApi = () => {
   return new Promise((resolve, reject) => {
-    delay(3000).then(() => {
+    delay(delayTime).then(() => {
       if (users) {
         resolve(users);
       } else {
@@ -55,7 +71,7 @@ export const filterUsersApi = (
   categoryId: string[]
 ) => {
   return new Promise((resolve, reject) => {
-    delay(3000).then(() => {
+    delay(delayTime).then(() => {
       const users = filterUsers(
         gender,
         cityIds,

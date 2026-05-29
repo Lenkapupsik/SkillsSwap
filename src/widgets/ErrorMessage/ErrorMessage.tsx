@@ -1,6 +1,6 @@
 import styles from './ErrorMessage.module.css';
-import src404 from '../../shared/assets/images/error_404.png';
-import src500 from '../../shared/assets/images/error_500.png';
+import src404 from '../../../public/images/error_404.png';
+import src500 from '../../../public/images/error_500.png';
 import { Button } from '../../shared/ui/Button/Button';
 
 type ErrorMessageProps = {
@@ -32,8 +32,12 @@ export function ErrorMessage({ code, onReport, onHome }: ErrorMessageProps) {
       <h1 className={styles.title}>{title}</h1>
       <p className={styles.description}>{description}</p>
       <div className={styles.actions}>
-        <Button onClick={onReport} className='error_button' variant='secondary'>Сообщить об ошибке</Button>
-        <Button onClick={onHome} className='error_button'>На главную</Button>
+        <Button onClick={onReport} className='error_button' variant='secondary'>
+          Сообщить об ошибке
+        </Button>
+        <Button onClick={onHome} className='error_button'>
+          На главную
+        </Button>
       </div>
     </section>
   );

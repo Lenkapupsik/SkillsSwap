@@ -1,12 +1,13 @@
-import categories from '../categories/category';
+import towns from '../../entities/towns/towns';
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const delayTime = 3000;
 
-export const getCategoriesApi = () => {
+export const getTownsApi = () => {
   return new Promise((resolve, reject) => {
-    delay(3000).then(() => {
-      if (categories) {
-        resolve(categories);
+    delay(delayTime).then(() => {
+      if (towns) {
+        resolve(towns);
       } else {
         reject('error');
       }

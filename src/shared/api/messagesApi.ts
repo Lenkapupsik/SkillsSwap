@@ -4,13 +4,14 @@ import messages, {
   clearMessages,
   getMessagesByRecipientId,
   markMessageAsRead
-} from '../messages/messages';
+} from '../../entities/messages/messages';
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const delayTime = 3000;
 
 export const getMessagesApi = () => {
   return new Promise((resolve, reject) => {
-    delay(3000).then(() => {
+    delay(delayTime).then(() => {
       if (messages) {
         resolve(messages);
       } else {
@@ -22,7 +23,7 @@ export const getMessagesApi = () => {
 
 export const addMessageApi = (message: TProfileMessage) => {
   return new Promise((resolve, reject) => {
-    delay(3000).then(() => {
+    delay(delayTime).then(() => {
       const newMessageId = addMessage(message);
       if (newMessageId) {
         resolve(newMessageId);
@@ -35,7 +36,7 @@ export const addMessageApi = (message: TProfileMessage) => {
 
 export const getMessagesByUserIdApi = (userId: string) => {
   return new Promise((resolve, reject) => {
-    delay(3000).then(() => {
+    delay(delayTime).then(() => {
       const message = getMessagesByRecipientId(userId);
       if (message) {
         resolve(message);
@@ -48,7 +49,7 @@ export const getMessagesByUserIdApi = (userId: string) => {
 
 export const markMessageAsReadApi = (messageId: string) => {
   return new Promise((resolve, reject) => {
-    delay(3000).then(() => {
+    delay(delayTime).then(() => {
       const userId = markMessageAsRead(messageId);
       if (userId) {
         resolve(userId);
@@ -61,7 +62,7 @@ export const markMessageAsReadApi = (messageId: string) => {
 
 export const clearMessagesApi = (userId: string) => {
   return new Promise((resolve, reject) => {
-    delay(3000).then(() => {
+    delay(delayTime).then(() => {
       const response = clearMessages(userId);
       if (response) {
         resolve(response);

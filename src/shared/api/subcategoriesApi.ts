@@ -1,12 +1,13 @@
 import subCategories, {
   getSubcategoryById
-} from '../subCategories/subCategories';
+} from '../../entities/subCategories/subCategories';
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const delayTime = 3000;
 
 export const getSubCategoriesApi = () => {
   return new Promise((resolve, reject) => {
-    delay(3000).then(() => {
+    delay(delayTime).then(() => {
       if (subCategories) {
         resolve(subCategories);
       } else {
@@ -18,7 +19,7 @@ export const getSubCategoriesApi = () => {
 
 export const getSubcategoryByIdApi = (id: string) => {
   return new Promise((resolve, reject) => {
-    delay(3000).then(() => {
+    delay(delayTime).then(() => {
       const subcategory = getSubcategoryById(id);
       if (subcategory) {
         resolve(subcategory);

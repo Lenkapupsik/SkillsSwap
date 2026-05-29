@@ -1,6 +1,7 @@
 .wrapper {
   display: inline-flex;
-  width: var(--select-width, 208px);
+  /*width: var(--select-width, 208px);*/
+  width: 100%;
   flex-direction: column;
   gap: 8px;
   position: relative;
@@ -10,9 +11,12 @@
 .selectContainer {
   border: 1px solid var(--caption-color, #69735d);
   border-radius: 12px;
-  overflow: hidden;
+  /*overflow: hidden;*/
+  overflow: visible;
   box-shadow: none;
   outline: none;
+  position: relative;
+  background-color: #ffffff;
 }
 
 .label {

@@ -28,7 +28,7 @@ const skills: SkillMap = (mockSkills as TMockSkill[]).reduce((acc, skill) => {
 
 export default skills;
 
-export function addSkill(skill: TSkill): string {
+export function saveSkill(skill: TSkill): string {
   const newSkill: TSkill = { ...skill, id: uuidv4() };
   skills[newSkill.id] = newSkill;
   return newSkill.id;

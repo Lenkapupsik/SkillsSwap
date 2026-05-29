@@ -59,3 +59,5 @@ export interface TUser {
   email: string;
   password: string;
 }
+
+export type TNewUser = Omit <TUser, 'id' | 'createdAt' | 'favoriteByYou' | 'likes'>

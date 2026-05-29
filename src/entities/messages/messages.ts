@@ -3,7 +3,7 @@ import { v4 as uuidv4 } from 'uuid';
 
 const messages: TProfileMessage[] = [];
 
-export function addMessage(message: TProfileMessage): string {
+export function saveMessage(message: TProfileMessage): string {
   const newMessage: TProfileMessage = {
     ...message,
     id: uuidv4(),

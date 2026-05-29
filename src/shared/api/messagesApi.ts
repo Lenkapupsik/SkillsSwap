@@ -1,6 +1,6 @@
 import type { TProfileMessage } from '../../shared/lib/types';
 import messages, {
-  addMessage,
+  saveMessage,
   clearMessages,
   getMessagesByRecipientId,
   markMessageAsRead
@@ -21,10 +21,10 @@ export const getMessagesApi = () => {
   });
 };
 
-export const addMessageApi = (message: TProfileMessage) => {
+export const saveMessageApi = (message: TProfileMessage) => {
   return new Promise((resolve, reject) => {
     delay(delayTime).then(() => {
-      const newMessageId = addMessage(message);
+      const newMessageId = saveMessage(message);
       if (newMessageId) {
         resolve(newMessageId);
       } else {

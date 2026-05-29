@@ -5,7 +5,9 @@ import users, {
   updateUser,
   type TGenderFilter,
   type TSkillFilter,
-  authorizeUser
+  authorizeUser,
+  sortUsersByLikes,
+  sortUsersByCreationDate
 } from '../../entities/users/users';
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -54,6 +56,32 @@ export const authorizeUserApi = (email: string, password: string) => {
 export const getUsersApi = () => {
   return new Promise((resolve, reject) => {
     delay(delayTime).then(() => {
+      if (users) {
+        resolve(users);
+      } else {
+        reject('error');
+      }
+    });
+  });
+};
+
+export const getUsersSneakpeekLike = () => {
+  return new Promise((resolve, reject) => {
+    delay(delayTime).then(() => {
+      const users = sortUsersByLikes(null, 3);
+      if (users) {
+        resolve(users);
+      } else {
+        reject('error');
+      }
+    });
+  });
+};
+
+export const getUsersSneakpeekNew = () => {
+  return new Promise((resolve, reject) => {
+    delay(delayTime).then(() => {
+      const users = sortUsersByCreationDate(null, 3);
       if (users) {
         resolve(users);
       } else {

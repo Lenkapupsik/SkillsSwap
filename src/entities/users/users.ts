@@ -2,7 +2,7 @@ import mockUsers from '../../../public/db/users.json';
 import { getSubcategoryById } from '../subCategories/subCategories';
 import { getSkillById } from '../skills/skills';
 import { getTownById } from '../towns/towns';
-import type { TUser } from '../../shared/lib/types';
+import type { TNewUser, TUser } from '../../shared/lib/types';
 import { v4 as uuidv4 } from 'uuid';
 
 export type TSkillFilter = 'all' | 'teach' | 'learn';
@@ -48,8 +48,8 @@ const users: TUser[] = mockUsers.map((user: TMockUser) => {
 
 export default users;
 
-export function registerUser(user: TUser): string {
-  if (isEmailUsed(user)) {
+export function registerUser(user: TNewUser): string {
+  if (isEmailUsed(user.email)) {
     throw new Error('Email is already used');
   }
   const newUser = {
@@ -64,9 +64,11 @@ export function registerUser(user: TUser): string {
 }
 
 export function updateUser(user: TUser): string {
-  if (isEmailUsed(user)) {
+  const potentialUser = isEmailUsed(user.email);
+  if (potentialUser && potentialUser.email != user.email) {
     throw new Error('Email is already used');
-  }
+  } 
+
   const currentUser = getUserById(user.id);
   if (currentUser) {
     currentUser.name = user.name;
@@ -97,20 +99,38 @@ export function getUserById(id: string): TUser | undefined {
   return users.find((user) => user.id === id);
 }
 
-export function sortUsersByCreationDate(users: TUser[]): TUser[] {
-  return users.sort(function (a, b) {
+export function sortUsersByCreationDate(
+  externalUsers?: TUser[],
+  selection?: number
+): TUser[] {
+  let data = externalUsers ? externalUsers : users;
+  const result: TUser[] = data.sort(function (a, b) {
     if (a.createdAt > b.createdAt) {
       return -1;
     }
   });
+  if (selection > 0) {
+    return result.slice(0, selection - 1);
+  } else {
+    return result;
+  }
 }
 
-export function sortUsersByLikes(users: TUser[]): TUser[] {
-  return users.sort(function (a, b) {
+export function sortUsersByLikes(
+  externalUsers?: TUser[],
+  selection?: number
+): TUser[] {
+  let data = externalUsers ? externalUsers : users;
+  const result = data.sort(function (a, b) {
     if (a.likes.length > b.likes.length) {
       return -1;
     }
   });
+  if (selection > 0) {
+    return result.slice(0, selection - 1);
+  } else {
+    return result;
+  }
 }
 
 export function filterUsersByTown(users: TUser[], townId: string[]): TUser[] {
@@ -204,17 +224,11 @@ export function filterUsers(
     result = filterUsersBySkillType(result, skillType, skillIds, categoryId);
   }
   if (result) {
-    result = sortUsersByCreationDate(result);
+    result = sortUsersByCreationDate(result, null);
   }
   return result;
 }
 
-function isEmailUsed(user: TUser): boolean {
-  const currentUser = users.find(
-    (userSearch) => user.email === userSearch.email
-  );
-  if (!currentUser || (currentUser && currentUser.id == user.id)) {
-    return false;
-  }
-  return true;
+function isEmailUsed(email: string): TUser | null {
+  return users.find((userSearch) => email === userSearch.email);
 }

@@ -3,7 +3,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { Footer } from './Footer';
 
 const meta = {
-  title: 'widgets/Footer',
+  title: 'Widgets/Footer',
   component: Footer,
   parameters: {
     layout: 'fullscreen'

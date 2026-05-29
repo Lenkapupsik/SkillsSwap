@@ -105,7 +105,7 @@ const CloseIcon = () => (
 );
 
 const meta = {
-  title: 'Shared/Input',
+  title: 'UI/Input',
   component: Input,
   tags: ['autodocs'],
   args: {

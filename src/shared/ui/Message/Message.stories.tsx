@@ -26,7 +26,7 @@ const readMessage: TProfileMessage = {
 };
 
 const meta = {
-  title: 'shared/Message',
+  title: 'UI/Message',
   component: Message,
   tags: ['autodocs'],
   args: {

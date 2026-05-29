@@ -30,7 +30,7 @@ const skill: TSkill = {
 };
 
 const meta: Meta<typeof Skill> = {
-  title: 'Feature/Skill',
+  title: 'Features/Skill',
   component: Skill,
   tags: ['autodocs']
 };

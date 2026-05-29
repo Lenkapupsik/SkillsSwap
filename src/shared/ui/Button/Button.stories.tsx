@@ -35,7 +35,7 @@ const ArrowIcon = () => (
 );
 
 const meta: Meta<typeof Button> = {
-  title: 'shared/Button',
+  title: 'UI/Button',
   component: Button,
   tags: ['autodocs'],
   parameters: {

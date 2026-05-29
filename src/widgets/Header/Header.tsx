@@ -9,24 +9,18 @@ import { Button } from '../../shared/ui/Button/Button';
 import { Toggle } from '../../shared/ui/Toggle/Toggle';
 import { MenuLink } from '../../shared/ui/MenuLink/MenuLink';
 import { Profile } from '../Profile';
-import { Modal } from '../../shared/ui/Modal/Modal';
+import type { TUser } from '../../shared/lib/types';
+import { ChevronDown, Search, Cross } from '../../shared/assets/icons';
 
-import {
-  ChevronDown,
-  ChevronUp,
-  Search,
-  Cross
-} from '../../shared/assets/icons';
-
+type HeaderUser = Pick<TUser, 'name' | 'avatar'>;
 type HeaderProps = {
   variant?: 'default' | 'auth' | 'authPage';
   className?: string;
   onCloseClick?: () => void;
   isLoggedIn?: boolean;
-  currentUser?: {
-    name: string;
-    avatar: string;
-  };
+  currentUser?: HeaderUser;
+  searchValue?: string;
+  onSearchChange?: (value: string) => void;
 };
 
 export const Header = ({
@@ -34,19 +28,20 @@ export const Header = ({
   className,
   onCloseClick,
   isLoggedIn = false,
-  currentUser
+  currentUser,
+  searchValue = '',
+  onSearchChange
 }: HeaderProps) => {
   const navigate = useNavigate();
-  const [searchValue, setSearchValue] = useState('');
   const [isDarkTheme, setIsDarkTheme] = useState(false);
-  const [isSkillsMenuOpen, setIsSkillsMenuOpen] = useState(false);
   const isSearchVisible = variant !== 'authPage';
 
-  const handleSkillsMenuToggle = () => {
-    setIsSkillsMenuOpen((prev) => !prev);
-  };
   const handleThemeToggle = () => {
     setIsDarkTheme((prev) => !prev);
+  };
+
+  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    onSearchChange?.(event.target.value);
   };
 
   if (variant === 'authPage') {
@@ -70,96 +65,89 @@ export const Header = ({
   }
 
   return (
-    <>
-      <header
-        className={clsx(
-          styles.header,
-          variant === 'auth' && styles.authHeader,
-          className
-        )}
-      >
-        <div className={styles.logoWrap}>
-          <Logo href='/' />
-        </div>
-        <div className={styles.leftContent}>
-          <nav className={styles.nav} aria-label='Основная навигация'>
-            <MenuLink to='/about' label='О проекте' />
-          </nav>
-          <Button
-            variant='tertiary'
-            className={styles.skillsMenuButton}
-            onClick={handleSkillsMenuToggle}
-            aria-expanded={isSkillsMenuOpen}
-          >
-            Все навыки
-            <span className={styles.skillsButtonIcon} aria-hidden='true'>
-              {isSkillsMenuOpen ? <ChevronUp /> : <ChevronDown />}
-            </span>
-          </Button>
-        </div>
-
-        {isSearchVisible ? (
-          <Input
-            value={searchValue}
-            onChange={(e) => setSearchValue(e.target.value)}
-            placeholder='Искать навык'
-            className={styles.searchInput}
-            appearance='borderless'
-            leftIcon={<Search />}
-            aria-label='Поиск навыков'
+    <header
+      className={clsx(
+        styles.header,
+        variant === 'auth' && styles.authHeader,
+        className
+      )}
+    >
+      <div className={styles.logoWrap}>
+        <Logo href='/' />
+      </div>
+      <div className={styles.leftContent}>
+        <nav className={styles.nav} aria-label='Основная навигация'>
+          <MenuLink
+            to='/about'
+            label='О проекте'
+            className={styles.headerLink}
           />
-        ) : null}
+          <MenuLink
+            to='/skills'
+            label='Все навыки'
+            Icon={<ChevronDown aria-hidden='true' />}
+            className={styles.headerLink}
+          />
+        </nav>
+      </div>
 
-        <Toggle
-          isToggled={isDarkTheme}
-          onClick={handleThemeToggle}
-          label={
-            isDarkTheme
-              ? 'Переключить на светлую тему'
-              : 'Переключить на темную тему'
+      {isSearchVisible ? (
+        <Input
+          value={searchValue}
+          onChange={handleSearchChange}
+          placeholder='Искать навык'
+          className={styles.searchInput}
+          appearance='borderless'
+          leftIcon={<Search />}
+          aria-label='Поиск навыков'
+          rightButtonIcon={searchValue ? <Cross /> : undefined}
+          onRightButtonClick={
+            searchValue ? () => onSearchChange?.('') : undefined
           }
-          variant='theme'
         />
-        <div className={styles.rightContent}>
-          {isLoggedIn && currentUser ? (
-            <Profile
-              name={currentUser.name}
-              avatarUrl={currentUser.avatar}
-              hasUnreadNotifications={false}
-              onNotificationClick={() => {}}
-              onFavouritesClick={() => {}}
-              onProfileClick={() => {}}
-              onLogout={() => {}}
-              className={styles.profile}
-            />
-          ) : (
-            <div className={styles.authButtons}>
-              <Button
-                variant='secondary'
-                onClick={() => navigate('/auth')}
-                className={styles.authButton}
-              >
-                Войти
-              </Button>
-              <Button
-                variant='primary'
-                onClick={() => navigate('/register')}
-                className={styles.registerButton}
-              >
-                Регистрация
-              </Button>
-            </div>
-          )}
-        </div>
+      ) : null}
 
-        <Modal
-          isOpen={isSkillsMenuOpen}
-          onClose={handleSkillsMenuToggle}
-          withOverlay={false}
-        >
-          Skills List
-        </Modal>
-      </header>
-    </>
+      <Toggle
+        isToggled={isDarkTheme}
+        onClick={handleThemeToggle}
+        label={
+          isDarkTheme
+            ? 'Переключить на светлую тему'
+            : 'Переключить на темную тему'
+        }
+        variant='theme'
+      />
+      <div className={styles.rightContent}>
+        {isLoggedIn && currentUser ? (
+          <Profile
+            name={currentUser.name}
+            avatarUrl={currentUser.avatar}
+            hasUnreadNotifications={false}
+            onNotificationClick={() => {}}
+            onFavouritesClick={() => {}}
+            onProfileClick={() => {}}
+            onLogout={() => {}}
+            className={styles.profile}
+          />
+        ) : (
+          <div className={styles.authButtons}>
+            <Button
+              variant='secondary'
+              onClick={() => navigate('/auth')}
+              className={styles.authButton}
+            >
+              Войти
+            </Button>
+            <Button
+              variant='primary'
+              onClick={() => navigate('/register')}
+              className={styles.registerButton}
+            >
+              Регистрация
+            </Button>
+          </div>
+        )}
+      </div>
+    </header>
   );
 };

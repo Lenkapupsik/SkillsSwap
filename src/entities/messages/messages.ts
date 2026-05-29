@@ -1,9 +1,9 @@
-import type { TProfileMessage } from '../../shared/lib/types';
+import type { TNewMessage, TProfileMessage } from '../../shared/lib/types';
 import { v4 as uuidv4 } from 'uuid';
 
 const messages: TProfileMessage[] = [];
 
-export function saveMessage(message: TProfileMessage): string {
+export function saveMessage(message: TNewMessage): string {
   const newMessage: TProfileMessage = {
     ...message,
     id: uuidv4(),

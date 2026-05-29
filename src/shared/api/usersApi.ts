@@ -4,7 +4,7 @@ import users, {
   filterUsers,
   updateUser,
   type TGenderFilter,
-  type TSkillFilter,
+  type TCategoryFilter,
   authorizeUser,
   sortUsersByLikes,
   sortUsersByCreationDate
@@ -94,7 +94,7 @@ export const getUsersSneakpeekNew = () => {
 export const filterUsersApi = (
   gender: TGenderFilter,
   cityIds: string[],
-  skillType: TSkillFilter,
+  skillType: TCategoryFilter,
   skillIds: string[],
   categoryId: string[]
 ) => {

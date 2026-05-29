@@ -2,10 +2,10 @@ import mockUsers from '../../../public/db/users.json';
 import { getSubcategoryById } from '../subCategories/subCategories';
 import { getSkillById } from '../skills/skills';
 import { getTownById } from '../towns/towns';
-import type { TNewUser, TUser } from '../../shared/lib/types';
+import type { FiltersState, TNewUser, TUser } from '../../shared/lib/types';
 import { v4 as uuidv4 } from 'uuid';
 
-export type TSkillFilter = 'all' | 'teach' | 'learn';
+export type TCategoryFilter = 'all' | 'teach' | 'learn';
 export type TGenderFilter = 'all' | 'male' | 'female';
 
 type TMockUser = {
@@ -49,7 +49,7 @@ const users: TUser[] = mockUsers.map((user: TMockUser) => {
 export default users;
 
 export function registerUser(user: TNewUser): string {
-  if (isEmailUsed(user.email)) {
+  if (getUserByEmail(user.email)) {
     throw new Error('Email is already used');
   }
   const newUser = {
@@ -64,10 +64,10 @@ export function registerUser(user: TNewUser): string {
 }
 
 export function updateUser(user: TUser): string {
-  const potentialUser = isEmailUsed(user.email);
+  const potentialUser = getUserByEmail(user.email);
   if (potentialUser && potentialUser.email != user.email) {
     throw new Error('Email is already used');
-  } 
+  }
 
   const currentUser = getUserById(user.id);
   if (currentUser) {
@@ -83,7 +83,7 @@ export function updateUser(user: TUser): string {
 }
 
 export function authorizeUser(email: string, password: string): TUser | null {
-  const user = users.find((user) => user.email === email);
+  const user = getUserByEmail(email);
   if (user && user.password === password) {
     return user;
   } else {
@@ -166,53 +166,100 @@ export function filterUsersByGender(users: TUser[], gender: string): TUser[] {
   });
 }
 
-export function filterUsersBySkillType(
+export function filterUsersByCategoryType(
   users: TUser[],
-  skillSearch: TSkillFilter,
-  skillId: string[],
+  categorySearch: TCategoryFilter,
+  categoryId: string[],
   subCategoryId: string[]
 ): TUser[] {
+  // начинаем с полного множества пользователей
   let result = new Set<TUser>();
-  if (skillId.length === 0 && subCategoryId.length === 0) {
+
+  if (categoryId.length === 0 && subCategoryId.length === 0) {
     result = new Set(users);
   } else {
-    if (skillSearch === 'all') {
-      users.forEach((user) => {
-        if (skillId.includes(user.skill.id)) {
-          result.add(user);
-        }
-        subCategoryId.forEach((subId) => {
-          if (user.subcategories.some((sub) => sub.id === subId)) {
-            result.add(user);
-          }
+    // выбран вариант "все"
+    if (categorySearch === 'all') {
+      // подкатегории не выбраны
+      if (subCategoryId.length === 0) {
+        categoryId.forEach((cutId) => {
+          users.forEach((user) => {
+            if (
+              user.skill.subCategory.category.id === cutId ||
+              user.subcategories.find((sub) => sub.category.id === cutId)
+            ) {
+              result.add(user);
+            }
+          });
         });
-      });
-    } else if (skillSearch === 'teach') {
-      users.forEach((user) => {
-        if (skillId.includes(user.skill.id)) {
-          result.add(user);
-        }
-      });
-    } else if (skillSearch === 'learn') {
-      users.forEach((user) => {
+        // подкатегории выбраны
+      } else {
         subCategoryId.forEach((subId) => {
-          if (user.subcategories.some((sub) => sub.id === subId)) {
-            result.add(user);
-          }
+          users.forEach((user) => {
+            if (
+              user.subcategories.some((sub) => sub.id === subId) ||
+              user.skill.subCategory.id === subId
+            ) {
+              result.add(user);
+            }
+          });
         });
-      });
+      }
+      // выбран вариант "учу"
+    } else if (categorySearch === 'teach') {
+      // подкатегории не выбраны
+      if (subCategoryId.length === 0) {
+        categoryId.forEach((cutId) => {
+          users.forEach((user) => {
+            if (user.skill.subCategory.category.id === cutId) {
+              result.add(user);
+            }
+          });
+        });
+        // подкатегории выбраны
+      } else {
+        subCategoryId.forEach((subId) => {
+          users.forEach((user) => {
+            if (user.skill.subCategory.id === subId) {
+              result.add(user);
+            }
+          });
+        });
+      }
+      // выбран вариант "хочу"
+    } else if (categorySearch === 'learn') {
+      // подкатегории не выбраны
+      if (subCategoryId.length === 0) {
+        categoryId.forEach((cutId) => {
+          users.forEach((user) => {
+            if (user.subcategories.find((sub) => sub.category.id === cutId)) {
+              result.add(user);
+            }
+          });
+        });
+      }
+      // подкатегории выбраны
+      else {
+        subCategoryId.forEach((subId) => {
+          users.forEach((user) => {
+            if (user.subcategories.some((sub) => sub.id === subId)) {
+              result.add(user);
+            }
+          });
+        });
+      }
     }
   }
   return Array.from(result);
 }
 
-export function filterUsers(
-  gender: TGenderFilter,
-  cityIds: string[],
-  skillType: TSkillFilter,
-  skillIds: string[],
-  categoryId: string[]
-): TUser[] {
+export function filterUsers({
+  gender,
+  cityIds,
+  skillType,
+  categoryIds,
+  subcategoryIds
+}: FiltersState): TUser[] {
   let result: TUser[] = users;
   if (gender) {
     result = filterUsersByGender(result, gender);
@@ -220,8 +267,13 @@ export function filterUsers(
   if (cityIds.length > 0 && result) {
     result = filterUsersByTown(result, cityIds);
   }
-  if ((skillIds.length > 0 || categoryId.length > 0) && result) {
-    result = filterUsersBySkillType(result, skillType, skillIds, categoryId);
+  if ((categoryIds.length > 0 || subcategoryIds.length > 0) && result) {
+    result = filterUsersByCategoryType(
+      result,
+      skillType,
+      categoryIds,
+      subcategoryIds
+    );
   }
   if (result) {
     result = sortUsersByCreationDate(result, null);
@@ -229,6 +281,6 @@ export function filterUsers(
   return result;
 }
 
-function isEmailUsed(email: string): TUser | null {
+function getUserByEmail(email: string): TUser | null {
   return users.find((userSearch) => email === userSearch.email);
 }

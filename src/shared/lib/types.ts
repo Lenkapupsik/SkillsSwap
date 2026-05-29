@@ -60,7 +60,14 @@ export interface TUser {
   password: string;
 }
 
-export type TNewUser = Omit <TUser, 'id' | 'createdAt' | 'favoriteByYou' | 'likes'>
+export type TNewUser = Omit<
+  TUser,
+  'id' | 'createdAt' | 'favoriteByYou' | 'likes'
+>;
+
+export type TNewMessage = Omit<TProfileMessage, 'id' | 'createdAt'>;
+
+export type TNewSkill = Omit<TSkill, 'id'>;
 
 export type SkillTypeFilterValue = 'all' | 'learn' | 'teach';
 

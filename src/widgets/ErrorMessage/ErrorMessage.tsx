@@ -1,6 +1,6 @@
 import styles from './ErrorMessage.module.css';
-import src404 from '../../../public/images/error_404.png';
-import src500 from '../../../public/images/error_500.png';
+import src404 from '../../shared/assets/images/error_404.png';
+import src500 from '../../shared/assets/images/error_500.png';
 import { Button } from '../../shared/ui/Button/Button';
 
 type ErrorMessageProps = {

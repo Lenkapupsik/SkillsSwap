@@ -61,3 +61,14 @@ export interface TUser {
 }
 
 export type TNewUser = Omit <TUser, 'id' | 'createdAt' | 'favoriteByYou' | 'likes'>
+
+export type SkillTypeFilterValue = 'all' | 'learn' | 'teach';
+
+/** Единый объект состояния всех фильтров */
+export interface FiltersState {
+  skillType: SkillTypeFilterValue;
+  gender: 'all' | 'male' | 'female';
+  cityIds: string[];
+  categoryIds: string[];
+  subcategoryIds: string[];
+}

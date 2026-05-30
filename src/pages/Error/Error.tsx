@@ -1,8 +1,8 @@
 import { useNavigate } from 'react-router-dom';
 import styles from './Error.module.css';
+import { Header } from '../../widgets/Header/Header';
 import { Footer } from '../../widgets/Footer/Footer';
 import { ErrorMessage } from '../../widgets/ErrorMessage/ErrorMessage';
-// import { Header } from '../../widgets/Header/Header'
 
 type ErrorProps = {
   errorCode: 404 | 500;
@@ -21,7 +21,7 @@ export const Error = ({ errorCode }: ErrorProps) => {
 
   return (
     <div className={styles.page}>
-      {/* <Header /> */}
+      <Header />
       <ErrorMessage
         code={errorCode}
         onReport={handleReport}

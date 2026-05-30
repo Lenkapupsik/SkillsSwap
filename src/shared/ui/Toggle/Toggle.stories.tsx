@@ -58,3 +58,23 @@ export const Icon: Story = {
     );
   }
 };
+
+export const Theme: Story = {
+  render: (args) => {
+    const [isToggled, setIsToggled] = useState(args.isToggled);
+
+    return (
+      <Toggle
+        {...args}
+        variant='theme'
+        isToggled={isToggled}
+        onClick={() => setIsToggled((prev) => !prev)}
+        label={
+          isToggled
+            ? 'Переключить на светлую тему'
+            : 'Переключить на тёмную тему'
+        }
+      />
+    );
+  }
+};

@@ -28,18 +28,14 @@ const skills: SkillMap = (mockSkills as TMockSkill[]).reduce((acc, skill) => {
 
 export default skills;
 
-export function saveSkill(skill: TNewSkill): string {
+export function saveSkill(skill: TNewSkill): TSkill {
   const newSkill: TSkill = { ...skill, id: uuidv4() };
   skills[newSkill.id] = newSkill;
-  return newSkill.id;
+  return newSkill;
 }
 
-export function getSkillById(id: string): TSkill {
-  if (skills[id]) {
-    return skills[id];
-  } else {
-    throw new Error(`Skill with id ${id} not found`);
-  }
+export function getSkillById(id: string): TSkill | undefined {
+  return skills[id];
 }
 
 export function getAllSkills(): TSkill[] {

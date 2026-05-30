@@ -3,7 +3,7 @@ import { v4 as uuidv4 } from 'uuid';
 
 const messages: TProfileMessage[] = [];
 
-export function saveMessage(message: TNewMessage): string {
+export function saveMessage(message: TNewMessage): TProfileMessage {
   const newMessage: TProfileMessage = {
     ...message,
     id: uuidv4(),
@@ -11,7 +11,7 @@ export function saveMessage(message: TNewMessage): string {
     createdAt: new Date()
   };
   messages.push(newMessage);
-  return newMessage.id;
+  return newMessage;
 }
 
 export function getMessagesByRecipientId(userId: string): TProfileMessage[] {

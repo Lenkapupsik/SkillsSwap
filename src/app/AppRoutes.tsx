@@ -1,0 +1,139 @@
+import { Route, Routes, useNavigate } from 'react-router-dom';
+import { routes } from './routes';
+import { ProtectedRoute } from '../widgets/ProtectedRoute/ProtectedRpute';
+import { ErrorMessage } from '../widgets/ErrorMessage/ErrorMessage';
+import { CategoriesList } from '../pages/CategoriesList/CategoriesList';
+import { Modal } from '../shared/ui/Modal/Modal';
+import { MessageBoard } from '../widgets/MessageBoard/MessageBoard';
+import { SkillPreview } from '../widgets/SkillPreview/SkillPreview';
+
+export const AppRoutes = () => {
+  const navigate = useNavigate();
+  return (
+    <>
+      <Routes>
+        <Route path={routes.home} element={<></>} /> // Страница с 3 каталогами
+        <Route path={routes.about} element={<></>} /> // Страница о нас
+        <Route path={routes.currentSkill}>
+          <Route index element={<></>} /> // Страница о скилле
+          <Route
+            path={routes.changeRequest}
+            element={
+              <Modal onClose={() => navigate(-1)}>
+                <></> // Модалка с запросом на обмен
+              </Modal>
+            }
+          />
+        </Route>
+        <Route path={routes.login}>
+          <Route
+            index
+            element={
+              <ProtectedRoute onlyUnAuth>
+                <></> // Страница логина
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path={routes.allSkills}
+            element={
+              <Modal onClose={() => navigate(-1)}>
+                <></> // Модалка с запросом на регистрацию
+              </Modal>
+            }
+          />
+        </Route>
+        <Route path={routes.create}>
+          <Route
+            index
+            element={
+              <ProtectedRoute onlyUnAuth>
+                <></> // Страница создания скилла
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path={routes.skillPreview}
+            element={
+              <ProtectedRoute>
+                <Modal onClose={() => navigate(-1)}>
+                  <SkillPreview /> // Страница c проектом нового скилла
+                </Modal>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path={routes.creationComplete}
+            element={
+              <ProtectedRoute>
+                <Modal onClose={() => navigate(-1)}>
+                  <></> // Успешное создание скилла
+                </Modal>
+              </ProtectedRoute>
+            }
+          />
+        </Route>
+        <Route
+          path={routes.profile}
+          element={
+            <ProtectedRoute>
+              <></> // Страница профиля
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path={routes.favorites}
+          element={
+            <ProtectedRoute>
+              <></> // Страница избранных скиллов
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path={routes.allSkills}
+          element={
+            <Modal onClose={() => navigate(-1)}>
+              <CategoriesList /> // Страница со всеми скиллами
+            </Modal>
+          }
+        />
+        <Route
+          path={routes.messages}
+          element={
+            <ProtectedRoute>
+              <Modal onClose={() => navigate(-1)}>
+                <MessageBoard /> // Страница c сообщениями
+              </Modal>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path='*'
+          element={
+            <ErrorMessage
+              code={404}
+              onReport={() => {}}
+              onHome={() => {
+                navigate(routes.home);
+              }}
+            />
+          }
+        />{' '}
+        // Страница 404
+        <Route
+          path='*'
+          element={
+            <ErrorMessage
+              code={500}
+              onReport={() => {}}
+              onHome={() => {
+                navigate(routes.home);
+              }}
+            />
+          }
+        />{' '}
+        // Страница 500
+      </Routes>
+    </>
+  );
+};

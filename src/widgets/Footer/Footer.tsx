@@ -2,6 +2,7 @@ import clsx from 'clsx';
 import { MenuLink } from '../../shared/ui/MenuLink/MenuLink';
 import { Logo } from '../../shared/ui/Logo/Logo';
 import styles from './Footer.module.css';
+import { routes } from '../../app/routes';
 
 type FooterLink = {
   label: string;
@@ -14,8 +15,8 @@ type FooterProps = {
 };
 
 const footerLinks: FooterLink[] = [
-  { label: 'О проекте', to: '/about' },
-  { label: 'Все навыки', to: '/skills' },
+  { label: 'О проекте', to: routes.about },
+  { label: 'Все навыки', to: routes.allSkills },
   { label: 'Контакты', disabled: true },
   { label: 'Блог', disabled: true },
   { label: 'Политика конфиденциальности', disabled: true },

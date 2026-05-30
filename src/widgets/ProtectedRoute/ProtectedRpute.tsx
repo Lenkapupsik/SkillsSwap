@@ -1,7 +1,7 @@
 import { useSelector } from 'react-redux';
 import { Navigate, useLocation } from 'react-router-dom';
 import { Preloader } from '../../shared/ui/Preloader/Preloader';
-import { routes } from '../../app/Routes';
+import { routes } from '../../app/routes';
 import { getAuthStatus, getUserData } from '../../features/auth/authSlice';
 
 type ProtectedRouteProps = {

@@ -72,7 +72,7 @@ export const authSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(loginUser.fulfilled, (state, action) => {
-        state.currentUser = action.payload as TUser;
+        state.currentUser = action.payload;
         state.isAuthenticated = true;
         state.isAuthChecked = true;
         state.authRequest = false;
@@ -87,7 +87,7 @@ export const authSlice = createSlice({
         state.authError = null;
       })
       .addCase(registerUser.fulfilled, (state, action) => {
-        state.currentUser = action.payload as TUser;
+        state.currentUser = action.payload;
         state.isAuthenticated = false;
         state.isAuthChecked = false;
         state.authRequest = false;
@@ -103,7 +103,7 @@ export const authSlice = createSlice({
       })
       .addCase(updateUser.fulfilled, (state, action) => {
         state.authRequest = false;
-        state.currentUser = action.payload as TUser;
+        state.currentUser = action.payload;
       })
       .addCase(updateUser.rejected, (state, action) => {
         state.authError = action.error.message as string;
@@ -129,7 +129,7 @@ export const authSlice = createSlice({
         state.authError = null;
       })
       .addCase(getUser.fulfilled, (state, action) => {
-        state.currentUser = action.payload as TUser;
+        state.currentUser = action.payload;
         state.isAuthChecked = true;
         state.authRequest = false;
         state.isAuthenticated = true;

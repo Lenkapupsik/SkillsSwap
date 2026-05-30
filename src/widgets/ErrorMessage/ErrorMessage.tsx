@@ -32,7 +32,7 @@ export function ErrorMessage({ code, onReport, onHome }: ErrorMessageProps) {
       <h1 className={styles.title}>{title}</h1>
       <p className={styles.description}>{description}</p>
       <div className={styles.actions}>
-        <Button onClick={onReport} className='error_button'>Сообщить об ошибке</Button>
+        <Button onClick={onReport} className='error_button' variant='secondary'>Сообщить об ошибке</Button>
         <Button onClick={onHome} className='error_button'>На главную</Button>
       </div>
     </section>

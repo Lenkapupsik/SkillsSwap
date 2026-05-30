@@ -11,43 +11,38 @@ type SignInFormProps = {
   className?: string;
   submitButtonText?: string;
   onSubmit?: (email: string, password: string) => void;
+  errorMessage?: string;
 };
 
 export function SignInForm({
   className,
   submitButtonText = 'Далее',
   onSubmit,
+  errorMessage
 }: SignInFormProps) {
+  const [isPasswordVisible, setIsPasswordVisible] = useState<boolean>(false);
   const [email, setEmail] = useState<string>('');
   const [password, setPassword] = useState<string>('');
-  const [isPasswordVisible, setIsPasswordVisible] = useState<boolean>(false);
-  const [passwordError, setPasswordError] = useState<string>('');
 
   const handleTogglePasswordVisibility = (): void => {
     setIsPasswordVisible((prev) => !prev);
   };
 
-  const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>): void => {
-    e.preventDefault();
-
-    if (password.length < 8) {
-      setPasswordError('Пароль должен содержать не менее 8 знаков');
-      return;
-    }
-
-    setPasswordError('');
-    onSubmit?.(email, password);
-  };
-
   return (
-    <form className={clsx(styles.form, className)} onSubmit={handleSubmit}>
+    <form
+      className={clsx(styles.form, className)}
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSubmit?.(email, password);
+      }}
+    >
       <div className={styles.socials}>
-        <Button variant="ghost" className={styles.socialButton}>
+        <Button variant='ghost' className={styles.socialButton}>
           <Google />
           <span>Продолжить с Google</span>
         </Button>
 
-        <Button variant="ghost" className={styles.socialButton}>
+        <Button variant='ghost' className={styles.socialButton}>
           <Apple />
           <span>Продолжить с Apple</span>
         </Button>
@@ -59,39 +54,31 @@ export function SignInForm({
 
       <div className={styles.inputs}>
         <Input
-          label="Email"
-          type="email"
+          label='Email'
           value={email}
-          onChange={(e: ChangeEvent<HTMLInputElement>) =>
-            setEmail(e.target.value)
-          }
-          placeholder="Введите email"
+          onChange={(e: ChangeEvent<HTMLInputElement>) => {
+            setEmail(e.target.value);
+          }}
+          placeholder='Введите email'
+          status={errorMessage ? 'error' : 'default'}
         />
 
         <Input
-          label="Пароль"
+          label='Пароль'
           type={isPasswordVisible ? 'text' : 'password'}
           value={password}
           onChange={(e: ChangeEvent<HTMLInputElement>) => {
-            const value = e.target.value;
-            setPassword(value);
-
-            if (value.length > 0 && value.length < 8) {
-              setPasswordError('Пароль должен содержать не менее 8 знаков');
-            } else {
-              setPasswordError('');
-            }
+            setPassword(e.target.value);
           }}
-          placeholder="Придумайте надёжный пароль"
-          message={
-            passwordError || 'Пароль должен содержать не менее 8 символов'
-          }
+          placeholder='Введите ваш пароль'
+          message={errorMessage && errorMessage}
+          status={errorMessage ? 'error' : 'default'}
           rightButtonIcon={isPasswordVisible ? <EyeSlash /> : <Eye />}
           onRightButtonClick={handleTogglePasswordVisibility}
         />
       </div>
 
-      <Button type="submit" className={styles.submitButton}>
+      <Button type='submit' className={styles.submitButton}>
         {submitButtonText}
       </Button>
     </form>

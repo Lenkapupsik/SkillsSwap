@@ -1,11 +1,4 @@
-import type {
-  Meta,
-  StoryObj
-} from '@storybook/react';
-
-import {
-  GoogleOAuthProvider
-} from '@react-oauth/google';
+import type { Meta, StoryObj } from '@storybook/react';
 
 import { SignInForm } from './SignInForm';
 
@@ -22,9 +15,5 @@ export default meta;
 type Story = StoryObj<typeof SignInForm>;
 
 export const Default: Story = {
-  render: () => (
-    <GoogleOAuthProvider clientId='GOOGLE_CLIENT_ID'>
-      <SignInForm />
-    </GoogleOAuthProvider>
-  )
+  render: () => <SignInForm />
 };

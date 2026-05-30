@@ -1,0 +1,104 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 556px;
+  background-color: var(--accent-bg-color, #ffffff);
+  padding: 121px 60px;
+}
+
+.socials {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: var(--accent-bg-color, #ffffff);
+}
+
+/*(Google + Apple) */
+.socialButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-style: "Roboto", inherit;
+  gap: 12px;
+  width: 436px;
+  height: 48px;
+  border: 1px solid black;
+  border-radius: 12px;
+  background-color: var(--accent-bg-color, #ffffff);
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+  background-color: var(--accent-bg-color, #ffffff);
+}
+
+.socialButton:hover {
+  background-color: var(--accent-bg-color, #ffffff);
+}
+
+.divider {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #E4E8DF;
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  height: 1px;
+  background: #dfe5d7;
+  transform: translateY(-50%);
+}
+
+.divider::before {
+  left: 0;
+}
+
+.divider::after {
+  right: 0;
+}
+
+.divider span {
+  position: relative;
+  padding: 0 12px;
+  background-color: var(--accent-bg-color, #ffffff);
+  z-index: 1;
+  color: #253017;
+}
+
+.inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.submitButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 56px;
+  border: none;
+  border-radius: 16px;
+  color: #253017;
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.submitButton:hover {
+  background: #a8cf5f;
+}
+
+.submitButton:active {
+  transform: scale(0.99);
+}

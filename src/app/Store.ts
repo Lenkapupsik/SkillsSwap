@@ -3,11 +3,19 @@ import { combineSlices, configureStore } from '@reduxjs/toolkit';
 import {
   useDispatch as dispatchHook,
   useSelector as selectorHook,
-  type TypedUseSelectorHook,
+  type TypedUseSelectorHook
 } from 'react-redux';
 import authSlice from '../features/auth/authSlice';
+import { townSlice } from '../features/user/town';
+import { categoriesSlice } from '../features/skill/categoriesSlice';
+import { subCategoriesSlice } from '../features/skill/subCategoriesSlice';
 
-const rootReducer = combineSlices(authSlice);
+const rootReducer = combineSlices(
+  authSlice,
+  townSlice,
+  categoriesSlice,
+  subCategoriesSlice
+);
 
 const store = configureStore({
   reducer: rootReducer,

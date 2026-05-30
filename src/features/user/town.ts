@@ -4,17 +4,17 @@ import { getTownsApi } from '../../shared/api/townsApi';
 
 type TownState = {
   towns: TTown[];
-  townsIsLoading: boolean;
+  isLoading: boolean;
   error: string | null;
 };
 
 const townInitialState: TownState = {
   towns: [],
-  townsIsLoading: false,
+  isLoading: false,
   error: null
 };
 
-export const getTowns = createAsyncThunk('town/getTowns', getTownsApi);
+export const fetchTowns = createAsyncThunk('town/getTowns', getTownsApi);
 
 export const townSlice = createSlice({
   name: 'towns',
@@ -30,18 +30,21 @@ export const townSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      .addCase(getTowns.pending, (state) => {
-        state.townsIsLoading = true;
+      .addCase(fetchTowns.pending, (state) => {
+        state.isLoading = true;
         state.error = null;
       })
-      .addCase(getTowns.fulfilled, (state, action) => {
+      .addCase(fetchTowns.fulfilled, (state, action) => {
         state.towns = action.payload;
-        state.townsIsLoading = false;
+        state.isLoading = false;
         state.error = null;
       })
-      .addCase(getTowns.rejected, (state, action) => {
+      .addCase(fetchTowns.rejected, (state, action) => {
         state.error = action.error.message as string;
-        state.townsIsLoading = false;
+        state.isLoading = false;
       });
   }
 });
+
+export default townSlice;
+export const { getTownById, getTowns } = townSlice.selectors;

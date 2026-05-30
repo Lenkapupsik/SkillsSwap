@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Notification } from './Notification'
 
 const meta: Meta<typeof Notification> = {
-  title: 'Shared/Notification',
+  title: 'UI/Notification',
   component: Notification,
   tags: ['autodocs'],
 }

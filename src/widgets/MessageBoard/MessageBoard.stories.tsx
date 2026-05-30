@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { MessageBoard } from './MessageBoard';
 import type { TProfileMessage } from '../../shared/lib/types';
+import { Modal } from '../../shared/ui/Modal/Modal';
+import { useState } from 'react';
 
 const messages: TProfileMessage[] = [
   {
@@ -42,7 +44,7 @@ const messages: TProfileMessage[] = [
 ];
 
 const meta = {
-  title: 'widgets/MessageBoard',
+  title: 'Widgets/MessageBoard',
   component: MessageBoard,
   parameters: {
     layout: 'center'
@@ -53,14 +55,30 @@ export default meta;
 
 type Story = StoryObj<typeof MessageBoard>;
 
+const render = () => {
+  const [isOpen, setIsOpen] = useState(true);
+
+  return (
+    <Modal
+      withOverlay={true}
+      position='topRight'
+      isOpen={isOpen}
+      onClose={() => setIsOpen(false)}
+      closeOnEsc={true}
+      closeOnOverlay={true}
+      bordered={true}
+    >
+      <MessageBoard
+        messages={messages}
+        onModalClose={() => {}}
+        onClear={() => {}}
+        onReadAll={() => {}}
+        onRead={() => {}}
+      />
+    </Modal>
+  );
+};
+
 export const Default: Story = {
-  render: () => (
-    <MessageBoard
-      messages={messages}
-      onModalClose={() => {}}
-      onClear={() => {}}
-      onReadAll={() => {}}
-      onRead={() => {}}
-    />
-  )
+  render: render
 };

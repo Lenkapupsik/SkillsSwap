@@ -27,7 +27,7 @@
 .field {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 8px;
   min-height: 48px;
   border: 1px solid var(--caption-color, #69735d);
   border-radius: 12px;
@@ -101,4 +101,15 @@
 
 .success {
   border-color: var(--action-color, #508826);
+}
+
+.textarea {
+  height: 100%;
+  width: 100%;
+  resize: none;
+  min-height: 96px;
+}
+
+.textarea:focus {
+  outline: none;
 }

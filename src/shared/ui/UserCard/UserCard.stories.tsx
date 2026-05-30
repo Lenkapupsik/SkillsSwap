@@ -3,7 +3,7 @@ import { UserCard } from './UserCard';
 import type { TUser, TCategory } from '../../lib/types';
 
 const meta: Meta<typeof UserCard> = {
-  title: 'shared/UserCard',
+  title: 'UI/UserCard',
   component: UserCard,
   parameters: {
     layout: 'centered',

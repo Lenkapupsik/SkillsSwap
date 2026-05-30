@@ -1,3 +1,9 @@
 export const routes = {
-    login: '/login',
+  home: '/',
+  about: '/about',
+  login: '/login',
+  create: '/create',
+  currentSkill: '/skill/:id',
+  profile: '/profile',
+  favorites: '/favorites',
 };

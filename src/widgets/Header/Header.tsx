@@ -143,7 +143,7 @@ export const Header = ({
               onClick={() => navigate('/register')}
               className={styles.registerButton}
             >
-              Регистрация
+              Зарегистрироваться
             </Button>
           </div>
         )}

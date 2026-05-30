@@ -42,30 +42,3 @@ type Story = StoryObj<typeof ProfileEditForm>;
 
 // Основное состояние — как на макете
 export const Default: Story = {};
-
-// Пустая форма — новый пользователь
-{
-  /*export const Empty: Story = {
-  args: {
-    initialValues: {
-      email: '',
-      name: '',
-      birthDate: null,
-      gender: null,
-      city: null,
-      bio: '',
-      avatarSrc: '',
-    },
-  },
-};
-
-// Без аватара
-export const NoAvatar: Story = {
-  args: {
-    initialValues: {
-      ...defaultValues,
-      avatarSrc: '',
-    },
-  },
-}; */
-}

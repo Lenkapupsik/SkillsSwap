@@ -11,6 +11,7 @@ import { categoriesSlice } from '../features/skill/categoriesSlice';
 import { subCategoriesSlice } from '../features/skill/subCategoriesSlice';
 import { skillSlice } from '../features/skill/skillSlice';
 import { messageSlice } from '../features/message/messageSlice';
+import { usersSlice } from '../features/user/userSlice';
 
 const rootReducer = combineSlices(
   authSlice,
@@ -18,7 +19,8 @@ const rootReducer = combineSlices(
   categoriesSlice,
   subCategoriesSlice,
   skillSlice,
-  messageSlice
+  messageSlice,
+  usersSlice
 );
 
 const store = configureStore({

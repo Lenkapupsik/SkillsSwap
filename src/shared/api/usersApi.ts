@@ -8,11 +8,20 @@ import users, {
   authorizeUser,
   sortUsersByLikes,
   sortUsersByCreationDate,
-  getCurrentUser
+  getCurrentUser,
+  getAllUsers
 } from '../../entities/users/users';
 import { delay } from '../lib/delay';
 
 const delayTime = 3000;
+
+type filterOptions = {
+  gender: TGenderFilter;
+  cityIds: string[];
+  skillType: TCategoryFilter;
+  subcategoryIds: string[];
+  categoryIds: string[];
+};
 
 export const registerUserApi = (user: TNewUser) => {
   return new Promise<TUser>(() => {
@@ -65,48 +74,37 @@ export const logoutUserApi = () => {
 export const getUsersApi = () => {
   return new Promise<TUser[]>(() => {
     delay(delayTime).then(() => {
-      if (users) return Object.values(users);
-      throw new Error('Users not found');
-    });
-  });
-};
-
-export const getUsersSneakpeekLike = () => {
-  return new Promise<TUser[]>(() => {
-    delay(delayTime).then(() => {
-      const users = sortUsersByLikes(null, 3);
+      const users = getAllUsers();
       if (users) return users;
       throw new Error('Users not found');
     });
   });
 };
 
-export const getUsersSneakpeekNew = () => {
-  return new Promise(() => {
+export const getUsersSortedByLike = (slice?: number) => {
+  return new Promise<TUser[]>(() => {
     delay(delayTime).then(() => {
-      const users = sortUsersByCreationDate(null, 3);
+      const users = sortUsersByLikes(null, slice);
       if (users) return users;
       throw new Error('Users not found');
     });
   });
 };
 
-export const filterUsersApi = (
-  gender: TGenderFilter,
-  cityIds: string[],
-  skillType: TCategoryFilter,
-  subcategoryIds: string[],
-  categoryIds: string[]
-) => {
+export const getUsersSortedByCreatedAt = (slice?: number) => {
   return new Promise<TUser[]>(() => {
     delay(delayTime).then(() => {
-      const users = filterUsers({
-        gender,
-        cityIds,
-        skillType,
-        subcategoryIds,
-        categoryIds
-      });
+      const users = sortUsersByCreationDate(null, slice);
+      if (users) return users;
+      throw new Error('Users not found');
+    });
+  });
+};
+
+export const filterUsersApi = (options: filterOptions) => {
+  return new Promise<TUser[]>(() => {
+    delay(delayTime).then(() => {
+      const users = filterUsers(options);
       if (users) return users;
       throw new Error('Users with filters not found');
     });

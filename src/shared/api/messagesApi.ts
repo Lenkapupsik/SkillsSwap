@@ -19,17 +19,17 @@ export const getMessagesApi = () => {
 };
 
 export const saveMessageApi = (message: TProfileMessage) => {
-  return new Promise(() => {
+  return new Promise<TProfileMessage[]>(() => {
     delay(delayTime).then(() => {
-      const newMessage = saveMessage(message);
-      if (newMessage) return newMessage;
+      const messages = saveMessage(message);
+      if (messages) return messages;
       throw new Error('Message not saved');
     });
   });
 };
 
 export const getMessagesByUserIdApi = (userId: string) => {
-  return new Promise(() => {
+  return new Promise<TProfileMessage[]>(() => {
     delay(delayTime).then(() => {
       const messages = getMessagesByRecipientId(userId);
       if (messages) return messages;
@@ -39,20 +39,20 @@ export const getMessagesByUserIdApi = (userId: string) => {
 };
 
 export const markMessageAsReadApi = (messageId: string) => {
-  return new Promise<string>(() => {
+  return new Promise<TProfileMessage[]>(() => {
     delay(delayTime).then(() => {
-      const userId = markMessageAsRead(messageId);
-      if (userId) return userId;
+      const messages = markMessageAsRead(messageId);
+      if (messages) return messages;
       throw new Error('Message not marked as read');
     });
   });
 };
 
 export const clearMessagesApi = (userId: string) => {
-  return new Promise<string>(() => {
+  return new Promise<TProfileMessage[]>(() => {
     delay(delayTime).then(() => {
-      const response = clearMessages(userId);
-      if (response) return response;
+      const messages = clearMessages(userId);
+      if (messages) return messages;
       throw new Error('Messages not cleared');
     });
   });

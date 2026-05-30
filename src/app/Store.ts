@@ -6,15 +6,19 @@ import {
   type TypedUseSelectorHook
 } from 'react-redux';
 import authSlice from '../features/auth/authSlice';
-import { townSlice } from '../features/user/town';
+import { townSlice } from '../features/user/townSlice';
 import { categoriesSlice } from '../features/skill/categoriesSlice';
 import { subCategoriesSlice } from '../features/skill/subCategoriesSlice';
+import { skillSlice } from '../features/skill/skillSlice';
+import { messageSlice } from '../features/message/messageSlice';
 
 const rootReducer = combineSlices(
   authSlice,
   townSlice,
   categoriesSlice,
-  subCategoriesSlice
+  subCategoriesSlice,
+  skillSlice,
+  messageSlice
 );
 
 const store = configureStore({

@@ -107,7 +107,7 @@ export function logoutUser(): void {
 }
 
 export function getAllUsers(): TUser[] {
-  return users;
+  return excludeCurrentUser(users);
 }
 
 export function getUserById(id: string): TUser | undefined {
@@ -119,6 +119,7 @@ export function sortUsersByCreationDate(
   selection?: number
 ): TUser[] {
   let data = externalUsers ? externalUsers : users;
+  data = excludeCurrentUser(data);
   const result: TUser[] = data.sort(function (a, b) {
     if (a.createdAt > b.createdAt) {
       return -1;
@@ -136,6 +137,7 @@ export function sortUsersByLikes(
   selection?: number
 ): TUser[] {
   let data = externalUsers ? externalUsers : users;
+  data = excludeCurrentUser(data);
   const result = data.sort(function (a, b) {
     if (a.likes.length > b.likes.length) {
       return -1;
@@ -161,7 +163,7 @@ export function filterUsersByTown(users: TUser[], townId: string[]): TUser[] {
   }
   if (townId.length > 1) {
     townId.forEach((town) => {
-      users.filter((user) => {
+      return users.filter((user) => {
         if (user.town.id === town) {
           return user;
         }
@@ -298,4 +300,16 @@ export function filterUsers({
 
 function getUserByEmail(email: string): TUser | null {
   return users.find((userSearch) => email === userSearch.email);
+}
+
+function excludeCurrentUser(users: TUser[]): TUser[] {
+  if (currentUser) {
+    return users.filter((user) => {
+      if (user.email !== currentUser.email) {
+        return user;
+      }
+    });
+  } else {
+    return users;
+  }
 }

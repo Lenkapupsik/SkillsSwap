@@ -17,6 +17,8 @@
 }
 
 body {
+  max-width: 1440px;
+  margin: 0 auto;
   background-color: var(--bg-color, #f9faf7);
   color: var(--main-font-color, #253017);
 }

@@ -7,7 +7,7 @@ export const routes = {
   skillPreview: `preview`,
   creationComplete: 'complete',
   currentSkill: '/skill/:id',
-  changeRequest: 'change',
+  swapRequest: 'change',
   profile: '/profile',
   favorites: '/favorites',
   allSkills: '/skills',

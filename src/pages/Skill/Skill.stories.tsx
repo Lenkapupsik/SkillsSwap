@@ -36,7 +36,8 @@ const mockAuthor = {
   createdAt: new Date(),
   avatar: '/db/avatars/avatar-man-9.jpg',
   email: '',
-  password: ''
+  password: '',
+  likes: ['1', '2']
 };
 
 const meta: Meta<typeof SkillPage> = {
@@ -60,6 +61,6 @@ export const Default: Story = {
   args: {
     skill: mockSkill,
     author: mockAuthor,
-    similarUsers: [mockAuthor, mockAuthor, mockAuthor, mockAuthor],
+    similarUsers: [mockAuthor, mockAuthor, mockAuthor, mockAuthor, mockAuthor, mockAuthor, mockAuthor, mockAuthor],
   }
 };

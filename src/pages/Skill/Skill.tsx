@@ -6,6 +6,7 @@ import { Skill as SkillCard } from '../../features/skill/Skill';
 import { UserCard } from '../../shared/ui/UserCard';
 import { CardCatalog } from '../../widgets/CardCatalog/CardCatalog';
 import type { TUser, TSkill } from '../../shared/lib/types';
+import { routes } from '../../app/routes';
 
 type SkillPageProps = {
   skill: TSkill;
@@ -22,13 +23,17 @@ export const SkillPage = ({ skill, author, similarUsers }: SkillPageProps) => {
       <main className={styles.main}>
         <section className={styles.skillSection}>
           <UserCard user={author} variant='detailed' />
-          <SkillCard skill={skill} />
+          <SkillCard
+            skill={skill}
+            likeValue={author.likes.length > 0 ? author.likes.length : null}
+            onClick={() => navigate(routes.swapRequest)}
+          />
         </section>
         <CardCatalog
           title='Похожие предложения'
           users={similarUsers}
           direction='horizontal'
-          isInfinite={false}
+          isInfinite={true}
           initialItemCount={4}
           onDetails={(id) => navigate(`/skill/${id}`)}
         />

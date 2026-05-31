@@ -25,21 +25,21 @@ type filterOptions = {
 };
 
 export const registerUserApi = (user: TNewUser) => {
-  return new Promise<TUser>(() => {
+  return new Promise<TUser>((resolve, reject) => {
     delay(delayTime).then(() => {
       const newUserId = registerUser(user);
-      if (newUserId) return newUserId;
-      throw new Error('User not registered');
+      if (newUserId) resolve(newUserId);
+      reject('User not registered');
     });
   });
 };
 
 export const updateUserApi = (user: TUser) => {
-  return new Promise<TUser>(() => {
+  return new Promise<TUser>((resolve, reject) => {
     delay(delayTime).then(() => {
       const updatedUser = updateUser(user);
-      if (updatedUser) return updatedUser;
-      throw new Error('User not updated');
+      if (updatedUser) resolve(updatedUser);
+      reject('User not updated');
     });
   });
 };
@@ -55,11 +55,11 @@ export const authorizeUserApi = (data: { email: string; password: string }) => {
 };
 
 export const getUserApi = () => {
-  return new Promise<TUser>(() => {
+  return new Promise<TUser>((resolve, reject) => {
     delay(delayTime).then(() => {
       const user = getCurrentUser();
-      if (user) return users;
-      throw new Error('Current User not found');
+      if (user) resolve(user);
+      reject('Current User not found');
     });
   });
 };
@@ -74,41 +74,41 @@ export const logoutUserApi = () => {
 };
 
 export const getUsersApi = () => {
-  return new Promise<TUser[]>(() => {
+  return new Promise<TUser[]>((resolve, reject) => {
     delay(delayTime).then(() => {
       const users = getAllUsers();
-      if (users) return users;
-      throw new Error('Users not found');
+      if (users) resolve(users);
+      reject('Users not found');
     });
   });
 };
 
 export const getUsersSortedByLike = (slice?: number) => {
-  return new Promise<TUser[]>(() => {
+  return new Promise<TUser[]>((resolve, reject) => {
     delay(delayTime).then(() => {
       const users = sortUsersByLikes(null, slice);
-      if (users) return users;
-      throw new Error('Users not found');
+      if (users) resolve(users);
+      reject('Users not found');
     });
   });
 };
 
 export const getUsersSortedByCreatedAt = (slice?: number) => {
-  return new Promise<TUser[]>(() => {
+  return new Promise<TUser[]>((resolve, reject) => {
     delay(delayTime).then(() => {
       const users = sortUsersByCreationDate(null, slice);
-      if (users) return users;
-      throw new Error('Users not found');
+      if (users) resolve(users);
+      reject('Users not found');
     });
   });
 };
 
 export const filterUsersApi = (options: filterOptions) => {
-  return new Promise<TUser[]>(() => {
+  return new Promise<TUser[]>((resolve, reject) => {
     delay(delayTime).then(() => {
       const users = filterUsers(options);
-      if (users) return users;
-      throw new Error('Users with filters not found');
+      if (users) resolve(users);
+      reject('Users with filters not found');
     });
   });
 };

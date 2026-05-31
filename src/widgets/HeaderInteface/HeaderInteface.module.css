@@ -4,7 +4,6 @@
   gap: 32px;
   box-sizing: border-box;
   width: 100%;
-  max-width: 1440px;
   min-height: 104px;
   padding: 36px 36px 20px;
   background-color: var(--bg-color);

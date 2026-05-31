@@ -1,27 +1,30 @@
-import { Route, Routes, useNavigate } from 'react-router-dom';
+import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import routes from './routes';
 import { ProtectedRoute } from '../widgets/ProtectedRoute/ProtectedRpute';
 import { ErrorMessage } from '../widgets/ErrorMessage/ErrorMessage';
 import { SignIn } from '../features/auth/SingIn';
+import { SkillPage } from '../pages/Skill';
 
 export const AppRoutes = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const backgroundLocation = location.state?.background;
   return (
     <>
-      <Routes>
-        <Route path={routes.home} element={<></>} /> // Страница с 3 каталогами
-        <Route path={routes.about} element={<></>} /> // Страница о нас
-        {/* <Route path={routes.currentSkill}>
-          <Route index element={<></>} /> // Страница о скилле
-          <Route
+      <Routes location={backgroundLocation || location}>
+        <Route path={routes.home} element={<></>} />
+        <Route path={routes.about} element={<></>} />
+        <Route path={routes.currentSkill}>
+          <Route index element={<SkillPage />} />
+          {/* <Route
             path={routes.changeRequest}
             element={
               <Modal onClose={() => navigate(-1)}>
                 <></> // Модалка с запросом на обмен
               </Modal>
             }
-          />
-        </Route> */}
+          /> */}
+        </Route>
         <Route path={routes.login}>
           <Route
             index
@@ -115,7 +118,7 @@ export const AppRoutes = () => {
               }}
             />
           }
-        />{' '}
+        />
         // Страница 404
         <Route
           path='*'
@@ -128,9 +131,14 @@ export const AppRoutes = () => {
               }}
             />
           }
-        />{' '}
+        />
         // Страница 500
       </Routes>
+      {backgroundLocation && (
+        <Routes>
+          <Route path={routes.currentSkill} element={<SkillPage />} />
+        </Routes>
+      )}
     </>
   );
 };

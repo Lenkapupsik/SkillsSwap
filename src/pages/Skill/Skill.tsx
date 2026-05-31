@@ -1,30 +1,32 @@
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import styles from './Skill.module.css';
-import { Header } from '../Header/Header';
-import { Footer } from '../Footer/Footer';
 import { Skill as SkillCard } from '../../features/skill/Skill';
 import { UserCard } from '../../shared/ui/UserCard';
 import { CardCatalog } from '../../widgets/CardCatalog/CardCatalog';
-import type { TUser, TSkill } from '../../shared/lib/types';
 import { routes } from '../../app/routes';
+import { useSelector } from 'react-redux';
+import {
+  getUserById,
+  getUsers,
+  type usersState
+} from '../../features/user/userSlice';
 
-type SkillPageProps = {
-  skill: TSkill;
-  author: TUser;
-  similarUsers: TUser[];
-};
-
-export const SkillPage = ({ skill, author, similarUsers }: SkillPageProps) => {
+export const SkillPage = () => {
   const navigate = useNavigate();
+  const params = useParams<{ userId: string }>();
+  const userId = Number(params.userId);
+  const author = useSelector((state: usersState) =>
+    getUserById({ users: state }, userId)
+  );
+  const similarUsers = useSelector(getUsers).users;
 
   return (
     <div className={styles.page}>
-      <Header />
-      <main className={styles.main}>
+      <div className={styles.main}>
         <section className={styles.skillSection}>
           <UserCard user={author} variant='detailed' />
           <SkillCard
-            skill={skill}
+            skill={author.skill}
             likeValue={author.likes.length > 0 ? author.likes.length : null}
             onClick={() => navigate(routes.swapRequest)}
           />
@@ -37,8 +39,7 @@ export const SkillPage = ({ skill, author, similarUsers }: SkillPageProps) => {
           initialItemCount={4}
           onDetails={(id) => navigate(`/skill/${id}`)}
         />
-      </main>
-      <Footer />
+      </div>
     </div>
   );
 };

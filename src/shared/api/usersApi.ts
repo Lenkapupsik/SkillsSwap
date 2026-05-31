@@ -1,5 +1,5 @@
 import type { TNewUser, TUser } from '../../shared/lib/types';
-import users, {
+import {
   registerUser,
   filterUsers,
   updateUser,

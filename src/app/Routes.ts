@@ -13,3 +13,5 @@ export const routes = {
   allSkills: '/skills',
   messages: '/messages'
 };
+
+export default routes;

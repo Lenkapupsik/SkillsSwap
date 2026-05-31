@@ -95,24 +95,26 @@ export const usersSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchUsersSortedByLike.fulfilled, (state, action) => {
-        ((state.sortedUsers.byRating = action.payload),
-          (state.isLoading = false));
+        state.sortedUsers.byRating = action.payload;
+        state.isLoading = false;
         state.error = null;
       })
       .addCase(fetchUsersSortedByLike.rejected, (state, action) => {
-        ((state.error = action.error.message as string),
-          (state.isLoading = false));
+        state.error = action.error.message as string;
+        state.isLoading = false;
       })
       .addCase(filterUsers.pending, (state) => {
-        ((state.isLoading = true), (state.error = null));
+        state.isLoading = true;
+        state.error = null;
       })
       .addCase(filterUsers.fulfilled, (state, action) => {
-        ((state.users = action.payload), (state.isLoading = false));
+        state.users = action.payload;
+        state.isLoading = false;
         state.error = null;
       })
       .addCase(filterUsers.rejected, (state, action) => {
-        ((state.error = action.error.message as string),
-          (state.isLoading = false));
+        state.error = action.error.message as string;
+        state.isLoading = false;
       });
   }
 });

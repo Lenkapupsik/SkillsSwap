@@ -20,7 +20,7 @@ const App = () => {
     dispatch(fetchSubCategories());
     dispatch(fetchTowns());
     dispatch(fetchUsers());
-  }, []);
+  });
 
   return (
     <div className='main'>

@@ -1,11 +1,7 @@
 import { Route, Routes, useNavigate } from 'react-router-dom';
-import { routes } from './routes';
+import routes from './routes';
 import { ProtectedRoute } from '../widgets/ProtectedRoute/ProtectedRpute';
 import { ErrorMessage } from '../widgets/ErrorMessage/ErrorMessage';
-import { CategoriesList } from '../pages/CategoriesList/CategoriesList';
-import { Modal } from '../shared/ui/Modal/Modal';
-import { MessageBoard } from '../widgets/MessageBoard/MessageBoard';
-import { SkillPreview } from '../widgets/SkillPreview/SkillPreview';
 import { SignIn } from '../features/auth/SingIn';
 
 export const AppRoutes = () => {

@@ -6,6 +6,7 @@ import { Select } from '../../shared/ui/Select/Select';
 import DatePicker from '../../shared/ui/DatePicker/DatePicker';
 import type { TUser } from '../../shared/lib/types'; // ← путь к твоим типам
 import styles from './ProfileEditForm.module.css';
+import { Edit, GalleryEdit } from '../../shared/assets/icons';
 
 export interface SelectOption {
   value: string;
@@ -70,7 +71,7 @@ export function ProfileEditForm({
               onEmailChange?.();
             }}
             type='email'
-            rightIcon={<img src='/db/icons/pencil.svg' alt='edit' />}
+            rightIcon={<Edit />}
             status={emailError ? 'error' : 'default'}
             message={emailError}
           />
@@ -85,7 +86,7 @@ export function ProfileEditForm({
             label='Имя'
             value={formData.name}
             onChange={(e) => handleChange('name', e.target.value)}
-            rightIcon={<img src='/db/icons/pencil.svg' alt='edit' />}
+            rightIcon={<Edit />}
           />
         </div>
 
@@ -136,11 +137,9 @@ export function ProfileEditForm({
               onChange={(e) => handleChange('description', e.target.value)}
               rows={4}
             />
-            <img
-              src='/db/icons/pencil.svg'
-              className={styles.textareaIcon}
-              alt='edit'
-            />
+            <div className={styles.textareaIcon}>
+              <Edit />
+            </div>
           </div>
         </div>
 
@@ -174,7 +173,7 @@ export function ProfileEditForm({
             onClick={handleUploadClick}
             aria-label='Изменить фото'
           >
-            <img src='/db/icons/gallery.svg' alt='Загрузить фото' />
+            <GalleryEdit />
           </button>
         </div>
       </div>

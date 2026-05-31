@@ -42,7 +42,8 @@ const meta: Meta<typeof ProfileEditForm> = {
     genderOptions,
     cityOptions,
     onSave: (data) => console.log('Сохранено:', data),
-    onEmailChange: () => {}
+    onEmailChange: () => {},
+    emailError: 'fff'
   }
 };
 

@@ -1,4 +1,4 @@
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Footer } from '../pages/Footer/Footer';
 import { Header } from '../pages/Header/Header';
 import './App.css';
@@ -8,9 +8,11 @@ import type { AppDispatch } from './store';
 import { fetchCategories } from '../features/skill/categoriesSlice';
 import { fetchSubCategories } from '../features/skill/subCategoriesSlice';
 import { fetchTowns } from '../features/user/townSlice';
-import { fetchUsers } from '../features/user/userSlice';
+import { fetchUsers, getUsers } from '../features/user/userSlice';
+import { Preloader } from '../shared/ui/Preloader/Preloader';
 
 const App = () => {
+  const users = useSelector(getUsers);
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
@@ -21,11 +23,18 @@ const App = () => {
   }, []);
 
   return (
-    <>
+    <div className='main'>
       <Header />
-      <AppRoutes />
+      {users.isLoading ? (
+        <Preloader />
+      ) : users.error ? (
+        users.error
+      ) : (
+        <AppRoutes />
+      )}
+      ;
       <Footer />
-    </>
+    </div>
   );
 };
 

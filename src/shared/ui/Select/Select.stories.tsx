@@ -6,7 +6,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Select } from './Select';
 
 const meta: Meta<typeof Select> = {
-  title: 'shared/Select',
+  title: 'UI/Select',
   component: Select
 };
 

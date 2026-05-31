@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import type { ProfileMessage } from '../../lib/types';
+import type { TProfileMessage } from '../../lib/types';
 import { Message } from './Message';
 
 const handleButtonClick = () => {};
 
-const unreadMessage: ProfileMessage = {
+const unreadMessage: TProfileMessage = {
   id: '1',
   senderId: 'user-1',
   recipientId: 'user-2',
@@ -15,7 +15,7 @@ const unreadMessage: ProfileMessage = {
   createdAt: new Date()
 };
 
-const readMessage: ProfileMessage = {
+const readMessage: TProfileMessage = {
   id: '2',
   senderId: 'user-3',
   recipientId: 'user-2',
@@ -26,7 +26,7 @@ const readMessage: ProfileMessage = {
 };
 
 const meta = {
-  title: 'shared/Message',
+  title: 'UI/Message',
   component: Message,
   tags: ['autodocs'],
   args: {

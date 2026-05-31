@@ -1,9 +1,9 @@
 import clsx from 'clsx';
 import { MenuLink } from '../../shared/ui/MenuLink/MenuLink';
 import { Logo } from '../../shared/ui/Logo/Logo';
-import styles from './Footer.module.css';
+import styles from './FooterInterface.module.css';
 
-type FooterLink = {
+export type FooterLink = {
   label: string;
   to?: string;
   disabled?: boolean;
@@ -11,18 +11,10 @@ type FooterLink = {
 
 type FooterProps = {
   className?: string;
+  footerLinks: FooterLink[];
 };
 
-const footerLinks: FooterLink[] = [
-  { label: 'О проекте', to: '/about' },
-  { label: 'Все навыки', to: '/skills' },
-  { label: 'Контакты', disabled: true },
-  { label: 'Блог', disabled: true },
-  { label: 'Политика конфиденциальности', disabled: true },
-  { label: 'Пользовательское соглашение', disabled: true }
-];
-
-export const Footer = ({ className }: FooterProps) => {
+export const FooterInterface = ({ className, footerLinks }: FooterProps) => {
   return (
     <footer className={clsx(styles.footer, className)}>
       <div className={styles.logoWrap}>

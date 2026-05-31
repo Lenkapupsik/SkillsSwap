@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Modal } from './Modal';
 
 const meta: Meta<typeof Modal> = {
-  title: 'Shared/Modal',
+  title: 'UI/Modal',
   component: Modal,
   tags: ['autodocs'],
   parameters: {

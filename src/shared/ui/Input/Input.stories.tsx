@@ -105,7 +105,7 @@ const CloseIcon = () => (
 );
 
 const meta = {
-  title: 'Shared/Input',
+  title: 'UI/Input',
   component: Input,
   tags: ['autodocs'],
   args: {
@@ -189,5 +189,14 @@ export const PasswordVisible: Story = {
     rightButtonAriaLabel: 'Скрыть пароль',
     message: 'Пароль должен содержать не менее 8 знаков',
     onRightButtonClick: fn()
+  }
+};
+
+export const Textarea: Story = {
+  args: {
+    placeholder: 'Написать текст',
+    variant: 'textarea',
+    value:
+      'Lorem ipsum dolor sit amet consectetur adipisicing elit. Temporibus facilis nihil, atque pariatur adipisci officiis error quis, incidunt, quae labore ut alias maiores natus ea reiciendis dicta porro ab voluptatum.'
   }
 };

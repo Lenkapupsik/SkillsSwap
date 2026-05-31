@@ -41,16 +41,19 @@ const selectStyles: StylesConfig<SelectOption, boolean> = {
     minHeight: '48px',
     padding: '12px 20px',
     border: 'none',
-    borderBottom: state.menuIsOpen ? '1px solid var(--border-color, #e4e8df)' : 'none',
-    borderRadius: '12px',
-    backgroundColor: '#ffffff',
+    borderBottom: state.menuIsOpen ? 'none' : '1px solid var(--border-color, #e4e8df)',
+    borderTopRightRadius: '12px',
+    borderTopLeftRadius: '12px',
+    borderBottomRightRadius: state.menuIsOpen ? 'none' : '12px',
+    borderBottomLeftRadius: state.menuIsOpen ? 'none' : '12px',
+    backgroundColor: 'var(--bg-color, #f9faf7)',
     boxShadow: 'none',
     outline: 'none',
     cursor: 'pointer',
     transition: 'none',
     '&:hover': {
       border: 'none',
-      borderBottom: state.menuIsOpen ? '1px solid var(--border-color, #e4e8df)' : 'none',
+      borderBottom: state.menuIsOpen ? 'none' : '1px solid var(--border-color, #e4e8df)',
       boxShadow: 'none',
       outline: 'none',
     },
@@ -86,7 +89,7 @@ const selectStyles: StylesConfig<SelectOption, boolean> = {
         : 'var(--main-font-color, #253017)',
     fontSize: '16px',
     lineHeight: '24px',
-    letterSpacing: '0.02em'
+    letterSpacing: '0.02em',
   }),
 
   input: (base) => ({
@@ -123,20 +126,19 @@ const selectStyles: StylesConfig<SelectOption, boolean> = {
   }),
 
   menu: (base) => ({
-  ...base,
-  position: 'absolute',
-  top: '100%',
-  left: 0,
-  right: 0,
-  zIndex: 999,
-  marginTop: 0,
-  marginBottom: 0,
-  border: 'none',
-  borderRadius: '0 0 12px 12px',
-  backgroundColor: '#ffffff',
-  boxShadow: '0px 8px 16px rgba(0, 0, 0, 0.06)',
-  outline: 'none',
-}),
+    ...base,
+    marginTop: 0,
+    marginBottom: 0,
+    borderLeft: '1px solid var(--caption-color, #69735d)',
+    borderRight: '1px solid var(--caption-color, #69735d)',
+    borderBottom: '1px solid var(--caption-color, #69735d)',
+    borderBottomRightRadius: '12px',
+    borderBottomLeftRadius: '12px',
+    backgroundColor: 'var(--bg-color, #f9faf7)',
+    boxShadow: 'none',
+    position: 'relative',
+    outline: 'none'
+  }),
 
   menuList: (base) => ({
     ...base,
@@ -329,6 +331,7 @@ export function Select({
           closeMenuOnSelect={!isMulti}
           hideSelectedOptions={false}
           styles={selectStyles}
+          menuPosition='fixed'
           components={{
             DropdownIndicator: (props) => (
               <DropdownIndicator

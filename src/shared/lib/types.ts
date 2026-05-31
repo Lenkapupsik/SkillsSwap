@@ -1,12 +1,12 @@
 // Статус сообщения
-export type MessageStatus = 'read' | 'unread';
+export type TMessageStatus = 'read' | 'unread';
 
 // Сообщение в профиле
-export type ProfileMessage = {
+export type TProfileMessage = {
   id: string;
   senderId: string;
   recipientId: string;
-  status: MessageStatus;
+  status: TMessageStatus;
   title: string;
   message: string;
   createdAt: Date;
@@ -53,8 +53,29 @@ export interface TUser {
   subcategories: TSubcategory[]; // хочет научиться
   createdAt: Date;
   avatar: string;
-  favorite: number[]; // id избранных пользователей
-  description: string;
+  favoriteByYou?: string[]; // id избранных пользователей
+  likes?: string[]; // id пользователей, которые добавили вас в избранное
+  description?: string;
   email: string;
   password: string;
+}
+
+export type TNewUser = Omit<
+  TUser,
+  'id' | 'createdAt' | 'favoriteByYou' | 'likes' | 'description'
+>;
+
+export type TNewMessage = Omit<TProfileMessage, 'id' | 'createdAt'>;
+
+export type TNewSkill = Omit<TSkill, 'id'>;
+
+export type SkillTypeFilterValue = 'all' | 'learn' | 'teach';
+
+/** Единый объект состояния всех фильтров */
+export interface FiltersState {
+  skillType: SkillTypeFilterValue;
+  gender: 'all' | 'male' | 'female';
+  cityIds: string[];
+  categoryIds: string[];
+  subcategoryIds: string[];
 }

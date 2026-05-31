@@ -9,7 +9,8 @@ import users, {
   sortUsersByLikes,
   sortUsersByCreationDate,
   getCurrentUser,
-  getAllUsers
+  getAllUsers,
+  logoutUser
 } from '../../entities/users/users';
 import { delay } from '../lib/delay';
 
@@ -44,11 +45,11 @@ export const updateUserApi = (user: TUser) => {
 };
 
 export const authorizeUserApi = (data: { email: string; password: string }) => {
-  return new Promise<TUser>(() => {
+  return new Promise<TUser>((resolve, reject) => {
     delay(delayTime).then(() => {
       const user = authorizeUser(data);
-      if (user) return user;
-      throw new Error('User not authorized');
+      if (user) resolve(user);
+      reject('User not authorized');
     });
   });
 };
@@ -64,9 +65,10 @@ export const getUserApi = () => {
 };
 
 export const logoutUserApi = () => {
-  return new Promise(() => {
+  return new Promise<string>((resolve) => {
     delay(delayTime).then(() => {
-      return 'success';
+      logoutUser();
+      resolve('success');
     });
   });
 };

@@ -23,12 +23,10 @@ const initialState: TUserState = {
   authRequest: false
 };
 
-
 export const loginUser = createAsyncThunk(
   'user/loginUser',
   async (data: { email: string; password: string }) => {
-    const response = authorizeUserApi(data);
-    return response;
+    return authorizeUserApi(data);
   }
 );
 

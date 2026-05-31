@@ -6,6 +6,7 @@ import { CategoriesList } from '../pages/CategoriesList/CategoriesList';
 import { Modal } from '../shared/ui/Modal/Modal';
 import { MessageBoard } from '../widgets/MessageBoard/MessageBoard';
 import { SkillPreview } from '../widgets/SkillPreview/SkillPreview';
+import { SignIn } from '../features/auth/SingIn';
 
 export const AppRoutes = () => {
   const navigate = useNavigate();
@@ -13,8 +14,8 @@ export const AppRoutes = () => {
     <>
       <Routes>
         <Route path={routes.home} element={<></>} /> // Страница с 3 каталогами
-        {/* <Route path={routes.about} element={<></>} /> // Страница о нас
-        <Route path={routes.currentSkill}>
+        <Route path={routes.about} element={<></>} /> // Страница о нас
+        {/* <Route path={routes.currentSkill}>
           <Route index element={<></>} /> // Страница о скилле
           <Route
             path={routes.changeRequest}
@@ -24,26 +25,26 @@ export const AppRoutes = () => {
               </Modal>
             }
           />
-        </Route>
+        </Route> */}
         <Route path={routes.login}>
           <Route
             index
             element={
               <ProtectedRoute onlyUnAuth>
-                <></> // Страница логина
+                <SignIn />
               </ProtectedRoute>
             }
           />
-          <Route
-            path={routes.allSkills}
+          {/* <Route
+            path={routes.loginRequest}
             element={
               <Modal onClose={() => navigate(-1)}>
                 <></> // Модалка с запросом на регистрацию
               </Modal>
             }
-          />
+          /> */}
         </Route>
-        <Route path={routes.create}>
+        {/* <Route path={routes.create}>
           <Route
             index
             element={

@@ -11,6 +11,7 @@ import { MenuLink } from '../../shared/ui/MenuLink/MenuLink';
 import { Profile } from '../Profile';
 import type { TUser } from '../../shared/lib/types';
 import { ChevronDown, Search, Cross } from '../../shared/assets/icons';
+import { routes } from '../../app/routes';
 
 type HeaderProps = {
   variant?: 'default' | 'auth' | 'authPage';
@@ -132,14 +133,14 @@ export const HeaderInteface = ({
           <div className={styles.authButtons}>
             <Button
               variant='secondary'
-              onClick={() => navigate('/auth')}
+              onClick={() => navigate(routes.login)}
               className={styles.authButton}
             >
               Войти
             </Button>
             <Button
               variant='primary'
-              onClick={() => navigate('/register')}
+              onClick={() => navigate(routes.create)}
               className={styles.registerButton}
             >
               Зарегистрироваться

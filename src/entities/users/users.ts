@@ -4,6 +4,7 @@ import { getSkillById } from '../skills/skills';
 import { getTownById } from '../towns/towns';
 import type { FiltersState, TNewUser, TUser } from '../../shared/lib/types';
 import { v4 as uuidv4 } from 'uuid';
+import { parse } from 'date-fns';
 
 export type TCategoryFilter = 'all' | 'teach' | 'learn';
 export type TGenderFilter = 'all' | 'male' | 'female';
@@ -30,13 +31,13 @@ const users: TUser[] = mockUsers.map((user: TMockUser) => {
     id: user.id,
     name: user.name,
     gender: user.gender,
-    birthdate: new Date(user.birthdate),
+    birthdate: parse(user.birthdate, 'dd.MM.yyyy', new Date()),
     town: getTownById(user.townId),
     skill: getSkillById(user.skillId),
     subcategories: user.subcategoriesId.map((subId) =>
       getSubcategoryById(subId)
     ),
-    createdAt: new Date(user.createdAt),
+    createdAt: parse(user.createdAt, 'dd.MM.yyyy', new Date()),
     avatar: user.avatar,
     favoriteByYou: user.favoriteByYou,
     likes: user.likes,

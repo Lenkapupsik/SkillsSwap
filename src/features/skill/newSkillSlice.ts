@@ -15,7 +15,6 @@ type newSkillState = {
   form: TNewUser;
   error: string | null;
   isLoading: boolean;
-  isOpen: boolean;
 };
 
 export type TFieldType<T> = {
@@ -36,8 +35,7 @@ export const newSkillInitialState: newSkillState = {
     password: ''
   },
   error: null,
-  isLoading: false,
-  isOpen: false
+  isLoading: false
 };
 
 export const saveNewSkill = createAsyncThunk(
@@ -54,9 +52,6 @@ export const newSkillSlice = createSlice({
       if (field in state.form) {
         (state.form[field] as typeof value) = value;
       }
-    },
-    setIsOpen: (state, action: PayloadAction<boolean>) => {
-      state.isOpen = action.payload;
     }
   },
   selectors: {

@@ -43,8 +43,8 @@ export const subCategoriesSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchSubCategories.rejected, (state, action) => {
-        ((state.isLoading = false),
-          (state.error = action.error.message as string));
+        state.isLoading = false;
+        state.error = action.error.message as string;
       });
   }
 });

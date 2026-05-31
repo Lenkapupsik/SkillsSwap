@@ -65,7 +65,7 @@ export const Default: Story = {
         toggleCategory,
         toggleSubcategory,
         resetFilters,
-      } = useFilters(emptyUsers, mockSubcategories);
+      } = useFilters(emptyUsers);
 
       return (
         <div style={{ padding: '20px', background: '#f5f7f2', minHeight: '100vh' }}>

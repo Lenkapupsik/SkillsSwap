@@ -93,16 +93,17 @@ export const messageSlice = createSlice({
         state.isLoading = false;
       })
       .addCase(clearMessages.pending, (state) => {
-        ((state.error = null), (state.isLoading = true));
+        state.error = null;
+        state.isLoading = true;
       })
       .addCase(clearMessages.fulfilled, (state, action) => {
-        ((state.messages = action.payload),
-          (state.isLoading = false),
-          (state.error = null));
+        state.messages = action.payload;
+        state.isLoading = false;
+        state.error = null;
       })
       .addCase(clearMessages.rejected, (state, action) => {
-        ((state.error = action.error.message as string),
-          (state.isLoading = false));
+        state.error = action.error.message as string;
+        state.isLoading = false;
       });
   }
 });

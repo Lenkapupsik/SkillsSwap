@@ -1,32 +1,27 @@
-
 import { useState, useMemo, useCallback } from 'react';
-import type { TUser, TSubcategory, FiltersState, SkillTypeFilterValue } from '../../shared/lib/types';
+import type {
+  TUser,
+  FiltersState,
+  SkillTypeFilterValue
+} from '../../shared/lib/types';
 
 const initialFilters: FiltersState = {
   skillType: 'all',
   gender: 'all',
   cityIds: [],
   categoryIds: [],
-  subcategoryIds: [],
+  subcategoryIds: []
 };
 
-export function useFilters(users: TUser[], subcategories: TSubcategory[]) {
+export function useFilters(users: TUser[]) {
   const [filters, setFilters] = useState<FiltersState>(initialFilters);
 
-  const subsByCategory = useMemo(() => {
-    const map = new Map<string, TSubcategory[]>();
-    subcategories.forEach(sub => {
-      const list = map.get(sub.category.id) || [];
-      list.push(sub);
-      map.set(sub.category.id, list);
-    });
-    return map;
-  }, [subcategories]);
-
   const filteredUsers = useMemo(() => {
-    return users.filter(user => {
-      if (filters.gender !== 'all' && user.gender !== filters.gender) return false;
-      if (filters.cityIds.length > 0 && !filters.cityIds.includes(user.town.id)) return false;
+    return users.filter((user) => {
+      if (filters.gender !== 'all' && user.gender !== filters.gender)
+        return false;
+      if (filters.cityIds.length > 0 && !filters.cityIds.includes(user.town.id))
+        return false;
 
       const hasCategoryFilter = filters.categoryIds.length > 0;
       const hasSubcategoryFilter = filters.subcategoryIds.length > 0;
@@ -40,18 +35,20 @@ export function useFilters(users: TUser[], subcategories: TSubcategory[]) {
           );
         }
         if (filters.skillType === 'learn') {
-          return user.subcategories.some(sub =>
-            filters.categoryIds.includes(sub.category.id) ||
-            filters.subcategoryIds.includes(sub.id)
+          return user.subcategories.some(
+            (sub) =>
+              filters.categoryIds.includes(sub.category.id) ||
+              filters.subcategoryIds.includes(sub.id)
           );
         }
         if (filters.skillType === 'all') {
           const matchesTeach =
             filters.categoryIds.includes(user.skill.subCategory.category.id) ||
             filters.subcategoryIds.includes(user.skill.subCategory.id);
-          const matchesLearn = user.subcategories.some(sub =>
-            filters.categoryIds.includes(sub.category.id) ||
-            filters.subcategoryIds.includes(sub.id)
+          const matchesLearn = user.subcategories.some(
+            (sub) =>
+              filters.categoryIds.includes(sub.category.id) ||
+              filters.subcategoryIds.includes(sub.id)
           );
           return matchesTeach || matchesLearn;
         }
@@ -59,36 +56,41 @@ export function useFilters(users: TUser[], subcategories: TSubcategory[]) {
 
       return true;
     });
-  }, [users, filters, subsByCategory]);
+  }, [users, filters]);
 
   const setSkillType = useCallback((skillType: SkillTypeFilterValue) => {
-    setFilters(prev => ({ ...prev, skillType, categoryIds: [], subcategoryIds: [] }));
+    setFilters((prev) => ({
+      ...prev,
+      skillType,
+      categoryIds: [],
+      subcategoryIds: []
+    }));
   }, []);
 
   const setGender = useCallback((gender: FiltersState['gender']) => {
-    setFilters(prev => ({ ...prev, gender }));
+    setFilters((prev) => ({ ...prev, gender }));
   }, []);
 
   const toggleCity = useCallback((cityId: string, checked: boolean) => {
-    setFilters(prev => ({
+    setFilters((prev) => ({
       ...prev,
       cityIds: checked
         ? [...prev.cityIds, cityId]
-        : prev.cityIds.filter(id => id !== cityId),
+        : prev.cityIds.filter((id) => id !== cityId)
     }));
   }, []);
 
   const toggleCategory = useCallback((categoryId: string, checked: boolean) => {
-    setFilters(prev => {
+    setFilters((prev) => {
       if (checked) {
         return {
           ...prev,
-          categoryIds: [...prev.categoryIds, categoryId],
+          categoryIds: [...prev.categoryIds, categoryId]
         };
       } else {
         return {
           ...prev,
-          categoryIds: prev.categoryIds.filter(id => id !== categoryId),
+          categoryIds: prev.categoryIds.filter((id) => id !== categoryId)
         };
       }
     });
@@ -96,7 +98,7 @@ export function useFilters(users: TUser[], subcategories: TSubcategory[]) {
 
   const toggleSubcategory = useCallback(
     (subcategoryId: string, categoryId: string, checked: boolean) => {
-      setFilters(prev => {
+      setFilters((prev) => {
         const isCategorySelected = prev.categoryIds.includes(categoryId);
 
         if (checked) {
@@ -104,14 +106,14 @@ export function useFilters(users: TUser[], subcategories: TSubcategory[]) {
             // Убираем полную категорию, оставляем только эту подкатегорию
             return {
               ...prev,
-              categoryIds: prev.categoryIds.filter(id => id !== categoryId),
-              subcategoryIds: [...prev.subcategoryIds, subcategoryId],
+              categoryIds: prev.categoryIds.filter((id) => id !== categoryId),
+              subcategoryIds: [...prev.subcategoryIds, subcategoryId]
             };
           } else {
             // Просто добавляем подкатегорию
             return {
               ...prev,
-              subcategoryIds: [...prev.subcategoryIds, subcategoryId],
+              subcategoryIds: [...prev.subcategoryIds, subcategoryId]
             };
           }
         } else {
@@ -122,7 +124,9 @@ export function useFilters(users: TUser[], subcategories: TSubcategory[]) {
             // Убираем подкатегорию из выбранных
             return {
               ...prev,
-              subcategoryIds: prev.subcategoryIds.filter(id => id !== subcategoryId),
+              subcategoryIds: prev.subcategoryIds.filter(
+                (id) => id !== subcategoryId
+              )
             };
           }
         }
@@ -154,6 +158,6 @@ export function useFilters(users: TUser[], subcategories: TSubcategory[]) {
     toggleCategory,
     toggleSubcategory,
     resetFilters,
-    activeFiltersCount,
+    activeFiltersCount
   };
 }

@@ -1,11 +1,9 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import type { TUser } from '../../widgets/FiltersPanel';
-import type { TNewUser } from '../../shared/lib/types';
 import {
   authorizeUserApi,
   getUserApi,
   logoutUserApi,
-  registerUserApi,
   updateUserApi
 } from '../../shared/api/usersApi';
 
@@ -25,10 +23,6 @@ const initialState: TUserState = {
   authRequest: false
 };
 
-export const registerUser = createAsyncThunk(
-  'user/registerUser',
-  async (user: TNewUser) => registerUserApi(user)
-);
 
 export const loginUser = createAsyncThunk(
   'user/loginUser',
@@ -83,21 +77,6 @@ export const authSlice = createSlice({
         state.isAuthChecked = true;
       })
       .addCase(loginUser.pending, (state) => {
-        state.authRequest = true;
-        state.authError = null;
-      })
-      .addCase(registerUser.fulfilled, (state, action) => {
-        state.currentUser = action.payload;
-        state.isAuthenticated = false;
-        state.isAuthChecked = false;
-        state.authRequest = false;
-        state.authError = null;
-      })
-      .addCase(registerUser.rejected, (state, action) => {
-        state.authError = action.error.message as string;
-        state.authRequest = false;
-      })
-      .addCase(registerUser.pending, (state) => {
         state.authRequest = true;
         state.authError = null;
       })

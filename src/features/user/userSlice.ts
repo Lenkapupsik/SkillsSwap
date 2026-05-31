@@ -7,7 +7,7 @@ import {
   getUsersSortedByLike
 } from '../../shared/api/usersApi';
 
-type usersState = {
+export type usersState = {
   users: TUser[];
   sortedUsers: {
     byCreatedAt?: TUser[];
@@ -59,6 +59,7 @@ export const usersSlice = createSlice({
       return state.sortedUsers.byCreatedAt;
     },
     getUserById(state, id) {
+      console.log(state.users);
       return state.users.find((user) => user.id === id);
     }
   },

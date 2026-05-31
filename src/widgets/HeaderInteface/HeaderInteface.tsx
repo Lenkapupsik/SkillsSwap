@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import clsx from 'clsx';
-import styles from './Header.module.css';
+import styles from './HeaderInteface.module.css';
 
 import { Logo } from '../../shared/ui/Logo/Logo';
 import { Input } from '../../shared/ui/Input/Input';
@@ -12,18 +12,17 @@ import { Profile } from '../Profile';
 import type { TUser } from '../../shared/lib/types';
 import { ChevronDown, Search, Cross } from '../../shared/assets/icons';
 
-type HeaderUser = Pick<TUser, 'name' | 'avatar'>;
 type HeaderProps = {
   variant?: 'default' | 'auth' | 'authPage';
   className?: string;
   onCloseClick?: () => void;
   isLoggedIn?: boolean;
-  currentUser?: HeaderUser;
+  currentUser?: TUser;
   searchValue?: string;
   onSearchChange?: (value: string) => void;
 };
 
-export const Header = ({
+export const HeaderInteface = ({
   variant = 'default',
   className,
   onCloseClick,

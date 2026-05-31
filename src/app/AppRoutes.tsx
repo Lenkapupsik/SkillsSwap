@@ -13,7 +13,7 @@ export const AppRoutes = () => {
     <>
       <Routes>
         <Route path={routes.home} element={<></>} /> // Страница с 3 каталогами
-        <Route path={routes.about} element={<></>} /> // Страница о нас
+        {/* <Route path={routes.about} element={<></>} /> // Страница о нас
         <Route path={routes.currentSkill}>
           <Route index element={<></>} /> // Страница о скилле
           <Route
@@ -106,7 +106,7 @@ export const AppRoutes = () => {
               </Modal>
             </ProtectedRoute>
           }
-        />
+        /> */}
         <Route
           path='*'
           element={

@@ -53,12 +53,21 @@ export interface TUser {
   subcategories: TSubcategory[]; // хочет научиться
   createdAt: Date;
   avatar: string;
-  favorite: number[]; // id избранных пользователей
-  description: string;
+  favoriteByYou?: string[]; // id избранных пользователей
+  likes?: string[]; // id пользователей, которые добавили вас в избранное
+  description?: string;
   email: string;
   password: string;
 }
 
+export type TNewUser = Omit<
+  TUser,
+  'id' | 'createdAt' | 'favoriteByYou' | 'likes' | 'description'
+>;
+
+export type TNewMessage = Omit<TProfileMessage, 'id' | 'createdAt'>;
+
+export type TNewSkill = Omit<TSkill, 'id'>;
 
 export type SkillTypeFilterValue = 'all' | 'learn' | 'teach';
 

@@ -24,7 +24,7 @@ export function ProgressBar({ totalSteps, currentStep }: ProgressBarProps) {
   for (let i = 0; i < totalSteps; i++) {
     if (i < currentStep) {
       progressBar.push(
-        <div className={styles.complete}>
+        <div className={styles.complete} key={i}>
           <Icon />
         </div>
       );

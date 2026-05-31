@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import type { TUser } from '../../shared/lib/types';
 import { ProfileEditForm } from './ProfileEditForm';
 
 const genderOptions = [
@@ -7,20 +8,27 @@ const genderOptions = [
 ];
 
 const cityOptions = [
-  { value: 'moscow', label: 'Москва' },
-  { value: 'spb', label: 'Санкт-Петербург' },
-  { value: 'ekb', label: 'Екатеринбург' },
-  { value: 'nsk', label: 'Новосибирск' }
+  { value: '1', label: 'Москва' },
+  { value: '2', label: 'Санкт-Петербург' },
+  { value: '3', label: 'Екатеринбург' },
+  { value: '4', label: 'Новосибирск' }
 ];
 
-const defaultValues = {
+const defaultUser: TUser = {
+  id: '1',
   email: 'Mariia@gmail.com',
   name: 'Мария',
-  birthDate: new Date('1995-10-28'),
+  birthdate: new Date('1995-10-28'),
   gender: 'female',
-  city: 'moscow',
-  bio: 'Люблю учиться новому, особенно если это можно делать за чаем и в пижаме. Всегда готова пообщаться и обменяться чем-то интересным!',
-  avatarSrc: '../public/images/image.png'
+  town: { id: '1', name: 'Москва' },
+  description:
+    'Люблю учиться новому, особенно если это можно делать за чаем и в пижаме. Всегда готова пообщаться и обменяться чем-то интересным!',
+  avatar: '/images/image.png',
+  password: '',
+  skill: {} as any,
+  subcategories: [],
+  createdAt: new Date(),
+  favorite: []
 };
 
 const meta: Meta<typeof ProfileEditForm> = {
@@ -30,15 +38,21 @@ const meta: Meta<typeof ProfileEditForm> = {
     layout: 'padded'
   },
   args: {
-    initialValues: defaultValues,
+    initialValues: defaultUser,
     genderOptions,
     cityOptions,
-    onSave: (data) => console.log('Сохранено:', data)
+    onSave: (data) => console.log('Сохранено:', data),
+    onEmailChange: () => {}
   }
 };
 
 export default meta;
 type Story = StoryObj<typeof ProfileEditForm>;
 
-// Основное состояние — как на макете
 export const Default: Story = {};
+
+export const WithEmailError: Story = {
+  args: {
+    emailError: 'Этот email уже используется'
+  }
+};

@@ -2,8 +2,9 @@ import { useState, useEffect, useRef, type ChangeEvent } from 'react';
 import { Avatar } from '../../shared/ui/Avatar/Avatar';
 import { Button } from '../../shared/ui/Button/Button';
 import { Input } from '../../shared/ui/Input/Input';
-import { Select } from '../../shared/ui/Select/Select'; 
+import { Select } from '../../shared/ui/Select/Select';
 import DatePicker from '../../shared/ui/DatePicker/DatePicker';
+import type { TUser } from '../../shared/lib/types'; // ← путь к твоим типам
 import styles from './ProfileEditForm.module.css';
 
 export interface SelectOption {
@@ -11,50 +12,39 @@ export interface SelectOption {
   label: string;
 }
 
-export interface ProfileFormData {
-  email: string;
-  name: string;
-  birthDate: Date | null;
-  gender: string | null; 
-  city: string | null;   
-  bio: string;
-  avatarSrc: string;
-}
-
 interface ProfileEditFormProps {
-  initialValues: ProfileFormData;
+  initialValues: TUser;
   genderOptions: SelectOption[];
   cityOptions: SelectOption[];
-  onSave: (updatedData: ProfileFormData) => void;
+  onSave: (updatedData: TUser) => void;
+  emailError?: string; // проп для ошибки почты
+  onEmailChange?: () => void;
 }
 
 export function ProfileEditForm({
   initialValues,
   genderOptions,
   cityOptions,
-  onSave
+  onSave,
+  emailError,
+  onEmailChange
 }: ProfileEditFormProps) {
-  const [formData, setFormData] = useState<ProfileFormData>(initialValues);
-  
-  // Реф для скрытого инпута выбора файла
+  const [formData, setFormData] = useState<TUser>(initialValues);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     setFormData(initialValues);
   }, [initialValues]);
 
-  const handleChange = (field: keyof ProfileFormData, value: any) => {
+  const handleChange = (field: keyof TUser, value: any) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
-  // Обработчик загрузки новой аватарки
   const handleAvatarChange = (e: ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (files && files[0]) {
-      const file = files[0];
-   
-      const localImageUrl = URL.createObjectURL(file);
-      handleChange('avatarSrc', localImageUrl);
+      const localImageUrl = URL.createObjectURL(files[0]);
+      handleChange('avatar', localImageUrl);
     }
   };
 
@@ -70,17 +60,21 @@ export function ProfileEditForm({
   return (
     <form onSubmit={handleSubmit} className={styles.formContainer}>
       <div className={styles.leftColumn}>
-        
         {/* Почта */}
         <div className={styles.fieldWrapper}>
           <Input
-            label="Почта"
+            label='Почта'
             value={formData.email}
-            onChange={(e: ChangeEvent<HTMLInputElement>) => handleChange('email', e.target.value)}
-            type="email"
-            rightIcon={<img src="/db/icons/pencil.svg" alt="edit" />}
+            onChange={(e) => {
+              handleChange('email', e.target.value);
+              onEmailChange?.();
+            }}
+            type='email'
+            rightIcon={<img src='/db/icons/pencil.svg' alt='edit' />}
+            status={emailError ? 'error' : 'default'}
+            message={emailError}
           />
-          <button type="button" className={styles.changePasswordLink}>
+          <button type='button' className={styles.changePasswordLink}>
             Изменить пароль
           </button>
         </div>
@@ -88,10 +82,10 @@ export function ProfileEditForm({
         {/* Имя */}
         <div className={styles.fieldWrapper}>
           <Input
-            label="Имя"
+            label='Имя'
             value={formData.name}
-            onChange={(e: ChangeEvent<HTMLInputElement>) => handleChange('name', e.target.value)}
-            rightIcon={<img src="/db/icons/pencil.svg" alt="edit" />}
+            onChange={(e) => handleChange('name', e.target.value)}
+            rightIcon={<img src='/db/icons/pencil.svg' alt='edit' />}
           />
         </div>
 
@@ -99,19 +93,19 @@ export function ProfileEditForm({
         <div className={styles.rowFields}>
           <div className={styles.datePickerContainer}>
             <DatePicker
-              label="Дата рождения"
-              selected={formData.birthDate}
-              onChange={(date: Date) => handleChange('birthDate', date)}
+              label='Дата рождения'
+              selected={formData.birthdate}
+              onChange={(date: Date) => handleChange('birthdate', date)}
             />
           </div>
-          
+
           <div className={styles.selectContainer}>
             <label className={styles.fieldLabel}>Пол</label>
             <Select
               options={genderOptions}
               value={formData.gender}
               onChange={(selected) => handleChange('gender', selected)}
-              placeholder="Выбрать"
+              placeholder='Выбрать'
             />
           </div>
         </div>
@@ -121,59 +115,66 @@ export function ProfileEditForm({
           <label className={styles.fieldLabel}>Город</label>
           <Select
             options={cityOptions}
-            value={formData.city}
-            onChange={(selected) => handleChange('city', selected)}
-            placeholder="Выбрать"
+            value={formData.town?.id ?? null}
+            onChange={(selected) =>
+              handleChange('town', {
+                id: selected,
+                name: cityOptions.find((o) => o.value === selected)?.label ?? ''
+              })
+            }
+            placeholder='Выбрать'
           />
         </div>
 
         {/* О себе */}
         <div className={styles.fieldWrapper}>
-          <label className={styles.fieldLabel}>
-            О себе
-          </label>
+          <label className={styles.fieldLabel}>О себе</label>
           <div className={styles.textareaWithIcon}>
             <textarea
               className={styles.textarea}
-              value={formData.bio}
-              onChange={(e: ChangeEvent<HTMLTextAreaElement>) => handleChange('bio', e.target.value)}
+              value={formData.description} // ← было bio
+              onChange={(e) => handleChange('description', e.target.value)}
               rows={4}
             />
-            <img src="/db/icons/pencil.svg" className={styles.textareaIcon} alt="edit" />
+            <img
+              src='/db/icons/pencil.svg'
+              className={styles.textareaIcon}
+              alt='edit'
+            />
           </div>
         </div>
 
-        {/* Кнопка Сохранить*/}
+        {/* Сохранить */}
         <div className={styles.buttonWrapper}>
-          <Button variant="primary" type="submit" className={styles.submitButton}>
+          <Button
+            variant='secondary'
+            type='submit'
+            className={styles.submitButton}
+            disabled={!!emailError}
+          >
             Сохранить
           </Button>
         </div>
       </div>
 
-      {/* Правая колонка: Аватар с возможностью изменения */}
+      {/* Аватар */}
       <div className={styles.rightColumn}>
         <div className={styles.avatarWrapper}>
-          <Avatar
-            src={formData.avatarSrc}
-            size="xlarge"
-            alt={formData.name}
-          />
-
-          <input 
-            type="file" 
+          <Avatar src={formData.avatar} size='xlarge' alt={formData.name} />
+          <input
+            type='file'
             ref={fileInputRef}
             onChange={handleAvatarChange}
-            accept="image/*"
+            accept='image/*'
             style={{ display: 'none' }}
           />
-          <button 
-            type="button" 
+          <button
+            type='button'
             className={styles.uploadAvatarBtn}
             onClick={handleUploadClick}
-            aria-label="Изменить фото"
+            aria-label='Изменить фото'
           >
-            <img src="/db/icons/gallery.svg" alt="Загрузить фото" />
+            <img src='/db/icons/gallery.svg' alt='Загрузить фото' />
           </button>
         </div>
       </div>

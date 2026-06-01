@@ -146,7 +146,7 @@ export function ProfileEditForm({
         {/* Сохранить */}
         <div className={styles.buttonWrapper}>
           <Button
-            variant='secondary'
+            variant='primary'
             type='submit'
             className={styles.submitButton}
             disabled={!!emailError}
@@ -159,7 +159,12 @@ export function ProfileEditForm({
       {/* Аватар */}
       <div className={styles.rightColumn}>
         <div className={styles.avatarWrapper}>
-          <Avatar src={formData.avatar} size='xlarge' alt={formData.name} />
+          <Avatar
+            src={formData.avatar}
+            size='xlarge'
+            alt={formData.name}
+            onClick={handleUploadClick}
+          />
           <input
             type='file'
             ref={fileInputRef}
@@ -167,14 +172,6 @@ export function ProfileEditForm({
             accept='image/*'
             style={{ display: 'none' }}
           />
-          <button
-            type='button'
-            className={styles.uploadAvatarBtn}
-            onClick={handleUploadClick}
-            aria-label='Изменить фото'
-          >
-            <GalleryEdit />
-          </button>
         </div>
       </div>
     </form>

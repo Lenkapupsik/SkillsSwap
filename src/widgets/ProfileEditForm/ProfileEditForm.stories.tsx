@@ -27,8 +27,8 @@ const defaultUser: TUser = {
   password: '',
   skill: {} as any,
   subcategories: [],
-  createdAt: new Date(),
-  favorite: []
+  createdAt: new Date()
+  //favorite: []
 };
 
 const meta: Meta<typeof ProfileEditForm> = {
@@ -42,8 +42,7 @@ const meta: Meta<typeof ProfileEditForm> = {
     genderOptions,
     cityOptions,
     onSave: (data) => console.log('Сохранено:', data),
-    onEmailChange: () => {},
-    emailError: 'fff'
+    onEmailChange: () => {}
   }
 };
 

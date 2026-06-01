@@ -9,6 +9,7 @@ import { CategoriesList } from '../pages/CategoriesList/CategoriesList';
 import { useSelector } from 'react-redux';
 import { getCategories } from '../features/skill/categoriesSlice';
 import { getSubCategories } from '../features/skill/subCategoriesSlice';
+import { SearchResult } from '../pages/SearchResult/SearchResult';
 
 export const AppRoutes = () => {
   const categories = useSelector(getCategories).categories;
@@ -22,6 +23,7 @@ export const AppRoutes = () => {
       <Routes location={backgroundLocation || location}>
         <Route path={routes.home} element={<MainCatalog />} />
         <Route path={routes.about} element={<></>} />
+        <Route path={'/search'} element={<SearchResult />} />
         <Route path={routes.currentSkill}>
           <Route index element={<SkillPage />} />
           {/* <Route

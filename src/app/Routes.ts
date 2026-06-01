@@ -11,7 +11,8 @@ export const routes = {
   profile: '/profile',
   favorites: '/favorites',
   allSkills: '/skills',
-  messages: '/messages'
+  messages: '/messages',
+  search: '/search'
 };
 
 export default routes;

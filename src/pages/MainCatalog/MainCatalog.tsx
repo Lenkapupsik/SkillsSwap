@@ -63,9 +63,12 @@ export const MainCatalog = () => {
               navigate(`/skill/${id}`);
             }}
           >
-            <Button type='button' variant='tertiary'>
-              {' '}
-              Смотреть все{' '}
+            <Button
+              type='button'
+              variant='tertiary'
+              onClick={() => navigate(`/search?sort=like`)}
+            >
+              Смотреть все
             </Button>
           </CardCatalog>
         )}
@@ -81,9 +84,12 @@ export const MainCatalog = () => {
               navigate(`/skill/${id}`);
             }}
           >
-            <Button type='button' variant='tertiary'>
-              {' '}
-              Смотреть все{' '}
+            <Button
+              type='button'
+              variant='tertiary'
+              onClick={() => navigate(`/search?sort=date`)}
+            >
+              Смотреть все
             </Button>
           </CardCatalog>
         )}

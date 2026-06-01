@@ -5,18 +5,13 @@ import { UserCard } from '../../shared/ui/UserCard';
 import { CardCatalog } from '../../widgets/CardCatalog/CardCatalog';
 import { routes } from '../../app/routes';
 import { useSelector } from 'react-redux';
-import {
-  getUserById,
-  getUsers,
-  type usersState
-} from '../../features/user/userSlice';
+import { getUsers } from '../../features/user/userSlice';
 
 export const SkillPage = () => {
   const navigate = useNavigate();
   const params = useParams<{ userId: string }>();
-  const userId = Number(params.userId);
-  const author = useSelector((state: usersState) =>
-    getUserById({ users: state }, userId)
+  const author = useSelector(getUsers).users.find(
+    (user) => user.id === params.userId
   );
   const similarUsers = useSelector(getUsers).users;
 

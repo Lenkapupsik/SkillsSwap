@@ -8,7 +8,12 @@ import type { AppDispatch } from './store';
 import { fetchCategories } from '../features/skill/categoriesSlice';
 import { fetchSubCategories } from '../features/skill/subCategoriesSlice';
 import { fetchTowns } from '../features/user/townSlice';
-import { fetchUsers, getUsers } from '../features/user/userSlice';
+import {
+  fetchUsers,
+  fetchUsersSortedByCreatedAt,
+  fetchUsersSortedByLike,
+  getUsers
+} from '../features/user/userSlice';
 import { Preloader } from '../shared/ui/Preloader/Preloader';
 
 const App = () => {
@@ -20,12 +25,14 @@ const App = () => {
     dispatch(fetchSubCategories());
     dispatch(fetchTowns());
     dispatch(fetchUsers());
+    dispatch(fetchUsersSortedByCreatedAt());
+    dispatch(fetchUsersSortedByLike());
   }, [dispatch]);
 
   return (
     <div className='main'>
       <Header />
-      {users.isLoading ? (
+      {users.isAllUsersLoading ? (
         <Preloader />
       ) : users.error ? (
         users.error

@@ -47,7 +47,7 @@ const users: TUser[] = mockUsers.map((user: TMockUser) => {
   };
 });
 
-let currentUser = null;
+let currentUser: TUser = null;
 
 export default users;
 
@@ -115,40 +115,25 @@ export function getUserById(id: string): TUser | undefined {
   return users.find((user) => user.id === id);
 }
 
-export function sortUsersByCreationDate(
-  externalUsers?: TUser[],
-  selection?: number
-): TUser[] {
+export function sortUsersByCreationDate(externalUsers?: TUser[]): TUser[] {
   let data = externalUsers ? externalUsers : users;
   data = excludeCurrentUser(data);
-  const result: TUser[] = data.sort(function (a, b) {
-    if (a.createdAt > b.createdAt) {
-      return -1;
-    }
+  return [...data].sort((a, b) => {
+    // Сортировка по убыванию: более новые пользователи — выше
+    return a.createdAt > b.createdAt ? -1 : 1;
   });
-  if (selection > 0) {
-    return result.slice(0, selection - 1);
-  } else {
-    return result;
-  }
 }
 
-export function sortUsersByLikes(
-  externalUsers?: TUser[],
-  selection?: number
-): TUser[] {
+export function sortUsersByLikes(externalUsers?: TUser[]): TUser[] {
   let data = externalUsers ? externalUsers : users;
   data = excludeCurrentUser(data);
-  const result = data.sort(function (a, b) {
-    if (a.likes.length > b.likes.length) {
-      return -1;
-    }
+  return [...data].sort((a, b) => {
+    const likesA = a.likes?.length || 0;
+    const likesB = b.likes?.length || 0;
+
+    if (likesA === likesB) return 0;
+    return likesA > likesB ? -1 : 1; // сортировка по убыванию: больше лайков — выше
   });
-  if (selection > 0) {
-    return result.slice(0, selection - 1);
-  } else {
-    return result;
-  }
 }
 
 export function filterUsersByTown(users: TUser[], townId: string[]): TUser[] {
@@ -294,7 +279,7 @@ export function filterUsers({
     );
   }
   if (result) {
-    result = sortUsersByCreationDate(result, null);
+    result = sortUsersByCreationDate(result);
   }
   return result;
 }
@@ -303,14 +288,14 @@ function getUserByEmail(email: string): TUser | null {
   return users.find((userSearch) => email === userSearch.email);
 }
 
-function excludeCurrentUser(users: TUser[]): TUser[] {
+function excludeCurrentUser(data: TUser[]): TUser[] {
   if (currentUser) {
-    return users.filter((user) => {
+    return data.filter((user) => {
       if (user.email !== currentUser.email) {
         return user;
       }
     });
   } else {
-    return users;
+    return data;
   }
 }

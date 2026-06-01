@@ -4,6 +4,7 @@ import { ProtectedRoute } from '../widgets/ProtectedRoute/ProtectedRpute';
 import { ErrorMessage } from '../widgets/ErrorMessage/ErrorMessage';
 import { SignIn } from '../features/auth/SingIn';
 import { SkillPage } from '../pages/Skill';
+import { MainCatalog } from '../pages/MainCatalog/MainCatalog';
 
 export const AppRoutes = () => {
   const navigate = useNavigate();
@@ -12,7 +13,7 @@ export const AppRoutes = () => {
   return (
     <>
       <Routes location={backgroundLocation || location}>
-        <Route path={routes.home} element={<></>} />
+        <Route path={routes.home} element={<MainCatalog />} />
         <Route path={routes.about} element={<></>} />
         <Route path={routes.currentSkill}>
           <Route index element={<SkillPage />} />

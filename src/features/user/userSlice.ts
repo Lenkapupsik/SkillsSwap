@@ -9,21 +9,21 @@ import {
 
 export type usersState = {
   users: TUser[];
-  sortedUsers: {
-    byCreatedAt?: TUser[];
-    byRating: TUser[];
-  };
-  isLoading: boolean;
+  sortedUsersbyCreatedAt?: TUser[];
+  sortedUsersbyRating: TUser[];
+  isAllUsersLoading: boolean;
+  isSortedByCreatedAtLoading: boolean;
+  isSortedByRatingLoading: boolean;
   error: string | null;
 };
 
 const usersInitialState: usersState = {
   users: [],
-  sortedUsers: {
-    byCreatedAt: [],
-    byRating: []
-  },
-  isLoading: false,
+  sortedUsersbyCreatedAt: [],
+  sortedUsersbyRating: [],
+  isAllUsersLoading: false,
+  isSortedByCreatedAtLoading: false,
+  isSortedByRatingLoading: false,
   error: null
 };
 
@@ -53,69 +53,68 @@ export const usersSlice = createSlice({
       return state;
     },
     getSortedByLike(state) {
-      return state.sortedUsers.byRating;
+      return state.sortedUsersbyRating;
     },
     getSortedByCreatedAt(state) {
-      return state.sortedUsers.byCreatedAt;
+      return state.sortedUsersbyCreatedAt;
     },
     getUserById(state, id) {
-      console.log(state.users);
       return state.users.find((user) => user.id === id);
     }
   },
   extraReducers: (builder) => {
     builder
       .addCase(fetchUsers.pending, (state) => {
-        state.isLoading = true;
+        state.isAllUsersLoading = true;
         state.error = null;
       })
       .addCase(fetchUsers.fulfilled, (state, action) => {
         state.users = action.payload;
-        state.isLoading = false;
+        state.isAllUsersLoading = false;
         state.error = null;
       })
       .addCase(fetchUsers.rejected, (state, action) => {
         state.error = action.error.message as string;
-        state.isLoading = false;
+        state.isAllUsersLoading = false;
       })
       .addCase(fetchUsersSortedByCreatedAt.pending, (state) => {
-        state.isLoading = true;
+        state.isSortedByCreatedAtLoading = true;
         state.error = null;
       })
       .addCase(fetchUsersSortedByCreatedAt.fulfilled, (state, action) => {
-        state.sortedUsers.byCreatedAt = action.payload;
-        state.isLoading = false;
+        state.sortedUsersbyCreatedAt = action.payload;
+        state.isSortedByCreatedAtLoading = false;
         state.error = null;
       })
       .addCase(fetchUsersSortedByCreatedAt.rejected, (state, action) => {
         state.error = action.error.message as string;
-        state.isLoading = false;
+        state.isSortedByCreatedAtLoading = false;
       })
       .addCase(fetchUsersSortedByLike.pending, (state) => {
-        state.isLoading = true;
+        state.isSortedByRatingLoading = true;
         state.error = null;
       })
       .addCase(fetchUsersSortedByLike.fulfilled, (state, action) => {
-        state.sortedUsers.byRating = action.payload;
-        state.isLoading = false;
+        state.sortedUsersbyRating = action.payload;
+        state.isSortedByRatingLoading = false;
         state.error = null;
       })
       .addCase(fetchUsersSortedByLike.rejected, (state, action) => {
         state.error = action.error.message as string;
-        state.isLoading = false;
+        state.isSortedByRatingLoading = false;
       })
       .addCase(filterUsers.pending, (state) => {
-        state.isLoading = true;
+        state.isAllUsersLoading = true;
         state.error = null;
       })
       .addCase(filterUsers.fulfilled, (state, action) => {
         state.users = action.payload;
-        state.isLoading = false;
+        state.isAllUsersLoading = false;
         state.error = null;
       })
       .addCase(filterUsers.rejected, (state, action) => {
         state.error = action.error.message as string;
-        state.isLoading = false;
+        state.isAllUsersLoading = false;
       });
   }
 });

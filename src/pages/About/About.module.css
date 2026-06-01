@@ -1,0 +1,78 @@
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--main-font-color, #253017);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--caption-color, #69735d);
+  max-width: 600px;
+  margin: 0;
+}
+
+.sectionTitle {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--main-font-color, #253017);
+  margin: 0 0 32px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  background-color: #ffffff;
+  border-radius: 16px;
+}
+
+.stepNumber {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  color: var(--main-font-color);
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stepTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--main-font-color, #253017);
+  margin: 0;
+}
+
+.stepText {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--caption-color, #69735d);
+  margin: 0;
+}

@@ -63,7 +63,10 @@ export const MainCatalog = () => {
               navigate(`/skill/${id}`);
             }}
           >
-            <Button type='button'> Смотреть все </Button>
+            <Button type='button' variant='tertiary'>
+              {' '}
+              Смотреть все{' '}
+            </Button>
           </CardCatalog>
         )}
         {users.isSortedByCreatedAtLoading ? (
@@ -78,7 +81,10 @@ export const MainCatalog = () => {
               navigate(`/skill/${id}`);
             }}
           >
-            <Button type='button'> Смотреть все </Button>
+            <Button type='button' variant='tertiary'>
+              {' '}
+              Смотреть все{' '}
+            </Button>
           </CardCatalog>
         )}
         {users.isAllUsersLoading ? (

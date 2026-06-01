@@ -140,7 +140,7 @@ export function FiltersPanel({
                 >
                   <Checkbox
                     id={`category-${category.id}`}
-                    label={category.name}
+                    label={category.label}
                     checked={checked}
                     variant={variant}
                     onChange={e =>

@@ -1,9 +1,9 @@
 import clsx from 'clsx';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation, type To } from 'react-router-dom';
 import styles from './MenuLink.module.css';
 
 type MenuLinkProps = {
-  to: string;
+  to: To;
   label: string;
   Icon?: React.ReactNode;
   className?: string;
@@ -17,11 +17,22 @@ export const MenuLink = ({
   className,
   classNameIcon
 }: MenuLinkProps) => {
+  const locationState = useLocation();
   return (
-    <NavLink to={to} className={clsx(styles.link, className)}>
+    <NavLink
+      to={to}
+      state={{ background: locationState }}
+      className={({ isActive }) =>
+        clsx(styles.link, className, isActive && styles.active)
+      }
+      aria-current={'page'}
+    >
       {label}
       {Icon && (
-        <span className={clsx(styles.nav_link_icon, classNameIcon)}>
+        <span
+          className={clsx(styles.nav_link_icon, classNameIcon)}
+          aria-hidden='true'
+        >
           {Icon}
         </span>
       )}

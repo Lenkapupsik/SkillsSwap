@@ -83,21 +83,21 @@ export const getUsersApi = () => {
   });
 };
 
-export const getUsersSortedByLike = (slice?: number) => {
+export const getUsersSortedByLike = () => {
   return new Promise<TUser[]>((resolve, reject) => {
     delay(delayTime).then(() => {
-      const users = sortUsersByLikes(null, slice);
-      if (users) resolve(users);
+      const sortedUsersByLike = sortUsersByLikes();
+      if (sortedUsersByLike) resolve(sortedUsersByLike);
       reject('Users not found');
     });
   });
 };
 
-export const getUsersSortedByCreatedAt = (slice?: number) => {
+export const getUsersSortedByCreatedAt = () => {
   return new Promise<TUser[]>((resolve, reject) => {
     delay(delayTime).then(() => {
-      const users = sortUsersByCreationDate(null, slice);
-      if (users) resolve(users);
+      const sortedUsers = sortUsersByCreationDate();
+      if (sortedUsers) resolve(sortedUsers);
       reject('Users not found');
     });
   });

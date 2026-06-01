@@ -16,7 +16,6 @@
 .form_container_content {
   background-color: var(--accent-bg-color, #ffffff);
   border-radius: 12px;
-  padding: 0 60px;
   display: flex;
   justify-content: center;
   align-items: center;

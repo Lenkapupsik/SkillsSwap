@@ -5,11 +5,18 @@ import { ErrorMessage } from '../widgets/ErrorMessage/ErrorMessage';
 import { SignIn } from '../features/auth/SingIn';
 import { SkillPage } from '../pages/Skill';
 import { MainCatalog } from '../pages/MainCatalog/MainCatalog';
+import { CategoriesList } from '../pages/CategoriesList/CategoriesList';
+import { useSelector } from 'react-redux';
+import { getCategories } from '../features/skill/categoriesSlice';
+import { getSubCategories } from '../features/skill/subCategoriesSlice';
 
 export const AppRoutes = () => {
+  const categories = useSelector(getCategories).categories;
+  const subcategories = useSelector(getSubCategories).subCategories;
   const navigate = useNavigate();
   const location = useLocation();
   const backgroundLocation = location.state?.background;
+
   return (
     <>
       <Routes location={backgroundLocation || location}>
@@ -91,14 +98,6 @@ export const AppRoutes = () => {
           }
         />
         <Route
-          path={routes.allSkills}
-          element={
-            <Modal onClose={() => navigate(-1)}>
-              <CategoriesList /> // Страница со всеми скиллами
-            </Modal>
-          }
-        />
-        <Route
           path={routes.messages}
           element={
             <ProtectedRoute>
@@ -138,6 +137,16 @@ export const AppRoutes = () => {
       {backgroundLocation && (
         <Routes>
           <Route path={routes.currentSkill} element={<SkillPage />} />
+
+          <Route
+            path={routes.allSkills}
+            element={
+              <CategoriesList
+                categories={categories}
+                subCategories={subcategories}
+              />
+            }
+          />
         </Routes>
       )}
     </>

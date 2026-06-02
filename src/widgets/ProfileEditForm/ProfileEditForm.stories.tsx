@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import type { TUser } from '../../shared/lib/types';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { TCategory, TSkill, TUser } from '../../shared/lib/types';
 import { ProfileEditForm } from './ProfileEditForm';
 
 const genderOptions = [
@@ -14,6 +14,32 @@ const cityOptions = [
   { value: '4', label: 'Новосибирск' }
 ];
 
+const mockCategory: TCategory = {
+  id: 'cat-1',
+  name: 'art',
+  label: 'Творчество и искусство',
+  url: '/db/icons/palette.svg'
+};
+
+const skill: TSkill = {
+  id: 'skill-1',
+  name: 'Игра на барабанах',
+  description:
+    'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Aspernatur ullam ipsa iste eum quas optio culpa possimus vel sint, magni minus. Pariatur asperiores tempora possimus deserunt facilis expedita cumque! Eius?',
+  subCategory: {
+    id: 'sub-1',
+    name: 'Музыка и искусство',
+    category: mockCategory
+  },
+  images: [
+    '../../../public/db/images/management-1.jpg',
+    '../../../public/db/images/management-2.jpg',
+    '../../../public/db/images/management-3.jpg',
+    '../../../public/db/images/management-4.jpg',
+    '../../../public/db/images/management-5.jpg'
+  ]
+};
+
 const defaultUser: TUser = {
   id: '1',
   email: 'Mariia@gmail.com',
@@ -23,9 +49,9 @@ const defaultUser: TUser = {
   town: { id: '1', name: 'Москва' },
   description:
     'Люблю учиться новому, особенно если это можно делать за чаем и в пижаме. Всегда готова пообщаться и обменяться чем-то интересным!',
-  avatar: '/images/image.png',
+  avatar: 'public/db/avatars/avatar-man-1.jpg',
   password: '',
-  skill: {} as any,
+  skill: skill,
   subcategories: [],
   createdAt: new Date()
   //favorite: []

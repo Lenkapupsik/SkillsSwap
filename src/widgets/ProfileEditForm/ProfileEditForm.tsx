@@ -1,12 +1,12 @@
-import { useState, useEffect, useRef, type ChangeEvent } from 'react';
+import { useState, useRef, type ChangeEvent } from 'react';
 import { Avatar } from '../../shared/ui/Avatar/Avatar';
 import { Button } from '../../shared/ui/Button/Button';
 import { Input } from '../../shared/ui/Input/Input';
 import { Select } from '../../shared/ui/Select/Select';
 import DatePicker from '../../shared/ui/DatePicker/DatePicker';
-import type { TUser } from '../../shared/lib/types'; // ← путь к твоим типам
+import type { TTown, TUser } from '../../shared/lib/types'; // ← путь к твоим типам
 import styles from './ProfileEditForm.module.css';
-import { Edit, GalleryEdit } from '../../shared/assets/icons';
+import { Edit } from '../../shared/assets/icons';
 
 export interface SelectOption {
   value: string;
@@ -16,7 +16,7 @@ export interface SelectOption {
 interface ProfileEditFormProps {
   initialValues: TUser;
   genderOptions: SelectOption[];
-  cityOptions: SelectOption[];
+  cityOptions: TTown[];
   onSave: (updatedData: TUser) => void;
   emailError?: string; // проп для ошибки почты
   onEmailChange?: () => void;
@@ -33,11 +33,10 @@ export function ProfileEditForm({
   const [formData, setFormData] = useState<TUser>(initialValues);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    setFormData(initialValues);
-  }, [initialValues]);
-
-  const handleChange = (field: keyof TUser, value: any) => {
+  const handleChange = (
+    field: keyof TUser,
+    value: Partial<TUser[keyof TUser]>
+  ) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
@@ -53,7 +52,7 @@ export function ProfileEditForm({
     fileInputRef.current?.click();
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.SyntheticEvent) => {
     e.preventDefault();
     onSave(formData);
   };
@@ -115,13 +114,16 @@ export function ProfileEditForm({
         <div className={styles.fieldWrapper}>
           <label className={styles.fieldLabel}>Город</label>
           <Select
-            options={cityOptions}
+            options={cityOptions.map((town) => ({
+              value: town.id,
+              label: town.name
+            }))}
             value={formData.town?.id ?? null}
             onChange={(selected) =>
-              handleChange('town', {
-                id: selected,
-                name: cityOptions.find((o) => o.value === selected)?.label ?? ''
-              })
+              handleChange(
+                'town',
+                cityOptions.find((town) => town.id === selected)
+              )
             }
             placeholder='Выбрать'
           />

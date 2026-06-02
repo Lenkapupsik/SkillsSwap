@@ -5,10 +5,7 @@ type UseEscCloseProps = {
   onClose: () => void;
 };
 
-export const useEscClose = ({
-  isOpen,
-  onClose
-}: UseEscCloseProps) => {
+export const useEscClose = ({ isOpen, onClose }: UseEscCloseProps) => {
   useEffect(() => {
     if (!isOpen) {
       return undefined;
@@ -23,10 +20,7 @@ export const useEscClose = ({
     window.addEventListener('keydown', handleEsc);
 
     return () => {
-      window.removeEventListener(
-        'keydown',
-        handleEsc
-      );
+      window.removeEventListener('keydown', handleEsc);
     };
   }, [isOpen, onClose]);
 };

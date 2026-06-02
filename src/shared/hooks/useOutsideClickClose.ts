@@ -3,13 +3,13 @@ import { useEffect } from 'react';
 type UseOutsideClickClose = {
   isOpen: boolean;
   onClose: () => void;
-  rootRef: React.RefObject<HTMLDivElement>;
+  rootRef: React.RefObject<HTMLElement>;
 };
 
 export const useOutsideClickClose = ({
   isOpen,
   rootRef,
-  onClose,
+  onClose
 }: UseOutsideClickClose) => {
   useEffect(() => {
     const handleClick = (event: MouseEvent) => {
@@ -18,15 +18,11 @@ export const useOutsideClickClose = ({
         if (target instanceof Node && !rootRef.current?.contains(target)) {
           onClose();
         }
-      } else {
-        return;
       }
     };
 
-    if (isOpen) {
+    if (isOpen && rootRef.current) {
       window.addEventListener('mousedown', handleClick);
-    } else {
-      window.removeEventListener('mousedown', handleClick);
     }
 
     return () => {

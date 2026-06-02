@@ -12,6 +12,7 @@ import { getSubCategories } from '../features/skill/subCategoriesSlice';
 import { SearchResult } from '../pages/SearchResult/SearchResult';
 import { About } from '../pages/About/About';
 import { AuthProposal } from '../features/authProposal/AuthProposal';
+import { SwapProposal } from '../features/swapProposal/SwapProposal';
 
 export const AppRoutes = () => {
   const categories = useSelector(getCategories).categories;
@@ -28,14 +29,14 @@ export const AppRoutes = () => {
         <Route path={routes.search} element={<SearchResult />} />
         <Route path={routes.currentSkill}>
           <Route index element={<SkillPage />} />
-          {/* <Route
-            path={routes.changeRequest}
+          <Route
+            path={routes.swapRequest}
             element={
-              <Modal onClose={() => navigate(-1)}>
-                <></> // Модалка с запросом на обмен
-              </Modal>
+              <ProtectedRoute>
+                <SwapProposal />
+              </ProtectedRoute>
             }
-          /> */}
+          />
         </Route>
         <Route path={routes.login}>
           <Route

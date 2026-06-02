@@ -13,6 +13,8 @@ import { SearchResult } from '../pages/SearchResult/SearchResult';
 import { About } from '../pages/About/About';
 import { AuthProposal } from '../features/authProposal/AuthProposal';
 import { SwapProposal } from '../features/swapProposal/SwapProposal';
+import { Profile } from '../widgets/Profile';
+import { UserCabinet } from '../pages/Profile/UserCabinet';
 
 export const AppRoutes = () => {
   const categories = useSelector(getCategories).categories;
@@ -86,14 +88,7 @@ export const AppRoutes = () => {
             }
           />
         </Route>
-        <Route
-          path={routes.profile}
-          element={
-            <ProtectedRoute>
-              <></> // Страница профиля
-            </ProtectedRoute>
-          }
-        />
+        
         <Route
           path={routes.favorites}
           element={
@@ -112,6 +107,14 @@ export const AppRoutes = () => {
             </ProtectedRoute>
           }
         /> */}
+        <Route
+          path={routes.profile}
+          element={
+            <ProtectedRoute>
+              <UserCabinet />
+            </ProtectedRoute>
+          }
+        />
         <Route
           path='*'
           element={

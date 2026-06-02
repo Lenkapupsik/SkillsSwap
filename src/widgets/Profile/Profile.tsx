@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 import styles from './Profile.module.css';
 import { useDispatch } from 'react-redux';
-import type { AppDispatch } from '../../app/store';
 import { logout } from '../../features/auth/authSlice';
+import type { AppDispatch } from '../../app/store';
 
 const NotificationsIcon = () => (
   <svg

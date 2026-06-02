@@ -1,0 +1,15 @@
+.container {
+  display: flex;
+  gap: 24px;
+}
+
+.menu {
+  min-width: 324px;
+  border-radius: 12px;
+  background-color: var(--accent-bg-color, #ffffff);
+}
+
+.content {
+  width: 100%;
+  border-radius: 12px;
+}

@@ -126,7 +126,7 @@ export const HeaderInteface = ({
             hasUnreadNotifications={false}
             onNotificationClick={() => {}}
             onFavouritesClick={() => {}}
-            onProfileClick={() => {}}
+            onProfileClick={() => navigate(routes.profile)}
             onLogout={() => {}}
             className={styles.profile}
           />

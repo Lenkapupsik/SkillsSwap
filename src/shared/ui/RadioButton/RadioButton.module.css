@@ -1,0 +1,49 @@
+.radioButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.control {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border: 2px solid var(--main-font-color);
+  border-radius: 50%;
+}
+
+.input:checked + .control {
+  border-color: var(--action-color);
+}
+
+.input:checked + .control::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background-color: var(--action-color);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.input:focus-visible + .control {
+  outline: 2px solid var(--action-color);
+  outline-offset: 2px;
+}
+
+.label {
+  color: var(--main-font-color);
+  font-size: 16px;
+  line-height: 1.25;
+}

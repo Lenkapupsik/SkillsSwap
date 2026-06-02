@@ -1,0 +1,52 @@
+.wrapper {
+  display: inline-flex;
+  width: var(--select-width, 208px);
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  box-shadow: none;
+}
+
+.selectContainer {
+  border: 1px solid var(--caption-color, #69735d);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: none;
+  outline: none;
+}
+
+.label {
+  color: var(--main-font-color, #253017);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.placeholder {
+  color: var(--caption-color, #69735d);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+}
+
+.selectedValue {
+  color: var(--main-font-color, #253017);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+}
+
+.clearButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--main-font-color, #253017);
+  line-height: 1;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.errorMessage {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--error-color, #bf3920);
+}

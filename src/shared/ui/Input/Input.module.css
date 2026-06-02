@@ -1,0 +1,116 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-grow: 1;
+}
+
+.label {
+  color: var(--main-font-color, #253017);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.message {
+  color: var(--main-font-color, #253017);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.errorMessage {
+  color: var(--error-color, #bf3920);
+}
+
+.successMessage {
+  color: var(--action-color, #508826);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  border: 1px solid var(--caption-color, #69735d);
+  border-radius: 12px;
+  padding: 12px;
+  background-color: #ffffff;
+}
+
+.borderless {
+  border: none;
+}
+
+.input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: none;
+  padding: 0;
+  outline: none;
+  color: var(--main-font-color, #253017);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+  background: transparent;
+  caret-color: var(--action-color, #508826);
+}
+
+.input::placeholder {
+  color: var(--caption-color, #69735d);
+}
+
+.leftIcon,
+.rightIcon,
+.iconButton {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  color: var(--caption-color, #69735d);
+  line-height: 0;
+  background-color: transparent;
+}
+
+.leftIcon svg,
+.rightIcon svg,
+.iconButton svg {
+  display: block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  background-color: transparent;
+}
+
+.iconButton {
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.leftIcon svg,
+.rightIcon svg,
+.iconButton svg {
+  display: block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+
+.error {
+  border-color: var(--error-color, #bf3920);
+}
+
+.success {
+  border-color: var(--action-color, #508826);
+}
+
+.textarea {
+  height: 100%;
+  width: 100%;
+  resize: none;
+  min-height: 96px;
+}
+
+.textarea:focus {
+  outline: none;
+}

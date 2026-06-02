@@ -1,0 +1,38 @@
+.tag {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 100px;
+  color: var(--main-font-color);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  max-height:32px;
+  background-color: var(--skill-other-color);
+}
+
+.languages {
+  background-color: var(--skill-languages-color);
+}
+
+.business {
+  background-color: var(--skill-business-color);
+}
+
+.health {
+  background-color: var(--skill-health-color);
+}
+
+.art {
+  background-color: var(--skill-art-color);
+}
+
+.home {
+  background-color: var(--skill-home-color);
+}
+
+.education {
+  background-color: var(--skill-education-color);
+}

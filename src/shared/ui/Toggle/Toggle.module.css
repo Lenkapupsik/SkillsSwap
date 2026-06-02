@@ -1,0 +1,41 @@
+.toggle {
+  position: relative;
+  display: inline-flex;
+  width: 40px;
+  height: 24px;
+  align-items: center;
+  padding: 2px;
+  border-radius: 100px;
+  background-color: #b2b9a9;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.toggled {
+  background-color: var(--button-color, #abd27a);
+}
+
+.thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--accent-button-color, #fff);
+  transition: transform 0.2s ease;
+}
+
+.toggled .thumb {
+  transform: translateX(16px);
+}
+
+.iconToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  cursor: pointer;
+}

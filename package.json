@@ -16,11 +16,23 @@
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.11.2",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.1.0",
+    "lodash.range": "^3.2.0",
+    "prop-types": "^15.8.1",
     "react": "^19.2.6",
+    "react-datepicker": "^9.1.0",
     "react-dom": "^19.2.6",
+    "react-dropzone": "^15.0.0",
+    "react-focus-lock": "^2.13.7",
+    "react-image-gallery": "^2.1.2",
+    "react-infinite-scroll-component": "^7.2.0",
     "react-redux": "^9.2.0",
     "react-router-dom": "^7.15.0",
-    "redux": "^5.0.1"
+    "react-select": "^5.10.2",
+    "redux": "^5.0.1",
+    "uuid": "^14.0.0",
+    "redux-thunk": "^3.1.0"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "^5.2.1",
@@ -30,6 +42,7 @@
     "@storybook/addon-docs": "^10.4.0",
     "@storybook/addon-vitest": "^10.4.0",
     "@storybook/react-vite": "^10.4.0",
+    "@types/lodash": "^4.17.24",
     "@types/node": "^24.12.3",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",

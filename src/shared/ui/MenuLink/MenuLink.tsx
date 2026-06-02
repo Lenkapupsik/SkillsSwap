@@ -8,6 +8,7 @@ type MenuLinkProps = {
   Icon?: React.ReactNode;
   className?: string;
   classNameIcon?: string;
+  withLocation?: boolean;
 };
 
 export const MenuLink = ({
@@ -15,13 +16,14 @@ export const MenuLink = ({
   label,
   Icon,
   className,
-  classNameIcon
+  classNameIcon,
+  withLocation = false
 }: MenuLinkProps) => {
   const locationState = useLocation();
   return (
     <NavLink
       to={to}
-      state={{ background: locationState }}
+      state={withLocation ? { background: locationState } : null}
       className={({ isActive }) =>
         clsx(styles.link, className, isActive && styles.active)
       }

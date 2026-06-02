@@ -137,36 +137,27 @@ export function sortUsersByLikes(externalUsers?: TUser[]): TUser[] {
 }
 
 export function filterUsersByTown(users: TUser[], townId: string[]): TUser[] {
-  if (townId.length === 0) {
+  
+  if (!townId || townId.length === 0) {
     return users;
   }
-  if (townId.length === 1) {
-    return users.filter((user) => {
-      if (user.town.id === townId[0]) {
-        return user;
-      }
-    });
-  }
-  if (townId.length > 1) {
-    townId.forEach((town) => {
-      return users.filter((user) => {
-        if (user.town.id === town) {
-          return user;
-        }
-      });
-    });
-  }
+
+  
+  return users.filter((user) => townId.includes(user.town.id));
 }
 
 export function filterUsersByGender(users: TUser[], gender: string): TUser[] {
   if (gender === 'all') {
     return users;
   }
-  users.filter((user) => {
-    if (user.gender === gender) {
-      return user;
-    }
-  });
+
+  const genderMap: Record<string, string> = {
+    male: 'Мужской',
+    female: 'Женский'
+  };
+  const targetGender = genderMap[gender];
+  if (!targetGender) return users; // fallback
+  return users.filter((user) => user.gender === targetGender);
 }
 
 export function filterUsersByCategoryType(

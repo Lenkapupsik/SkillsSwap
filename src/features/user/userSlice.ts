@@ -1,13 +1,17 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import type { TUser } from '../../shared/lib/types';
 import {
   filterUsersApi,
   getUsersApi,
   getUsersSortedByCreatedAt,
   getUsersSortedByLike
 } from '../../shared/api/usersApi';
+import type { TUser } from '../../shared/lib/types';
+
+import type { RootState } from '../../app/store';
 
 export type usersState = {
+  filteredUsers: TUser[];
+  isFilteredLoading: boolean;
   users: TUser[];
   sortedUsersbyCreatedAt?: TUser[];
   sortedUsersbyRating: TUser[];
@@ -18,6 +22,8 @@ export type usersState = {
 };
 
 const usersInitialState: usersState = {
+  isFilteredLoading: false,
+  filteredUsers: [],
   users: [],
   sortedUsersbyCreatedAt: [],
   sortedUsersbyRating: [],
@@ -104,17 +110,17 @@ export const usersSlice = createSlice({
         state.isSortedByRatingLoading = false;
       })
       .addCase(filterUsers.pending, (state) => {
-        state.isAllUsersLoading = true;
+        state.isFilteredLoading = true;
         state.error = null;
       })
       .addCase(filterUsers.fulfilled, (state, action) => {
-        state.users = action.payload;
-        state.isAllUsersLoading = false;
+        state.filteredUsers = action.payload;
+        state.isFilteredLoading = false;
         state.error = null;
       })
       .addCase(filterUsers.rejected, (state, action) => {
         state.error = action.error.message as string;
-        state.isAllUsersLoading = false;
+        state.isFilteredLoading = false;
       });
   }
 });
@@ -122,3 +128,7 @@ export const usersSlice = createSlice({
 export default usersSlice;
 export const { getUsers, getSortedByLike, getSortedByCreatedAt, getUserById } =
   usersSlice.selectors;
+
+
+export const getFilteredUsers = (state: RootState) => state.users.filteredUsers;
+export const getIsFilteredLoading = (state: RootState) => state.users.isFilteredLoading;

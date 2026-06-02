@@ -1,28 +1,39 @@
-import { useSelector } from 'react-redux';
-import styles from './MainCatalog.module.css';
+import { useEffect, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
+
+import { getCategories } from '../../features/skill/categoriesSlice';
+import { getSubCategories } from '../../features/skill/subCategoriesSlice';
+import { getTowns } from '../../features/user/townSlice';
 import {
   getSortedByCreatedAt,
   getSortedByLike,
-  getUsers
+  getUsers,
+  filterUsers,
+  getFilteredUsers,
+  getIsFilteredLoading
 } from '../../features/user/userSlice';
-import { CardCatalog } from '../../widgets/CardCatalog/CardCatalog';
+import { useSelector } from 'react-redux';
 import { Button } from '../../shared/ui/Button/Button';
-import { useNavigate } from 'react-router-dom';
-import { FiltersPanel, useFilters } from '../../widgets/FiltersPanel';
-import { getTowns } from '../../features/user/townSlice';
-import { getCategories } from '../../features/skill/categoriesSlice';
-import { getSubCategories } from '../../features/skill/subCategoriesSlice';
 import { Preloader } from '../../shared/ui/Preloader/Preloader';
+import { CardCatalog } from '../../widgets/CardCatalog/CardCatalog';
+import { FiltersPanel, useFilters } from '../../widgets/FiltersPanel';
+import { useDispatch} from '../../app/store';;
+import styles from './MainCatalog.module.css';
 
 export const MainCatalog = () => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
   const like = useSelector(getSortedByLike);
   const createdAt = useSelector(getSortedByCreatedAt);
-  const otherCatalog = useSelector(getUsers).users;
   const towns = useSelector(getTowns).towns;
   const categories = useSelector(getCategories).categories;
   const subcategories = useSelector(getSubCategories).subCategories;
   const users = useSelector(getUsers);
-  const navigate = useNavigate();
+
+  const rawFilteredUsers = useSelector(getFilteredUsers);
+  const filteredUsers = useMemo(() => rawFilteredUsers ?? [], [rawFilteredUsers]);
+  const isFilteredLoading = useSelector(getIsFilteredLoading);
 
   const {
     filters,
@@ -33,6 +44,16 @@ export const MainCatalog = () => {
     toggleSubcategory,
     resetFilters
   } = useFilters(users.users);
+
+  useEffect(() => {
+    dispatch(filterUsers({
+      gender: filters.gender,
+      cityIds: filters.cityIds,
+      skillType: filters.skillType,
+      categoryIds: filters.categoryIds,
+      subcategoryIds: filters.subcategoryIds
+    }));
+  }, [filters, dispatch]);
 
   return (
     <section className={styles.container}>
@@ -50,6 +71,7 @@ export const MainCatalog = () => {
           onReset={resetFilters}
         />
       </div>
+
       <div>
         {users.isSortedByRatingLoading ? (
           <Preloader />
@@ -59,19 +81,18 @@ export const MainCatalog = () => {
             direction='horizontal'
             users={like}
             isInfinite={false}
-            onDetails={(id) => {
-              navigate(`/skill/${id}`);
-            }}
+            onDetails={(id) => navigate(`/skill/${id}`)}
           >
             <Button
               type='button'
               variant='tertiary'
-              onClick={() => navigate(`/search?sort=like`)}
+              onClick={() => navigate('/search?sort=like')}
             >
               Смотреть все
             </Button>
           </CardCatalog>
         )}
+
         {users.isSortedByCreatedAtLoading ? (
           <Preloader />
         ) : (
@@ -80,30 +101,27 @@ export const MainCatalog = () => {
             direction='horizontal'
             users={createdAt}
             isInfinite={false}
-            onDetails={(id) => {
-              navigate(`/skill/${id}`);
-            }}
+            onDetails={(id) => navigate(`/skill/${id}`)}
           >
             <Button
               type='button'
               variant='tertiary'
-              onClick={() => navigate(`/search?sort=date`)}
+              onClick={() => navigate('/search?sort=date')}
             >
               Смотреть все
             </Button>
           </CardCatalog>
         )}
-        {users.isAllUsersLoading ? (
+
+        {isFilteredLoading ? (
           <Preloader />
         ) : (
           <CardCatalog
             title='Рекомендуем'
             direction='vertical'
-            users={otherCatalog}
+            users={filteredUsers}
             isInfinite={true}
-            onDetails={(id) => {
-              navigate(`/skill/${id}`);
-            }}
+            onDetails={(id) => navigate(`/skill/${id}`)}
           />
         )}
       </div>

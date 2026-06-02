@@ -1,0 +1,121 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 556px;
+  height: 692px;
+  padding: 40px 60px;
+  background: var(--accent-bg-color, #ffffff);
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+.avatarWrapper {
+  width: 72px;
+  height: 72px;
+  margin-top: 0px;
+  margin-bottom: 13px;
+  flex-shrink: 0;
+}
+
+.avatarImage {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+  display: block;
+}
+
+.avatarPlaceholder {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  display: block;
+}
+
+.avatarPlaceholder svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 32px;
+}
+
+.fields > * {
+  width: 100%;
+}
+
+.row :global([class*="react_datepicker_label"]) {
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.row > * {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.row :global(.react_datepicker_custom_wrapper) {
+  max-width: none;
+  width: 100%;
+  height: 48px !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.row :global(.wrapper) {
+  --select-width: 100%;
+}
+
+.fields :global(.field) {
+  height: 48px !important;
+  min-height: 0 !important;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+  box-sizing: border-box !important;
+}
+
+.fields :global(.selectContainer) {
+  height: 48px !important;
+  min-height: 0 !important;
+  overflow: visible;
+  box-sizing: border-box !important;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  margin-top: auto;
+}
+
+.button {
+  min-width: 208px;
+  width: 100%;
+}
+
+.dateGenderRow {
+  margin-bottom: 0;
+}

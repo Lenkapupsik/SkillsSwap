@@ -5,6 +5,7 @@ import { Notification, UserCircle, Done } from '../../shared/assets/icons';
 import { Modal } from '../../shared/ui/Modal/Modal';
 
 import { ProposalInfo } from './ProposalInfo';
+import { Button } from '../../shared/ui/Button/Button';
 
 const meta: Meta<typeof ProposalInfo> = {
   title: 'Widgets/ProposalInfo',
@@ -30,10 +31,14 @@ const renderModal = (args: React.ComponentProps<typeof ProposalInfo>) => {
       closeOnEsc={false}
       bordered={false}
     >
-      <ProposalInfo
-        {...args}
-        onSubmit={() => setIsOpen(false)}
-      />
+      <ProposalInfo {...args}>
+        <Button type='button' variant={'secondary'} onClick={() => {}} style={{width: '100%'}}>
+          Отмена
+        </Button>
+        <Button type='button' onClick={() => {}} style={{width: '100%'}}>
+          Войти
+        </Button>
+      </ProposalInfo>
     </Modal>
   );
 };

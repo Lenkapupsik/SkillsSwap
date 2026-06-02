@@ -11,6 +11,7 @@ import { getCategories } from '../features/skill/categoriesSlice';
 import { getSubCategories } from '../features/skill/subCategoriesSlice';
 import { SearchResult } from '../pages/SearchResult/SearchResult';
 import { About } from '../pages/About/About';
+import { AuthProposal } from '../features/authProposal/AuthProposal';
 
 export const AppRoutes = () => {
   const categories = useSelector(getCategories).categories;
@@ -45,14 +46,14 @@ export const AppRoutes = () => {
               </ProtectedRoute>
             }
           />
-          {/* <Route
+          <Route
             path={routes.loginRequest}
             element={
-              <Modal onClose={() => navigate(-1)}>
-                <></> // Модалка с запросом на регистрацию
-              </Modal>
+              <ProtectedRoute onlyUnAuth>
+                <AuthProposal />
+              </ProtectedRoute>
             }
-          /> */}
+          />
         </Route>
         {/* <Route path={routes.create}>
           <Route

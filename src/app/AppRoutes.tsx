@@ -24,7 +24,7 @@ export const AppRoutes = () => {
       <Routes location={backgroundLocation || location}>
         <Route path={routes.home} element={<MainCatalog />} />
         <Route path={routes.about} element={<About />} />
-        <Route path={'/search'} element={<SearchResult />} />
+        <Route path={routes.search} element={<SearchResult />} />
         <Route path={routes.currentSkill}>
           <Route index element={<SkillPage />} />
           {/* <Route

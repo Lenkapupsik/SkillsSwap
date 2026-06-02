@@ -78,15 +78,16 @@ export const HeaderInteface = ({
       <div className={styles.leftContent}>
         <nav className={styles.nav} aria-label='Основная навигация'>
           <MenuLink
-            to='/about'
+            to={routes.about}
             label='О проекте'
             className={styles.headerLink}
           />
           <MenuLink
-            to='/skills'
+            to={routes.allSkills}
             label='Все навыки'
             Icon={<ChevronDown aria-hidden='true' />}
             className={styles.headerLink}
+            withLocation={true}
           />
         </nav>
       </div>

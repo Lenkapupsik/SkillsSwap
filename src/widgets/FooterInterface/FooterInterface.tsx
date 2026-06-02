@@ -7,6 +7,7 @@ export type FooterLink = {
   label: string;
   to?: string;
   disabled?: boolean;
+  withLocation?: boolean;
 };
 
 type FooterProps = {
@@ -36,6 +37,7 @@ export const FooterInterface = ({ className, footerLinks }: FooterProps) => {
                   to={link.to!}
                   label={link.label}
                   className={styles.navLink}
+                  withLocation={link.withLocation}
                 />
               )}
             </li>

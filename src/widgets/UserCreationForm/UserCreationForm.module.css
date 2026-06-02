@@ -2,8 +2,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 556px;
-  height: 692px;
+  width: 100%;
+  height: 100%;
   padding: 40px 60px;
   background: var(--accent-bg-color, #ffffff);
   border-radius: 12px;
@@ -58,7 +58,7 @@
   width: 100%;
 }
 
-.row :global([class*="react_datepicker_label"]) {
+.row :global([class*='react_datepicker_label']) {
   gap: 8px;
 }
 

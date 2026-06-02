@@ -98,11 +98,11 @@ export function UserCreationForm({
     label: sub.name,
   }));
 
-  const handleCategoriesChange = (value: SelectValue) => {
+  const handleCategoriesChange = (value: string[]) => {
     onCategoriesChange(Array.isArray(value) ? value : []);
   };
 
-  const handleSubcategoriesChange = (value: SelectValue) => {
+  const handleSubcategoriesChange = (value: string[]) => {
     onSubcategoriesChange(Array.isArray(value) ? value : []);
   };
 

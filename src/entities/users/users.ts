@@ -68,20 +68,29 @@ export function registerUser(user: TNewUser): TUser {
 
 export function updateUser(user: TUser): TUser {
   const potentialUser = getUserByEmail(user.email);
-  if (potentialUser && potentialUser.email != user.email) {
+  if (potentialUser && potentialUser.id !== user.id) {
     throw new Error('Email is already used');
   }
 
   const updatedUser = getUserById(user.id);
   if (updatedUser) {
-    updatedUser.name = user.name;
-    updatedUser.gender = user.gender;
-    updatedUser.birthdate = user.birthdate;
-    updatedUser.town = user.town;
-    updatedUser.avatar = user.avatar;
-    updatedUser.description = user.description;
-    updatedUser.email = user.email;
+    const newUpdatedUser = {
+      ...updatedUser,
+      name: user.name,
+      gender: user.gender,
+      birthdate: user.birthdate,
+      town: user.town,
+      avatar: user.avatar,
+      description: user.description,
+      email: user.email
+    };
+
+    users = users.map((item) => (item.id === user.id ? newUpdatedUser : item));
+
+    currentUser = newUpdatedUser;
+    return newUpdatedUser;
   }
+
   currentUser = user;
   return user;
 }

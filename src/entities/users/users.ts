@@ -26,7 +26,7 @@ type TMockUser = {
   password: string;
 };
 
-const users: TUser[] = mockUsers.map((user: TMockUser) => {
+let users: TUser[] = mockUsers.map((user: TMockUser) => {
   return {
     id: user.id,
     name: user.name,
@@ -84,6 +84,54 @@ export function updateUser(user: TUser): TUser {
   }
   currentUser = user;
   return user;
+}
+
+export function toggleFavoriteUser(userId: string): TUser[] | null {
+  // Получаем текущего пользователя и целевого пользователя
+  const user = getUserById(userId);
+  if (!currentUser || !user) return null;
+
+  // Проверяем, есть ли пользователь в избранных у текущего
+  const isFavorite = currentUser.favoriteByYou.includes(userId);
+
+  // Используем иммутабельные операции для обновления состояния
+  if (isFavorite) {
+    currentUser = {
+      ...currentUser,
+      favoriteByYou: [
+        ...currentUser.favoriteByYou.filter((id) => id !== userId)
+      ]
+    };
+    users = users.map((user) => {
+      if (user.id === userId) {
+        return {
+          ...user,
+          likes: [...user.likes.filter((id) => id !== currentUser.id)]
+        };
+      } else {
+        return user;
+      }
+    });
+    return users;
+  } else {
+    currentUser = {
+      ...currentUser,
+      favoriteByYou: [...currentUser.favoriteByYou, userId]
+    };
+
+    users = users.map((user) => {
+      if (user.id === userId) {
+        return {
+          ...user,
+          likes: [...user.likes, currentUser.id]
+        };
+      } else {
+        return user;
+      }
+    });
+    // Возвращаем обновлённого пользователя
+    return users;
+  }
 }
 
 export function authorizeUser(data: {

@@ -1,10 +1,9 @@
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import styles from './MainCatalog.module.css';
 import {
   getSortedByCreatedAt,
   getSortedByLike,
-  getUsers,
-  toggleFavorite
+  getUsers
 } from '../../features/user/userSlice';
 import { CardCatalog } from '../../widgets/CardCatalog/CardCatalog';
 import { Button } from '../../shared/ui/Button/Button';
@@ -14,8 +13,6 @@ import { getTowns } from '../../features/user/townSlice';
 import { getCategories } from '../../features/skill/categoriesSlice';
 import { getSubCategories } from '../../features/skill/subCategoriesSlice';
 import { Preloader } from '../../shared/ui/Preloader/Preloader';
-import { getCurrentUser } from '../../entities/users/users';
-import type { AppDispatch } from '../../app/store';
 
 export const MainCatalog = () => {
   const like = useSelector(getSortedByLike);
@@ -25,9 +22,7 @@ export const MainCatalog = () => {
   const categories = useSelector(getCategories).categories;
   const subcategories = useSelector(getSubCategories).subCategories;
   const users = useSelector(getUsers);
-  const currentUser = useSelector(getCurrentUser);
   const navigate = useNavigate();
-  const dispatch = useDispatch<AppDispatch>();
 
   const {
     filters,
@@ -38,12 +33,6 @@ export const MainCatalog = () => {
     toggleSubcategory,
     resetFilters
   } = useFilters(users.users);
-
-  const handleFavorite = (id: string) => {
-    if (currentUser) {
-      dispatch(toggleFavorite(id));
-    }
-  };
 
   return (
     <section className={styles.container}>
@@ -73,7 +62,6 @@ export const MainCatalog = () => {
             onDetails={(id) => {
               navigate(`/skill/${id}`);
             }}
-            onFavorite={handleFavorite}
           >
             <Button
               type='button'
@@ -95,7 +83,6 @@ export const MainCatalog = () => {
             onDetails={(id) => {
               navigate(`/skill/${id}`);
             }}
-            onFavorite={handleFavorite}
           >
             <Button
               type='button'
@@ -117,7 +104,6 @@ export const MainCatalog = () => {
             onDetails={(id) => {
               navigate(`/skill/${id}`);
             }}
-            onFavorite={handleFavorite}
           />
         )}
       </div>

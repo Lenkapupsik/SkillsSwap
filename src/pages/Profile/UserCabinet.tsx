@@ -29,18 +29,20 @@ export const UserCabinet = () => {
 
   return (
     <section className={styles.container}>
-      <div className={styles.menu}>
-        <ProfileMenu />
-      </div>
-      <div className={styles.content}>
-        <ProfileEditForm
-          initialValues={user}
-          genderOptions={genderOptions}
-          cityOptions={towns}
-          onSave={(updatedData) => {
-            dispatch(updateUser(updatedData));
-          }}
-        />
+      <div className={styles.container_content}>
+        <div className={styles.menu}>
+          <ProfileMenu />
+        </div>
+        <div className={styles.content}>
+          <ProfileEditForm
+            initialValues={user}
+            genderOptions={genderOptions}
+            cityOptions={towns}
+            onSave={(updatedData) => {
+              dispatch(updateUser(updatedData));
+            }}
+          />
+        </div>
       </div>
     </section>
   );

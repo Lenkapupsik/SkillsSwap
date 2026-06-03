@@ -15,9 +15,11 @@ import {
   getUsers
 } from '../features/user/userSlice';
 import { Preloader } from '../shared/ui/Preloader/Preloader';
+import { getUserData } from '../features/auth/authSlice';
 
 const App = () => {
   const users = useSelector(getUsers);
+  const user = useSelector(getUserData);
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
@@ -31,7 +33,7 @@ const App = () => {
 
   return (
     <div className='main'>
-      <Header />
+      <Header user={user} />
       {users.isAllUsersLoading ? (
         <Preloader />
       ) : users.error ? (

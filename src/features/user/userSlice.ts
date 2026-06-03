@@ -4,7 +4,8 @@ import {
   filterUsersApi,
   getUsersApi,
   getUsersSortedByCreatedAt,
-  getUsersSortedByLike
+  getUsersSortedByLike,
+  toggleLikeUserApi
 } from '../../shared/api/usersApi';
 
 export type usersState = {
@@ -42,6 +43,11 @@ export const fetchUsersSortedByLike = createAsyncThunk(
 export const filterUsers = createAsyncThunk(
   'users/filterUsers',
   filterUsersApi
+);
+
+export const toggleFavorite = createAsyncThunk(
+  'toggleFavorite',
+  toggleLikeUserApi
 );
 
 export const usersSlice = createSlice({
@@ -115,6 +121,10 @@ export const usersSlice = createSlice({
       .addCase(filterUsers.rejected, (state, action) => {
         state.error = action.error.message as string;
         state.isAllUsersLoading = false;
+      })
+      .addCase(toggleFavorite.fulfilled, (state, action) => {
+        state.error = null;
+        state.users = action.payload;
       });
   }
 });

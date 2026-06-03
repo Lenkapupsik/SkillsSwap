@@ -5,6 +5,8 @@ import { UserCard } from '../../shared/ui/UserCard';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import { Button } from '../../shared/ui/Button/Button';
 import clsx from 'clsx';
+import { useSelector } from 'react-redux';
+import { getCurrentUser } from '../../entities/users/users';
 
 const NavigationIcon = () => (
   <svg
@@ -55,6 +57,7 @@ export const CardCatalog: React.FC<CardCatalogProps> = ({
   const [hasMore, setHasMore] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(initialItemCount);
   const containerRef = useRef<HTMLDivElement>(null);
+  const currentUser = useSelector(getCurrentUser);
 
   const loadMore = () => {
     setItems((prev) => [
@@ -102,7 +105,11 @@ export const CardCatalog: React.FC<CardCatalogProps> = ({
               <UserCard
                 key={user.id}
                 user={user}
-                isFavorite
+                isFavorite={
+                  currentUser
+                    ? currentUser.favoriteByYou.includes(user.id)
+                    : false
+                }
                 onFavorite={onFavorite}
                 onDetails={onDetails}
                 variant='compact'
@@ -118,7 +125,11 @@ export const CardCatalog: React.FC<CardCatalogProps> = ({
             <UserCard
               key={user.id}
               user={user}
-              isFavorite
+              isFavorite={
+                currentUser
+                  ? currentUser.favoriteByYou.includes(user.id)
+                  : false
+              }
               onFavorite={onFavorite}
               onDetails={onDetails}
               variant='compact'
@@ -133,7 +144,11 @@ export const CardCatalog: React.FC<CardCatalogProps> = ({
             <UserCard
               key={user.id}
               user={user}
-              isFavorite
+              isFavorite={
+                currentUser
+                  ? currentUser.favoriteByYou.includes(user.id)
+                  : false
+              }
               onFavorite={onFavorite}
               onDetails={onDetails}
               variant='compact'
@@ -168,7 +183,11 @@ export const CardCatalog: React.FC<CardCatalogProps> = ({
                   <UserCard
                     key={user.id}
                     user={user}
-                    isFavorite
+                    isFavorite={
+                      currentUser
+                        ? currentUser.favoriteByYou.includes(user.id)
+                        : false
+                    }
                     onFavorite={onFavorite}
                     onDetails={onDetails}
                     variant='compact'

@@ -1,8 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { CategoriesList } from './CategoriesList';
-import { Modal } from '../../shared/ui/Modal/Modal';
-import { useState } from 'react';
 
 const categories = [
   {
@@ -481,27 +479,10 @@ const style = {
 };
 
 const render = () => {
-  const [isOpen, setIsOpen] = useState(true);
-
   return (
     <div style={style}>
       <p style={style}>CategoriesList</p>
-      <Modal
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-        closeOnOverlay={true}
-        closeOnEsc={true}
-        withOverlay={false}
-        position='topLeft'
-        bordered={true}
-      >
-        <CategoriesList
-          categories={categories}
-          subCategories={subCategories}
-          isOpen
-          onClose={() => {}}
-        />
-      </Modal>
+      <CategoriesList categories={categories} subCategories={subCategories} />
     </div>
   );
 };

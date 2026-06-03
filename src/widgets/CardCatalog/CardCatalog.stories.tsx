@@ -102,18 +102,13 @@ const handleDetails = (userId: string) => {
   console.log('Открыть профиль пользователя:', userId);
 };
 
-const handleFavorite = (userId: string) => {
-  console.log('Переключить избранное для пользователя:', userId);
-};
-
 export const Default: Story = {
   args: {
     title: 'Каталог пользователей',
     direction: 'vertical',
     isInfinite: false,
     users: typedUsers,
-    onDetails: handleDetails,
-    onFavorite: handleFavorite
+    onDetails: handleDetails
   }
 };
 
@@ -124,7 +119,6 @@ export const WithViewAllAndNoScroll: Story = {
     isInfinite: false,
     users: typedUsers,
     onDetails: handleDetails,
-    onFavorite: handleFavorite,
     initialItemCount: 3,
     children: <Button> Смотреть все </Button>
   }
@@ -137,11 +131,10 @@ export const InfiniteVerticalScroll: Story = {
     isInfinite: true,
     users: typedUsers,
     onDetails: handleDetails,
-    onFavorite: handleFavorite,
     initialItemCount: 3
   },
   render: (args) => (
-    <div style={{height: '368px'}}>
+    <div style={{ height: '368px' }}>
       <CardCatalog {...args} />
     </div>
   )
@@ -154,7 +147,6 @@ export const HorizontalWithInfinte: Story = {
     isInfinite: true,
     users: typedUsers,
     onDetails: handleDetails,
-    onFavorite: handleFavorite,
     initialItemCount: 3
   },
   render: (args) => <CardCatalog {...args} />
@@ -167,7 +159,6 @@ export const HorizontalNoInfinite: Story = {
     isInfinite: false,
     users: typedUsers,
     onDetails: handleDetails,
-    onFavorite: handleFavorite,
     initialItemCount: 3
   },
   render: (args) => <CardCatalog {...args} />

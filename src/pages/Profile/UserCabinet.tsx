@@ -1,13 +1,31 @@
-import { useSelector } from 'react-redux';
+import { useEffect } from 'react';
 import { ProfileEditForm } from '../../widgets/ProfileEditForm/ProfileEditForm';
 import { ProfileMenu } from '../../widgets/ProfileMenu/ProfileMenu';
 import styles from './UserCabinet.module.css';
-import { getUserData } from '../../features/auth/authSlice';
+import { getUserData, updateUser } from '../../features/auth/authSlice';
+import { fetchTowns, getTowns } from '../../features/user/townSlice';
+import { useDispatch, useSelector } from '../../app/store';
 
 export const UserCabinet = () => {
+  const dispatch = useDispatch();
+
   const user = useSelector(getUserData);
-  const genderOptions = [];
-  const cityOptions = [];
+  const { towns } = useSelector(getTowns);
+
+  useEffect(() => {
+    if (!towns.length) {
+      dispatch(fetchTowns());
+    }
+  }, [dispatch, towns.length]);
+
+  const genderOptions = [
+    { value: 'Мужской', label: 'Мужской' },
+    { value: 'Женский', label: 'Женский' }
+  ];
+
+  if (!user) {
+    return null;
+  }
 
   return (
     <section className={styles.container}>
@@ -18,8 +36,10 @@ export const UserCabinet = () => {
         <ProfileEditForm
           initialValues={user}
           genderOptions={genderOptions}
-          cityOptions={cityOptions}
-          onSave={() => {}}
+          cityOptions={towns}
+          onSave={(updatedData) => {
+            dispatch(updateUser(updatedData));
+          }}
         />
       </div>
     </section>

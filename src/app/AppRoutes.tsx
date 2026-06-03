@@ -13,7 +13,6 @@ import { SearchResult } from '../pages/SearchResult/SearchResult';
 import { About } from '../pages/About/About';
 import { AuthProposal } from '../features/authProposal/AuthProposal';
 import { SwapProposal } from '../features/swapProposal/SwapProposal';
-import { Profile } from '../widgets/Profile';
 import { UserCabinet } from '../pages/Profile/UserCabinet';
 import { Favorite } from '../pages/Favorite/Favorite';
 

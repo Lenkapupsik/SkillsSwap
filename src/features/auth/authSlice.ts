@@ -1,4 +1,8 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import {
+  createAsyncThunk,
+  createSelector,
+  createSlice
+} from '@reduxjs/toolkit';
 import type { TUser } from '../../widgets/FiltersPanel';
 import {
   authorizeUserApi,
@@ -6,11 +10,14 @@ import {
   logoutUserApi,
   updateUserApi
 } from '../../shared/api/usersApi';
+import type { TUserDto } from '../../shared/lib/types';
+import { userMapperFromDto } from '../../shared/lib/utils/UserMapper';
+import type { RootState } from '../../app/store';
 
 type TUserState = {
   isAuthChecked: boolean;
   isAuthenticated: boolean;
-  currentUser: TUser | null;
+  currentUser: TUserDto | null;
   authError: string | null;
   authRequest: boolean;
 };
@@ -41,13 +48,23 @@ export const logout = createAsyncThunk('user/logoutUser', async () =>
   logoutUserApi()
 );
 
+const currentUser = (state: RootState) => state.auth.currentUser;
+
+export const getCurrentUser = createSelector([currentUser], (user) => {
+  if (user) {
+    return userMapperFromDto(user);
+  } else {
+    return null;
+  }
+});
+
 export const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {},
   selectors: {
-    getUserData(state) {
-      return state.currentUser;
+    getCurrentUser(state) {
+      return userMapperFromDto(state.currentUser); //
     },
     getIsAuthChecked(state) {
       return state.isAuthChecked;
@@ -125,5 +142,4 @@ export const authSlice = createSlice({
 });
 
 export default authSlice;
-export const { getUserData, getIsAuthChecked, getAuthStatus } =
-  authSlice.selectors;
+export const { getIsAuthChecked, getAuthStatus } = authSlice.selectors;

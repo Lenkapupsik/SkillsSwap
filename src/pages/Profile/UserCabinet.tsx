@@ -2,14 +2,14 @@ import { useEffect } from 'react';
 import { ProfileEditForm } from '../../widgets/ProfileEditForm/ProfileEditForm';
 import { ProfileMenu } from '../../widgets/ProfileMenu/ProfileMenu';
 import styles from './UserCabinet.module.css';
-import { getUserData, updateUser } from '../../features/auth/authSlice';
+import { getCurrentUser, updateUser } from '../../features/auth/authSlice';
 import { fetchTowns, getTowns } from '../../features/user/townSlice';
 import { useDispatch, useSelector } from '../../app/store';
 
 export const UserCabinet = () => {
   const dispatch = useDispatch();
 
-  const user = useSelector(getUserData);
+  const user = useSelector(getCurrentUser);
   const { towns } = useSelector(getTowns);
 
   useEffect(() => {

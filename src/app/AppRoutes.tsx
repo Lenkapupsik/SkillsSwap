@@ -7,7 +7,6 @@ import { SkillPage } from '../pages/Skill';
 import { MainCatalog } from '../pages/MainCatalog/MainCatalog';
 import { CategoriesList } from '../pages/CategoriesList/CategoriesList';
 import { useSelector } from 'react-redux';
-import { getCategories } from '../features/skill/categoriesSlice';
 import { getSubCategories } from '../features/skill/subCategoriesSlice';
 import { SearchResult } from '../pages/SearchResult/SearchResult';
 import { About } from '../pages/About/About';
@@ -15,9 +14,10 @@ import { AuthProposal } from '../features/authProposal/AuthProposal';
 import { SwapProposal } from '../features/swapProposal/SwapProposal';
 import { UserCabinet } from '../pages/Profile/UserCabinet';
 import { Favorite } from '../pages/Favorite/Favorite';
+import { getAllCategoriesSelector } from '../features/skill/categoriesSlice';
 
 export const AppRoutes = () => {
-  const categories = useSelector(getCategories).categories;
+  const categories = useSelector(getAllCategoriesSelector);
   const subcategories = useSelector(getSubCategories).subCategories;
   const navigate = useNavigate();
   const location = useLocation();

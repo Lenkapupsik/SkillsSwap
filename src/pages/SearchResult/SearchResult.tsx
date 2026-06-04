@@ -2,18 +2,22 @@ import { useSearchParams } from 'react-router-dom';
 import styles from './SearchResult.module.css';
 import { SearchResultInterface } from './SearchResultInterface';
 import { useSelector } from 'react-redux';
-import { getUsers } from '../../features/user/userSlice';
+import {
+  getSortedByCreatedAt,
+  getSortedByLike
+} from '../../features/user/userSlice';
 import { Filters } from '../Filters/Filters';
 
 export const SearchResult = () => {
   const [searchParams] = useSearchParams();
-  const users = useSelector(getUsers);
+  const usersByDate = useSelector(getSortedByCreatedAt);
+  const usersByLike = useSelector(getSortedByLike);
   let result = [];
 
   if (searchParams.get('sort') === 'date') {
-    result = users.sortedUsersbyCreatedAt;
+    result = usersByDate;
   } else if (searchParams.get('sort') === 'like') {
-    result = users.sortedUsersbyRating;
+    result = usersByLike;
   }
 
   return (

@@ -2,26 +2,31 @@ import { useSelector } from 'react-redux';
 import styles from './MainCatalog.module.css';
 import {
   getSortedByCreatedAt,
+  getSortedByCreatedAtStatus,
   getSortedByLike,
-  getUsers
+  getSortedByLikeStatus,
+  getUsersStatus,
+  selectAllUsers
 } from '../../features/user/userSlice';
 import { CardCatalog } from '../../widgets/CardCatalog/CardCatalog';
 import { Button } from '../../shared/ui/Button/Button';
 import { useNavigate } from 'react-router-dom';
 import { FiltersPanel, useFilters } from '../../widgets/FiltersPanel';
 import { getTowns } from '../../features/user/townSlice';
-import { getCategories } from '../../features/skill/categoriesSlice';
 import { getSubCategories } from '../../features/skill/subCategoriesSlice';
 import { Preloader } from '../../shared/ui/Preloader/Preloader';
+import { getAllCategoriesSelector } from '../../features/skill/categoriesSlice';
 
 export const MainCatalog = () => {
   const like = useSelector(getSortedByLike);
+  const likeStatus = useSelector(getSortedByLikeStatus);
   const createdAt = useSelector(getSortedByCreatedAt);
-  const otherCatalog = useSelector(getUsers).users;
+  const createdAtStatus = useSelector(getSortedByCreatedAtStatus);
   const towns = useSelector(getTowns).towns;
-  const categories = useSelector(getCategories).categories;
+  const categories = useSelector(getAllCategoriesSelector);
   const subcategories = useSelector(getSubCategories).subCategories;
-  const users = useSelector(getUsers);
+  const users = useSelector(selectAllUsers);
+  const usersStatus = useSelector(getUsersStatus);
   const navigate = useNavigate();
 
   const {
@@ -32,7 +37,7 @@ export const MainCatalog = () => {
     toggleCategory,
     toggleSubcategory,
     resetFilters
-  } = useFilters(users.users);
+  } = useFilters(users);
 
   return (
     <section className={styles.container}>
@@ -50,10 +55,10 @@ export const MainCatalog = () => {
           onReset={resetFilters}
         />
       </div>
-      <div>
-        {users.isSortedByRatingLoading ? (
-          <Preloader />
-        ) : (
+      {likeStatus || createdAtStatus || usersStatus ? (
+        <Preloader />
+      ) : (
+        <div>
           <CardCatalog
             title='Популярное'
             direction='horizontal'
@@ -71,10 +76,7 @@ export const MainCatalog = () => {
               Смотреть все
             </Button>
           </CardCatalog>
-        )}
-        {users.isSortedByCreatedAtLoading ? (
-          <Preloader />
-        ) : (
+
           <CardCatalog
             title='Новое'
             direction='horizontal'
@@ -92,21 +94,18 @@ export const MainCatalog = () => {
               Смотреть все
             </Button>
           </CardCatalog>
-        )}
-        {users.isAllUsersLoading ? (
-          <Preloader />
-        ) : (
+
           <CardCatalog
             title='Рекомендуем'
             direction='vertical'
-            users={otherCatalog}
+            users={users}
             isInfinite={true}
             onDetails={(id) => {
               navigate(`/skill/${id}`);
             }}
           />
-        )}
-      </div>
+        </div>
+      )}
     </section>
   );
 };

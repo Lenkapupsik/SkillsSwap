@@ -4,15 +4,14 @@ import { ProtectedRoute } from '../widgets/ProtectedRoute/ProtectedRpute';
 import { ErrorMessage } from '../widgets/ErrorMessage/ErrorMessage';
 import { SignIn } from '../features/auth/SingIn';
 import { SkillPage } from '../pages/Skill';
-import { MainCatalog } from '../pages/MainCatalog/MainCatalog';
 import { CategoriesList } from '../pages/CategoriesList/CategoriesList';
 import { useSelector } from 'react-redux';
 import { getCategories } from '../features/skill/categoriesSlice';
 import { getSubCategories } from '../features/skill/subCategoriesSlice';
-import { SearchResult } from '../pages/SearchResult/SearchResult';
 import { About } from '../pages/About/About';
 import { AuthProposal } from '../features/authProposal/AuthProposal';
 import { SwapProposal } from '../features/swapProposal/SwapProposal';
+import { MainPage } from '../pages/MainPage/MainPage';
 
 export const AppRoutes = () => {
   const categories = useSelector(getCategories).categories;
@@ -24,9 +23,8 @@ export const AppRoutes = () => {
   return (
     <>
       <Routes location={backgroundLocation || location}>
-        <Route path={routes.home} element={<MainCatalog />} />
+        <Route path={routes.home} element={<MainPage />} />
         <Route path={routes.about} element={<About />} />
-        <Route path={routes.search} element={<SearchResult />} />
         <Route path={routes.currentSkill}>
           <Route index element={<SkillPage />} />
           <Route

@@ -1,77 +1,33 @@
-import { useEffect, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
-
-import { getCategories } from '../../features/skill/categoriesSlice';
-import { getSubCategories } from '../../features/skill/subCategoriesSlice';
-import { getTowns } from '../../features/user/townSlice';
 import {
   getSortedByCreatedAt,
   getSortedByLike,
-  getUsers,
-  filterUsers,
-  getFilteredUsers,
-  getIsFilteredLoading
+  getUsers
 } from '../../features/user/userSlice';
 import { useSelector } from 'react-redux';
 import { Button } from '../../shared/ui/Button/Button';
 import { Preloader } from '../../shared/ui/Preloader/Preloader';
 import { CardCatalog } from '../../widgets/CardCatalog/CardCatalog';
-import { FiltersPanel, useFilters } from '../../widgets/FiltersPanel';
-import { useDispatch} from '../../app/store';;
+
 import styles from './MainCatalog.module.css';
+import { useNavigate } from 'react-router-dom';
+import { SearchResult } from '../SearchResult/SearchResult';
 
 export const MainCatalog = () => {
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
-
   const like = useSelector(getSortedByLike);
   const createdAt = useSelector(getSortedByCreatedAt);
-  const towns = useSelector(getTowns).towns;
-  const categories = useSelector(getCategories).categories;
-  const subcategories = useSelector(getSubCategories).subCategories;
   const users = useSelector(getUsers);
+  const navigate = useNavigate();
 
-  const rawFilteredUsers = useSelector(getFilteredUsers);
-  const filteredUsers = useMemo(() => rawFilteredUsers ?? [], [rawFilteredUsers]);
-  const isFilteredLoading = useSelector(getIsFilteredLoading);
+  const onByDateClick = () => {
+    return (<SearchResult sort='date' />);
+  };
 
-  const {
-    filters,
-    setSkillType,
-    setGender,
-    toggleCity,
-    toggleCategory,
-    toggleSubcategory,
-    resetFilters
-  } = useFilters(users.users);
-
-  useEffect(() => {
-    dispatch(filterUsers({
-      gender: filters.gender,
-      cityIds: filters.cityIds,
-      skillType: filters.skillType,
-      categoryIds: filters.categoryIds,
-      subcategoryIds: filters.subcategoryIds
-    }));
-  }, [filters, dispatch]);
+  const onByLikeClick = () => {
+    return (<SearchResult sort='like' />);
+  };
 
   return (
     <section className={styles.container}>
-      <div className={styles.filters}>
-        <FiltersPanel
-          categories={categories}
-          towns={towns}
-          subcategories={subcategories}
-          filters={filters}
-          onSkillTypeChange={setSkillType}
-          onGenderChange={setGender}
-          onCityToggle={toggleCity}
-          onCategoryToggle={toggleCategory}
-          onSubcategoryToggle={toggleSubcategory}
-          onReset={resetFilters}
-        />
-      </div>
-
       <div>
         {users.isSortedByRatingLoading ? (
           <Preloader />
@@ -83,11 +39,7 @@ export const MainCatalog = () => {
             isInfinite={false}
             onDetails={(id) => navigate(`/skill/${id}`)}
           >
-            <Button
-              type='button'
-              variant='tertiary'
-              onClick={() => navigate('/search?sort=like')}
-            >
+            <Button type='button' variant='tertiary' onClick={onByLikeClick}>
               Смотреть все
             </Button>
           </CardCatalog>
@@ -103,25 +55,21 @@ export const MainCatalog = () => {
             isInfinite={false}
             onDetails={(id) => navigate(`/skill/${id}`)}
           >
-            <Button
-              type='button'
-              variant='tertiary'
-              onClick={() => navigate('/search?sort=date')}
-            >
+            <Button type='button' variant='tertiary' onClick={onByDateClick}>
               Смотреть все
             </Button>
           </CardCatalog>
         )}
 
-        {isFilteredLoading ? (
+        {users.isAllUsersLoading ? (
           <Preloader />
         ) : (
           <CardCatalog
             title='Рекомендуем'
             direction='vertical'
-            users={filteredUsers}
+            users={users.users}
             isInfinite={true}
-            onDetails={(id) => navigate(`/skill/${id}`)}
+            onDetails={(id) => <SearchResult sort='like' />}
           />
         )}
       </div>

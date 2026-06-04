@@ -12,7 +12,6 @@ export const routes = {
   favorites: '/favorites',
   allSkills: '/skills',
   messages: '/messages',
-  search: '/search'
 };
 
 export default routes;

@@ -1,6 +1,11 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import {
+  createAsyncThunk,
+  createSelector,
+  createSlice
+} from '@reduxjs/toolkit';
 import type { TCategory } from '../../shared/lib/types';
 import { getCategoriesApi } from '../../shared/api/categoriesApi';
+import type { RootState } from '../../app/store';
 
 type CategoriesState = {
   categories: TCategory[];
@@ -19,16 +24,31 @@ export const fetchCategories = createAsyncThunk(
   getCategoriesApi
 );
 
+const cattegoriesNull = [];
+
+const getAllCategories = (state: RootState) => state.categories.categories;
+
+export const getAllCategoriesSelector = createSelector(
+  getAllCategories,
+  (categories) => {
+    if (categories.length > 0) {
+      return categories;
+    } else {
+      return cattegoriesNull;
+    }
+  }
+);
+
 export const categoriesSlice = createSlice({
   name: 'categories',
   initialState: categoriesInitialState,
   reducers: {},
   selectors: {
     getCategories(state) {
-      return state;
+      return state.categories;
     },
-    getCategoryById(state, id) {
-      return state.categories.find((category) => category.id === id);
+    getCategoryStatus(state) {
+      return state.isLoading;
     }
   },
   extraReducers: (builder) => {
@@ -50,4 +70,4 @@ export const categoriesSlice = createSlice({
 });
 
 export default categoriesSlice;
-export const { getCategoryById, getCategories } = categoriesSlice.selectors;
+export const { getCategoryStatus } = categoriesSlice.selectors;

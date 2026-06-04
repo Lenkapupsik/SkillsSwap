@@ -6,25 +6,34 @@ type ProposalInfoProps = {
   icon: ReactNode;
   label: string;
   message: string;
-  children?: ReactNode;
+  children: ReactNode;
 };
 
 export function ProposalInfo({
   icon,
   label,
   message,
-  children
+  children,
 }: ProposalInfoProps) {
   return (
     <div className={styles.content}>
-      <div className={styles.icon}>{icon}</div>
+      <div className={styles.icon}>
+        {icon}
+      </div>
 
       <div className={styles.textBlock}>
-        <h2 className={styles.label}>{label}</h2>
+        <h2 className={styles.label}>
+          {label}
+        </h2>
 
-        <p className={styles.message}>{message}</p>
+        <p className={styles.message}>
+          {message}
+        </p>
       </div>
-      <div className={styles.action_buttons}>{children}</div>
+
+      <div className={styles.buttons}>
+        {children}
+      </div>
     </div>
   );
 }

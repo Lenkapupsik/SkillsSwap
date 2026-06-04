@@ -1,4 +1,4 @@
-import mockSkills from '../../../public/db/skills.json';
+import mockSkillsUrl from '/db/skills.json?url';
 import type { TNewSkill, TSkill } from '../../shared/lib/types';
 import subcategories from '../subCategories/subCategories';
 import { v4 as uuidv4 } from 'uuid';
@@ -14,6 +14,8 @@ type TMockSkill = {
 type SkillMap = {
   [key: string]: TSkill;
 };
+
+const mockSkills = await fetch(mockSkillsUrl).then((res) => res.json());
 
 const skills: SkillMap = (mockSkills as TMockSkill[]).reduce((acc, skill) => {
   acc[skill.id] = {

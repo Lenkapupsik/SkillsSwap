@@ -2,14 +2,14 @@ import { useSelector } from 'react-redux';
 import { CardCatalog } from '../../widgets/CardCatalog/CardCatalog';
 import { ProfileMenu } from '../../widgets/ProfileMenu/ProfileMenu';
 import styles from './Favorite.module.css';
-import { getUserData } from '../../features/auth/authSlice';
+import { getCurrentUser } from '../../features/auth/authSlice';
 import { getUsers } from '../../features/user/userSlice';
 import { useNavigate } from 'react-router-dom';
 
 export const Favorite = () => {
   const users = useSelector(getUsers);
-  const currentUser = useSelector(getUserData);
-  const favoriteUsers = users.users.filter((user) => {
+  const currentUser = useSelector(getCurrentUser);
+  const favoriteUsers = users.filter((user) => {
     if (currentUser.favoriteByYou.includes(user.id)) {
       return user;
     }

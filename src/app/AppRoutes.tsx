@@ -1,24 +1,19 @@
 import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import routes from './routes';
-import { ProtectedRoute } from '../widgets/ProtectedRoute/ProtectedRpute';
+import { ProtectedRoute } from '../widgets/ProtectedRoute/ProtectedRoute';
 import { ErrorMessage } from '../widgets/ErrorMessage/ErrorMessage';
 import { SignIn } from '../features/auth/SingIn';
 import { SkillPage } from '../pages/Skill';
 import { MainCatalog } from '../pages/MainCatalog/MainCatalog';
 import { CategoriesList } from '../pages/CategoriesList/CategoriesList';
-import { useSelector } from 'react-redux';
-import { getCategories } from '../features/skill/categoriesSlice';
-import { getSubCategories } from '../features/skill/subCategoriesSlice';
 import { SearchResult } from '../pages/SearchResult/SearchResult';
 import { About } from '../pages/About/About';
-import { AuthProposal } from '../features/authProposal/AuthProposal';
+import { AuthProposal } from '../widgets/AuthProposal/AuthProposal';
 import { SwapProposal } from '../features/swapProposal/SwapProposal';
 import { UserCabinet } from '../pages/Profile/UserCabinet';
 import { Favorite } from '../pages/Favorite/Favorite';
 
 export const AppRoutes = () => {
-  const categories = useSelector(getCategories).categories;
-  const subcategories = useSelector(getSubCategories).subCategories;
   const navigate = useNavigate();
   const location = useLocation();
   const backgroundLocation = location.state?.background;
@@ -30,6 +25,14 @@ export const AppRoutes = () => {
         <Route path={routes.about} element={<About />} />
         <Route path={routes.search} element={<SearchResult />} />
         <Route
+          path={routes.loginRequest}
+          element={
+            <ProtectedRoute onlyUnAuth>
+              <AuthProposal />
+            </ProtectedRoute>
+          }
+        />
+        <Route
           path={routes.favorites}
           element={
             <ProtectedRoute>
@@ -39,14 +42,6 @@ export const AppRoutes = () => {
         />
         <Route path={routes.currentSkill}>
           <Route index element={<SkillPage />} />
-          <Route
-            path={routes.swapRequest}
-            element={
-              <ProtectedRoute>
-                <SwapProposal />
-              </ProtectedRoute>
-            }
-          />
         </Route>
         <Route path={routes.login}>
           <Route
@@ -54,14 +49,6 @@ export const AppRoutes = () => {
             element={
               <ProtectedRoute onlyUnAuth>
                 <SignIn />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path={routes.loginRequest}
-            element={
-              <ProtectedRoute onlyUnAuth>
-                <AuthProposal />
               </ProtectedRoute>
             }
           />
@@ -127,32 +114,19 @@ export const AppRoutes = () => {
             />
           }
         />
-        // Страница 404
-        <Route
-          path='*'
-          element={
-            <ErrorMessage
-              code={500}
-              onReport={() => {}}
-              onHome={() => {
-                navigate(routes.home);
-              }}
-            />
-          }
-        />
-        // Страница 500
       </Routes>
       {backgroundLocation && (
         <Routes>
           <Route path={routes.currentSkill} element={<SkillPage />} />
 
+          <Route path={routes.allSkills} element={<CategoriesList />} />
+
           <Route
-            path={routes.allSkills}
+            path={routes.swapRequestAbsolute}
             element={
-              <CategoriesList
-                categories={categories}
-                subCategories={subcategories}
-              />
+              <ProtectedRoute>
+                <SwapProposal />
+              </ProtectedRoute>
             }
           />
         </Routes>

@@ -2,7 +2,7 @@ export const routes = {
   home: '/',
   about: '/about',
   login: '/login',
-  loginRequest: 'request',
+  loginRequest: '/authrequest',
   create: '/create',
   skillPreview: `preview`,
   creationComplete: 'complete',

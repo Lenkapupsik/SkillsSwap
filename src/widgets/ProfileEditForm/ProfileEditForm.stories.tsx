@@ -7,12 +7,7 @@ const genderOptions = [
   { value: 'male', label: 'Мужской' }
 ];
 
-const cityOptions = [
-  { value: '1', label: 'Москва' },
-  { value: '2', label: 'Санкт-Петербург' },
-  { value: '3', label: 'Екатеринбург' },
-  { value: '4', label: 'Новосибирск' }
-];
+const cityOptions = [];
 
 const mockCategory: TCategory = {
   id: 'cat-1',

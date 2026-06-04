@@ -498,8 +498,6 @@ const render = () => {
         <CategoriesList
           categories={categories}
           subCategories={subCategories}
-          isOpen
-          onClose={() => {}}
         />
       </Modal>
     </div>

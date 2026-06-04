@@ -22,11 +22,13 @@ export const ProtectedRoute = ({
   }
 
   if (!user && !onlyUnAuth) {
-    return <Navigate replace to={routes.login} state={{ from: location }} />;
+    return (
+      <Navigate to={'/authrequest'} state={{from: location.state?.from}}/>
+    );
   }
 
   if (onlyUnAuth && user) {
-    const from = location.state?.from || { pathname: '/' };
+    const from = location.state?.from || { pathname: routes.home };
     return <Navigate replace to={from} />;
   }
 

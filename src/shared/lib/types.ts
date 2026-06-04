@@ -60,6 +60,23 @@ export interface TUser {
   password: string;
 }
 
+export type TUserDto = {
+  id: string;
+  name: string;
+  gender: string;
+  birthdate: string;
+  town: TTown;
+  skill: TSkill; // основной навык (может научить)
+  subcategories: TSubcategory[]; // хочет научиться
+  createdAt: string;
+  avatar: string;
+  favoriteByYou?: string[]; // id избранных пользователей
+  likes?: string[]; // id пользователей, которые добавили вас в избранное
+  description?: string;
+  email: string;
+  password: string;
+};
+
 export type TNewUser = Omit<
   TUser,
   'id' | 'createdAt' | 'favoriteByYou' | 'likes' | 'description'

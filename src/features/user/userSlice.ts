@@ -1,16 +1,23 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import type { TUser } from '../../shared/lib/types';
+import {
+  createAsyncThunk,
+  createSelector,
+  createSlice
+} from '@reduxjs/toolkit';
+import type { TUserDto } from '../../shared/lib/types';
 import {
   filterUsersApi,
   getUsersApi,
   getUsersSortedByCreatedAt,
-  getUsersSortedByLike
+  getUsersSortedByLike,
+  toggleLikeUserApi
 } from '../../shared/api/usersApi';
+import { userMapperFromDto } from '../../shared/lib/utils/UserMapper';
+import type { RootState } from '../../app/store';
 
 export type usersState = {
-  users: TUser[];
-  sortedUsersbyCreatedAt?: TUser[];
-  sortedUsersbyRating: TUser[];
+  users: TUserDto[];
+  sortedUsersbyCreatedAt?: TUserDto[];
+  sortedUsersbyRating: TUserDto[];
   isAllUsersLoading: boolean;
   isSortedByCreatedAtLoading: boolean;
   isSortedByRatingLoading: boolean;
@@ -44,22 +51,78 @@ export const filterUsers = createAsyncThunk(
   filterUsersApi
 );
 
+export const toggleFavorite = createAsyncThunk(
+  'toggleFavorite',
+  toggleLikeUserApi
+);
+
+const UsersNull = [];
+
+const getAllUsers = (state: RootState) => state.users;
+
+export const selectAllUsers = createSelector([getAllUsers], (users) => {
+  if (users.users.length > 0) {
+    return [...users.users.map((user) => userMapperFromDto(user))];
+  } else {
+    return UsersNull;
+  }
+});
+
+const getAllUsersSortedByCreatedAt = (state: RootState) =>
+  state.users.sortedUsersbyCreatedAt;
+
+export const getSortedByCreatedAt = createSelector(
+  [getAllUsersSortedByCreatedAt],
+  (users) => {
+    if (users.length > 0) {
+      return [...users.map((user) => userMapperFromDto(user))];
+    } else {
+      return UsersNull;
+    }
+  }
+);
+
+const getAllUsersSortedByLike = (state: RootState) =>
+  state.users.sortedUsersbyRating;
+
+export const getSortedByLike = createSelector(
+  [getAllUsersSortedByLike],
+  (users) => {
+    if (users.length > 0) {
+      return [...users.map((user) => userMapperFromDto(user))];
+    } else {
+      return UsersNull;
+    }
+  }
+);
+
 export const usersSlice = createSlice({
   name: 'users',
   initialState: usersInitialState,
   reducers: {},
   selectors: {
     getUsers(state) {
-      return state;
+      return [...state.users.map((user) => userMapperFromDto(user))];
+    },
+    getUsersStatus(state) {
+      return state.isAllUsersLoading;
+    },
+    getUsersError(state) {
+      return state.error;
     },
     getSortedByLike(state) {
-      return state.sortedUsersbyRating;
+      return state.sortedUsersbyRating.map((user) => userMapperFromDto(user));
+    },
+    getSortedByLikeStatus(state) {
+      return state.isSortedByRatingLoading;
     },
     getSortedByCreatedAt(state) {
-      return state.sortedUsersbyCreatedAt;
+      return state.sortedUsersbyCreatedAt.map((user) =>
+        userMapperFromDto(user)
+      );
     },
-    getUserById(state, id) {
-      return state.users.find((user) => user.id === id);
+    getSortedByCreatedAtStatus(state) {
+      return state.isSortedByCreatedAtLoading;
     }
   },
   extraReducers: (builder) => {
@@ -115,10 +178,19 @@ export const usersSlice = createSlice({
       .addCase(filterUsers.rejected, (state, action) => {
         state.error = action.error.message as string;
         state.isAllUsersLoading = false;
+      })
+      .addCase(toggleFavorite.fulfilled, (state, action) => {
+        state.error = null;
+        state.users = action.payload;
       });
   }
 });
 
 export default usersSlice;
-export const { getUsers, getSortedByLike, getSortedByCreatedAt, getUserById } =
-  usersSlice.selectors;
+export const {
+  getUsers,
+  getUsersError,
+  getUsersStatus,
+  getSortedByLikeStatus,
+  getSortedByCreatedAtStatus
+} = usersSlice.selectors;

@@ -1,4 +1,4 @@
-import mockCategories from '../../../public/db/categories.json';
+import mockCategoriesUrl from '/db/categories.json?url';
 import type { TCategory } from '../../shared/lib/types';
 
 type TMockCategory = {
@@ -7,6 +7,8 @@ type TMockCategory = {
   label: string;
   url: string;
 };
+
+const mockCategories = await fetch(mockCategoriesUrl).then((res) => res.json());
 
 type CategoryMap = {
   [key: string]: TCategory;

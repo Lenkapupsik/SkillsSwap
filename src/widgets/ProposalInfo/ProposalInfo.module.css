@@ -57,13 +57,13 @@
   text-align: center;
 }
 
-.button {
-  width: 100%;
-}
-
-.action_buttons {
-  width: 100%;
+.buttons {
   display: flex;
-  justify-content: space-between;
+  width: 100%;
   gap: 20px;
 }
+
+.buttons > * {
+  flex: 1;
+}
+

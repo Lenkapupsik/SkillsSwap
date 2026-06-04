@@ -12,6 +12,9 @@ import { Profile } from '../Profile';
 import type { TUser } from '../../shared/lib/types';
 import { ChevronDown, Search, Cross } from '../../shared/assets/icons';
 import { routes } from '../../app/routes';
+import { useSelector } from 'react-redux';
+import { getAuthStatus } from '../../features/auth/authSlice';
+import { Preloader } from '../../shared/ui/Preloader/Preloader';
 
 type HeaderProps = {
   variant?: 'default' | 'auth' | 'authPage';
@@ -35,6 +38,7 @@ export const HeaderInteface = ({
   const navigate = useNavigate();
   const [isDarkTheme, setIsDarkTheme] = useState(false);
   const isSearchVisible = variant !== 'authPage';
+  const authStatus = useSelector(getAuthStatus);
 
   const handleThemeToggle = () => {
     setIsDarkTheme((prev) => !prev);
@@ -48,7 +52,7 @@ export const HeaderInteface = ({
     return (
       <header className={clsx(styles.header, styles.authPageHeader, className)}>
         <div className={styles.logoWrap}>
-          <Logo href='/' />
+          <Logo to={routes.home} />
         </div>
         <div className={styles.closeAuthPage}>
           <Button
@@ -73,7 +77,7 @@ export const HeaderInteface = ({
       )}
     >
       <div className={styles.logoWrap}>
-        <Logo href='/' />
+        <Logo to={routes.home} />
       </div>
       <div className={styles.leftContent}>
         <nav className={styles.nav} aria-label='Основная навигация'>
@@ -119,13 +123,15 @@ export const HeaderInteface = ({
         variant='theme'
       />
       <div className={styles.rightContent}>
-        {isLoggedIn && currentUser ? (
+        {authStatus.authRequest ? (
+          <Preloader />
+        ) : isLoggedIn && currentUser ? (
           <Profile
             name={currentUser.name}
             avatarUrl={currentUser.avatar}
             hasUnreadNotifications={false}
             onNotificationClick={() => {}}
-            onFavouritesClick={() => {}}
+            onFavouritesClick={() => navigate(routes.favorites)}
             onProfileClick={() => navigate(routes.profile)}
             onLogout={() => {}}
             className={styles.profile}

@@ -48,7 +48,7 @@ export const HeaderInteface = ({
     return (
       <header className={clsx(styles.header, styles.authPageHeader, className)}>
         <div className={styles.logoWrap}>
-          <Logo href='/' />
+          <Logo to={routes.home} />
         </div>
         <div className={styles.closeAuthPage}>
           <Button
@@ -73,7 +73,7 @@ export const HeaderInteface = ({
       )}
     >
       <div className={styles.logoWrap}>
-        <Logo href='/' />
+        <Logo to={routes.home} />
       </div>
       <div className={styles.leftContent}>
         <nav className={styles.nav} aria-label='Основная навигация'>
@@ -125,7 +125,7 @@ export const HeaderInteface = ({
             avatarUrl={currentUser.avatar}
             hasUnreadNotifications={false}
             onNotificationClick={() => {}}
-            onFavouritesClick={() => {}}
+            onFavouritesClick={() => navigate(routes.favorites)}
             onProfileClick={() => navigate(routes.profile)}
             onLogout={() => {}}
             className={styles.profile}

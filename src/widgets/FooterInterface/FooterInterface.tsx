@@ -2,6 +2,7 @@ import clsx from 'clsx';
 import { MenuLink } from '../../shared/ui/MenuLink/MenuLink';
 import { Logo } from '../../shared/ui/Logo/Logo';
 import styles from './FooterInterface.module.css';
+import routes from '../../app/routes';
 
 export type FooterLink = {
   label: string;
@@ -19,7 +20,7 @@ export const FooterInterface = ({ className, footerLinks }: FooterProps) => {
   return (
     <footer className={clsx(styles.footer, className)}>
       <div className={styles.logoWrap}>
-        <Logo href='/' />
+        <Logo to={routes.home} />
       </div>
       <nav className={styles.nav} aria-label='Навигация в футере'>
         <ul className={styles.navList}>

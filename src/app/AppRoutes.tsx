@@ -14,6 +14,7 @@ import { About } from '../pages/About/About';
 import { AuthProposal } from '../widgets/AuthProposal/AuthProposal';
 import { SwapProposal } from '../features/swapProposal/SwapProposal';
 import { UserCabinet } from '../pages/Profile/UserCabinet';
+import { Favorite } from '../pages/Favorite/Favorite';
 
 export const AppRoutes = () => {
   const categories = useSelector(getCategories).categories;
@@ -33,6 +34,14 @@ export const AppRoutes = () => {
           element={
             <ProtectedRoute onlyUnAuth>
               <AuthProposal />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path={routes.favorites}
+          element={
+            <ProtectedRoute>
+              <Favorite />
             </ProtectedRoute>
           }
         />
@@ -81,14 +90,6 @@ export const AppRoutes = () => {
           />
         </Route>
         
-        <Route
-          path={routes.favorites}
-          element={
-            <ProtectedRoute>
-              <></> // Страница избранных скиллов
-            </ProtectedRoute>
-          }
-        />
         <Route
           path={routes.messages}
           element={

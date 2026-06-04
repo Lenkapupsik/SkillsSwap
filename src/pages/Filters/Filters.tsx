@@ -5,8 +5,8 @@ import {
   type TUser
 } from '../../widgets/FiltersPanel';
 import { getTowns } from '../../features/user/townSlice';
-import { getCategories } from '../../features/skill/categoriesSlice';
 import { getSubCategories } from '../../features/skill/subCategoriesSlice';
+import { getAllCategoriesSelector } from '../../features/skill/categoriesSlice';
 
 type FiltersProps = {
   users: TUser[];
@@ -14,7 +14,7 @@ type FiltersProps = {
 
 export const Filters = ({ users }: FiltersProps) => {
   const towns = useSelector(getTowns).towns;
-  const categories = useSelector(getCategories).categories;
+  const categories = useSelector(getAllCategoriesSelector);
   const subcategories = useSelector(getSubCategories).subCategories;
 
   const {

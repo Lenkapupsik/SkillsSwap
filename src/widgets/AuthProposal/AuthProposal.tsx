@@ -1,6 +1,6 @@
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '../../shared/ui/Button/Button';
-import { ProposalInfo } from '../../widgets/ProposalInfo/ProposalInfo';
+import { ProposalInfo } from '../ProposalInfo/ProposalInfo';
 import { User } from '../../shared/assets/icons';
 import styles from './AuthProposal.module.css';
 import routes from '../../app/routes';
@@ -10,6 +10,8 @@ import { useState } from 'react';
 export const AuthProposal = () => {
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(true);
+  const location = useLocation();
+  console.log(location);
   return (
     <Modal
       isOpen={isOpen}
@@ -26,14 +28,16 @@ export const AuthProposal = () => {
         <Button
           type='button'
           variant={'secondary'}
-          onClick={() => navigate(-1)}
+          onClick={() => navigate(location.state?.from || routes.home)}
           className={styles.button}
         >
           Отмена
         </Button>
         <Button
           type='button'
-          onClick={() => navigate(routes.login)}
+          onClick={() => {
+            navigate(routes.login, { state: { from: location.state?.from } });
+          }}
           className={styles.button}
         >
           Войти

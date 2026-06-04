@@ -26,7 +26,7 @@ type TMockUser = {
   password: string;
 };
 
-const users: TUser[] = mockUsers.map((user: TMockUser) => {
+let users: TUser[] = mockUsers.map((user: TMockUser) => {
   return {
     id: user.id,
     name: user.name,
@@ -68,22 +68,79 @@ export function registerUser(user: TNewUser): TUser {
 
 export function updateUser(user: TUser): TUser {
   const potentialUser = getUserByEmail(user.email);
-  if (potentialUser && potentialUser.email != user.email) {
+  if (potentialUser && potentialUser.id !== user.id) {
     throw new Error('Email is already used');
   }
 
   const updatedUser = getUserById(user.id);
   if (updatedUser) {
-    updatedUser.name = user.name;
-    updatedUser.gender = user.gender;
-    updatedUser.birthdate = user.birthdate;
-    updatedUser.town = user.town;
-    updatedUser.avatar = user.avatar;
-    updatedUser.description = user.description;
-    updatedUser.email = user.email;
+    const newUpdatedUser = {
+      ...updatedUser,
+      name: user.name,
+      gender: user.gender,
+      birthdate: user.birthdate,
+      town: user.town,
+      avatar: user.avatar,
+      description: user.description,
+      email: user.email
+    };
+
+    users = users.map((item) => (item.id === user.id ? newUpdatedUser : item));
+
+    currentUser = newUpdatedUser;
+    return newUpdatedUser;
   }
+
   currentUser = user;
   return user;
+}
+
+export function toggleFavoriteUser(userId: string): TUser[] | null {
+  // Получаем текущего пользователя и целевого пользователя
+  const user = getUserById(userId);
+  if (!currentUser || !user) return null;
+
+  // Проверяем, есть ли пользователь в избранных у текущего
+  const isFavorite = currentUser.favoriteByYou.includes(userId);
+
+  // Используем иммутабельные операции для обновления состояния
+  if (isFavorite) {
+    currentUser = {
+      ...currentUser,
+      favoriteByYou: [
+        ...currentUser.favoriteByYou.filter((id) => id !== userId)
+      ]
+    };
+    users = users.map((user) => {
+      if (user.id === userId) {
+        return {
+          ...user,
+          likes: [...user.likes.filter((id) => id !== currentUser.id)]
+        };
+      } else {
+        return user;
+      }
+    });
+    return users;
+  } else {
+    currentUser = {
+      ...currentUser,
+      favoriteByYou: [...currentUser.favoriteByYou, userId]
+    };
+
+    users = users.map((user) => {
+      if (user.id === userId) {
+        return {
+          ...user,
+          likes: [...user.likes, currentUser.id]
+        };
+      } else {
+        return user;
+      }
+    });
+    // Возвращаем обновлённого пользователя
+    return users;
+  }
 }
 
 export function authorizeUser(data: {

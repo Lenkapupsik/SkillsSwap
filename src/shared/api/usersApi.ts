@@ -10,7 +10,8 @@ import {
   sortUsersByCreationDate,
   getCurrentUser,
   getAllUsers,
-  logoutUser
+  logoutUser,
+  toggleFavoriteUser
 } from '../../entities/users/users';
 import { delay } from '../lib/delay';
 
@@ -40,6 +41,16 @@ export const updateUserApi = (user: TUser) => {
       const updatedUser = updateUser(user);
       if (updatedUser) resolve(updatedUser);
       reject('User not updated');
+    });
+  });
+};
+
+export const toggleLikeUserApi = (userId: string) => {
+  return new Promise<TUser[]>((resolve, reject) => {
+    delay(delayTime).then(() => {
+      const users = toggleFavoriteUser(userId);
+      if (users) resolve(users);
+      reject('Error on toggle favorite');
     });
   });
 };

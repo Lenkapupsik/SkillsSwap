@@ -13,8 +13,8 @@ import { SearchResult } from '../pages/SearchResult/SearchResult';
 import { About } from '../pages/About/About';
 import { AuthProposal } from '../features/authProposal/AuthProposal';
 import { SwapProposal } from '../features/swapProposal/SwapProposal';
-import { Profile } from '../widgets/Profile';
 import { UserCabinet } from '../pages/Profile/UserCabinet';
+import { Favorite } from '../pages/Favorite/Favorite';
 
 export const AppRoutes = () => {
   const categories = useSelector(getCategories).categories;
@@ -29,6 +29,14 @@ export const AppRoutes = () => {
         <Route path={routes.home} element={<MainCatalog />} />
         <Route path={routes.about} element={<About />} />
         <Route path={routes.search} element={<SearchResult />} />
+        <Route
+          path={routes.favorites}
+          element={
+            <ProtectedRoute>
+              <Favorite />
+            </ProtectedRoute>
+          }
+        />
         <Route path={routes.currentSkill}>
           <Route index element={<SkillPage />} />
           <Route
@@ -89,14 +97,6 @@ export const AppRoutes = () => {
           />
         </Route>
         
-        <Route
-          path={routes.favorites}
-          element={
-            <ProtectedRoute>
-              <></> // Страница избранных скиллов
-            </ProtectedRoute>
-          }
-        />
         <Route
           path={routes.messages}
           element={

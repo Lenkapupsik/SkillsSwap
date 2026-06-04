@@ -1,15 +1,17 @@
-import { useSelector } from 'react-redux';
 import { HeaderInteface } from '../../widgets/HeaderInteface/HeaderInteface';
-import { getUserData } from '../../features/auth/authSlice';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { routes } from '../../app/routes';
+import type { TUser } from '../../widgets/FiltersPanel';
 
-export const Header = () => {
-  const user = useSelector(getUserData);
+type HeaderProps = {
+  user?: TUser;
+};
+
+export const Header = ({ user }: HeaderProps) => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  let variant: 'default' | 'auth' | 'authPage' = 'default';
+  let variant: 'default' | 'auth' | 'authPage' = user ? 'auth' : 'default';
 
   if (location.pathname === routes.login) {
     variant = 'authPage';

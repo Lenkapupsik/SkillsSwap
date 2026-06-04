@@ -1,5 +1,3 @@
-import styles from './SearchResultInterface.module.css';
-
 import { CardCatalog } from '../../widgets/CardCatalog/CardCatalog';
 import { Button } from '../../shared/ui/Button/Button';
 import { type TUser } from '../../widgets/FiltersPanel';

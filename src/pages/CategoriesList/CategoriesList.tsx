@@ -1,21 +1,17 @@
 import clsx from 'clsx';
-import type { TCategory, TSubcategory } from '../../shared/lib/types';
 import styles from './CategoriesList.module.css';
 import { Modal } from '../../shared/ui/Modal/Modal';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import { getCategories } from '../../features/skill/categoriesSlice';
+import { getSubCategories } from '../../features/skill/subCategoriesSlice';
 
-type CategoriesListProps = {
-  categories: TCategory[];
-  subCategories: TSubcategory[];
-};
-
-export function CategoriesList({
-  categories,
-  subCategories
-}: CategoriesListProps) {
+export function CategoriesList() {
   const [isOpen, setIsOpen] = useState(true);
   const navigate = useNavigate();
+  const categories = useSelector(getCategories).categories;
+  const subcategories = useSelector(getSubCategories).subCategories;
   return (
     <Modal
       onClose={() => {
@@ -31,7 +27,7 @@ export function CategoriesList({
     >
       <section className={styles.categoriesList}>
         {categories.map((category) => {
-          const categorySubCategories = subCategories.filter(
+          const categorySubCategories = subcategories.filter(
             (subCategory) => subCategory.category.id === category.id
           );
 

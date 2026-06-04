@@ -8,6 +8,7 @@ export const routes = {
   creationComplete: 'complete',
   currentSkill: '/skill/:userId',
   swapRequest: 'change',
+  swapRequestAbsolute: '/skill/:userId/change',
   profile: '/profile',
   favorites: '/favorites',
   allSkills: '/skills',

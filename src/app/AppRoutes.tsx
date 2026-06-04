@@ -12,6 +12,7 @@ import { AuthProposal } from '../widgets/AuthProposal/AuthProposal';
 import { SwapProposal } from '../features/swapProposal/SwapProposal';
 import { UserCabinet } from '../pages/Profile/UserCabinet';
 import { Favorite } from '../pages/Favorite/Favorite';
+import UserCreation from '../pages/UserCreation/UserCreation';
 
 export const AppRoutes = () => {
   const navigate = useNavigate();
@@ -53,16 +54,16 @@ export const AppRoutes = () => {
             }
           />
         </Route>
-        {/* <Route path={routes.create}>
+        <Route path={routes.create}>
           <Route
             index
             element={
               <ProtectedRoute onlyUnAuth>
-                <></> // Страница создания скилла
+                <UserCreation />
               </ProtectedRoute>
             }
           />
-          <Route
+          {/* <Route
             path={routes.skillPreview}
             element={
               <ProtectedRoute>
@@ -71,8 +72,8 @@ export const AppRoutes = () => {
                 </Modal>
               </ProtectedRoute>
             }
-          />
-          <Route
+          /> */}
+          {/* <Route
             path={routes.creationComplete}
             element={
               <ProtectedRoute>
@@ -81,10 +82,10 @@ export const AppRoutes = () => {
                 </Modal>
               </ProtectedRoute>
             }
-          />
+          /> */}
         </Route>
         
-        <Route
+        {/* <Route
           path={routes.messages}
           element={
             <ProtectedRoute>

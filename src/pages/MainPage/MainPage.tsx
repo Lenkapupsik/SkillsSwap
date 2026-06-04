@@ -8,7 +8,7 @@ import {
   getUsers
 } from '../../features/user/userSlice';
 import { getTowns } from '../../features/user/townSlice';
-import { getCategories } from '../../features/skill/categoriesSlice';
+import { getAllCategoriesSelector } from '../../features/skill/categoriesSlice';
 import { getSubCategories } from '../../features/skill/subCategoriesSlice';
 import { useEffect, useMemo } from 'react';
 import type { AppDispatch } from '../../app/store';
@@ -20,7 +20,7 @@ export const MainPage = () => {
   const dispatch = useDispatch<AppDispatch>();
 
   const towns = useSelector(getTowns).towns;
-  const categories = useSelector(getCategories).categories;
+  const categories = useSelector(getAllCategoriesSelector);
   const subcategories = useSelector(getSubCategories).subCategories;
   const users = useSelector(getUsers);
   const isFilteredLoading = useSelector(getIsFilteredLoading);
@@ -39,7 +39,7 @@ export const MainPage = () => {
     toggleCategory,
     toggleSubcategory,
     resetFilters
-  } = useFilters(users.users);
+  } = useFilters(users);
 
   useEffect(() => {
     dispatch(
@@ -80,8 +80,7 @@ export const MainPage = () => {
         />
       </div>
       <div className={styles.catalog}>
-        {filteredUsers.length > 0 &&
-        filteredUsers.length != users.users.length ? (
+        {filteredUsers.length > 0 && filteredUsers.length != users.length ? (
           isFilteredLoading ? (
             <Preloader />
           ) : (

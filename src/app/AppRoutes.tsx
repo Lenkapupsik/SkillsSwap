@@ -1,21 +1,19 @@
 import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import routes from './routes';
-import { ProtectedRoute } from '../widgets/ProtectedRoute/ProtectedRpute';
+import { ProtectedRoute } from '../widgets/ProtectedRoute/ProtectedRoute';
 import { ErrorMessage } from '../widgets/ErrorMessage/ErrorMessage';
 import { SignIn } from '../features/auth/SingIn';
 import { SkillPage } from '../pages/Skill';
 import { CategoriesList } from '../pages/CategoriesList/CategoriesList';
-import { useSelector } from 'react-redux';
-import { getCategories } from '../features/skill/categoriesSlice';
-import { getSubCategories } from '../features/skill/subCategoriesSlice';
 import { About } from '../pages/About/About';
-import { AuthProposal } from '../features/authProposal/AuthProposal';
+import { AuthProposal } from '../widgets/AuthProposal/AuthProposal';
 import { SwapProposal } from '../features/swapProposal/SwapProposal';
 import { MainPage } from '../pages/MainPage/MainPage';
+import { UserCabinet } from '../pages/Profile/UserCabinet';
+import { Favorite } from '../pages/Favorite/Favorite';
+import UserCreation from '../pages/UserCreation/UserCreation';
 
 export const AppRoutes = () => {
-  const categories = useSelector(getCategories).categories;
-  const subcategories = useSelector(getSubCategories).subCategories;
   const navigate = useNavigate();
   const location = useLocation();
   const backgroundLocation = location.state?.background;
@@ -25,16 +23,24 @@ export const AppRoutes = () => {
       <Routes location={backgroundLocation || location}>
         <Route path={routes.home} element={<MainPage />} />
         <Route path={routes.about} element={<About />} />
+        <Route
+          path={routes.loginRequest}
+          element={
+            <ProtectedRoute onlyUnAuth>
+              <AuthProposal />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path={routes.favorites}
+          element={
+            <ProtectedRoute>
+              <Favorite />
+            </ProtectedRoute>
+          }
+        />
         <Route path={routes.currentSkill}>
           <Route index element={<SkillPage />} />
-          <Route
-            path={routes.swapRequest}
-            element={
-              <ProtectedRoute>
-                <SwapProposal />
-              </ProtectedRoute>
-            }
-          />
         </Route>
         <Route path={routes.login}>
           <Route
@@ -45,25 +51,17 @@ export const AppRoutes = () => {
               </ProtectedRoute>
             }
           />
-          <Route
-            path={routes.loginRequest}
-            element={
-              <ProtectedRoute onlyUnAuth>
-                <AuthProposal />
-              </ProtectedRoute>
-            }
-          />
         </Route>
-        {/* <Route path={routes.create}>
+        <Route path={routes.create}>
           <Route
             index
             element={
               <ProtectedRoute onlyUnAuth>
-                <></> // Страница создания скилла
+                <UserCreation />
               </ProtectedRoute>
             }
           />
-          <Route
+          {/* <Route
             path={routes.skillPreview}
             element={
               <ProtectedRoute>
@@ -72,8 +70,8 @@ export const AppRoutes = () => {
                 </Modal>
               </ProtectedRoute>
             }
-          />
-          <Route
+          /> */}
+          {/* <Route
             path={routes.creationComplete}
             element={
               <ProtectedRoute>
@@ -82,25 +80,10 @@ export const AppRoutes = () => {
                 </Modal>
               </ProtectedRoute>
             }
-          />
+          /> */}
         </Route>
-        <Route
-          path={routes.profile}
-          element={
-            <ProtectedRoute>
-              <></> // Страница профиля
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path={routes.favorites}
-          element={
-            <ProtectedRoute>
-              <></> // Страница избранных скиллов
-            </ProtectedRoute>
-          }
-        />
-        <Route
+
+        {/* <Route
           path={routes.messages}
           element={
             <ProtectedRoute>
@@ -110,6 +93,14 @@ export const AppRoutes = () => {
             </ProtectedRoute>
           }
         /> */}
+        <Route
+          path={routes.profile}
+          element={
+            <ProtectedRoute>
+              <UserCabinet />
+            </ProtectedRoute>
+          }
+        />
         <Route
           path='*'
           element={
@@ -122,32 +113,19 @@ export const AppRoutes = () => {
             />
           }
         />
-        // Страница 404
-        <Route
-          path='*'
-          element={
-            <ErrorMessage
-              code={500}
-              onReport={() => {}}
-              onHome={() => {
-                navigate(routes.home);
-              }}
-            />
-          }
-        />
-        // Страница 500
       </Routes>
       {backgroundLocation && (
         <Routes>
           <Route path={routes.currentSkill} element={<SkillPage />} />
 
+          <Route path={routes.allSkills} element={<CategoriesList />} />
+
           <Route
-            path={routes.allSkills}
+            path={routes.swapRequestAbsolute}
             element={
-              <CategoriesList
-                categories={categories}
-                subCategories={subcategories}
-              />
+              <ProtectedRoute>
+                <SwapProposal />
+              </ProtectedRoute>
             }
           />
         </Routes>

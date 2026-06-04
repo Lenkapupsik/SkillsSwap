@@ -5,6 +5,10 @@ import { UserCard } from '../../shared/ui/UserCard';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import { Button } from '../../shared/ui/Button/Button';
 import clsx from 'clsx';
+import { useDispatch, useSelector } from 'react-redux';
+import { getCurrentUser } from '../../entities/users/users';
+import type { AppDispatch } from '../../app/store';
+import { toggleFavorite } from '../../features/user/userSlice';
 
 const NavigationIcon = () => (
   <svg
@@ -35,7 +39,6 @@ interface CardCatalogProps {
   isInfinite?: boolean; // 4. наличие бесконечного скролла (по умолчанию)
   users: TUser[]; // 5. массив карточек
   onDetails?: (userId: string) => void;
-  onFavorite?: (userId: string) => void;
   initialItemCount?: number;
   className?: string;
 }
@@ -47,7 +50,6 @@ export const CardCatalog: React.FC<CardCatalogProps> = ({
   isInfinite = true,
   users: users = [],
   onDetails,
-  onFavorite,
   initialItemCount: initialItemCount = 3,
   className
 }) => {
@@ -55,6 +57,14 @@ export const CardCatalog: React.FC<CardCatalogProps> = ({
   const [hasMore, setHasMore] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(initialItemCount);
   const containerRef = useRef<HTMLDivElement>(null);
+  const currentUser = useSelector(getCurrentUser);
+  const dispatch = useDispatch<AppDispatch>();
+
+  const handleFavorite = (id: string) => {
+    if (currentUser) {
+      dispatch(toggleFavorite(id));
+    }
+  };
 
   const loadMore = () => {
     setItems((prev) => [
@@ -83,10 +93,12 @@ export const CardCatalog: React.FC<CardCatalogProps> = ({
   return (
     <section className={clsx(styles.catalog_section, className)}>
       {/* Шапка каталога: заголовок и кнопка "Смотреть все"*/}
-      <div className={styles.catalog_header}>
-        {title && <h2 className={styles.catalog_title}>{title}</h2>}
-        {children && <div className={styles.action_button}>{children}</div>}
-      </div>
+      {title ? (
+        <div className={styles.catalog_header}>
+          {title && <h2 className={styles.catalog_title}>{title}</h2>}
+          {children && <div className={styles.action_button}>{children}</div>}
+        </div>
+      ) : null}
 
       {/* Сетка */}
 
@@ -102,8 +114,12 @@ export const CardCatalog: React.FC<CardCatalogProps> = ({
               <UserCard
                 key={user.id}
                 user={user}
-                isFavorite
-                onFavorite={onFavorite}
+                isFavorite={
+                  currentUser
+                    ? currentUser.favoriteByYou.includes(user.id)
+                    : false
+                }
+                onFavorite={handleFavorite}
                 onDetails={onDetails}
                 variant='compact'
               />
@@ -118,8 +134,12 @@ export const CardCatalog: React.FC<CardCatalogProps> = ({
             <UserCard
               key={user.id}
               user={user}
-              isFavorite
-              onFavorite={onFavorite}
+              isFavorite={
+                currentUser
+                  ? currentUser.favoriteByYou.includes(user.id)
+                  : false
+              }
+              onFavorite={handleFavorite}
               onDetails={onDetails}
               variant='compact'
             />
@@ -133,8 +153,12 @@ export const CardCatalog: React.FC<CardCatalogProps> = ({
             <UserCard
               key={user.id}
               user={user}
-              isFavorite
-              onFavorite={onFavorite}
+              isFavorite={
+                currentUser
+                  ? currentUser.favoriteByYou.includes(user.id)
+                  : false
+              }
+              onFavorite={handleFavorite}
               onDetails={onDetails}
               variant='compact'
             />
@@ -168,8 +192,12 @@ export const CardCatalog: React.FC<CardCatalogProps> = ({
                   <UserCard
                     key={user.id}
                     user={user}
-                    isFavorite
-                    onFavorite={onFavorite}
+                    isFavorite={
+                      currentUser
+                        ? currentUser.favoriteByYou.includes(user.id)
+                        : false
+                    }
+                    onFavorite={handleFavorite}
                     onDetails={onDetails}
                     variant='compact'
                   />

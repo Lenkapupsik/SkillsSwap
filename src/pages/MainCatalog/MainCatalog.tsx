@@ -1,37 +1,34 @@
 import {
   getSortedByCreatedAt,
+  getSortedByCreatedAtStatus,
   getSortedByLike,
-  getUsers
+  getSortedByLikeStatus,
+  getUsersStatus,
+  selectAllUsers
 } from '../../features/user/userSlice';
 import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '../../shared/ui/Button/Button';
 import { Preloader } from '../../shared/ui/Preloader/Preloader';
 import { CardCatalog } from '../../widgets/CardCatalog/CardCatalog';
 
 import styles from './MainCatalog.module.css';
-import { useNavigate } from 'react-router-dom';
-import { SearchResult } from '../SearchResult/SearchResult';
 
 export const MainCatalog = () => {
   const like = useSelector(getSortedByLike);
+  const likeStatus = useSelector(getSortedByLikeStatus);
   const createdAt = useSelector(getSortedByCreatedAt);
-  const users = useSelector(getUsers);
+  const createdAtStatus = useSelector(getSortedByCreatedAtStatus);
+  const users = useSelector(selectAllUsers);
+  const usersStatus = useSelector(getUsersStatus);
   const navigate = useNavigate();
-
-  const onByDateClick = () => {
-    return (<SearchResult sort='date' />);
-  };
-
-  const onByLikeClick = () => {
-    return (<SearchResult sort='like' />);
-  };
 
   return (
     <section className={styles.container}>
-      <div>
-        {users.isSortedByRatingLoading ? (
-          <Preloader />
-        ) : (
+      {likeStatus || createdAtStatus || usersStatus ? (
+        <Preloader />
+      ) : (
+        <div>
           <CardCatalog
             title='Популярное'
             direction='horizontal'
@@ -39,15 +36,11 @@ export const MainCatalog = () => {
             isInfinite={false}
             onDetails={(id) => navigate(`/skill/${id}`)}
           >
-            <Button type='button' variant='tertiary' onClick={onByLikeClick}>
+            <Button type='button' variant='tertiary'>
               Смотреть все
             </Button>
           </CardCatalog>
-        )}
 
-        {users.isSortedByCreatedAtLoading ? (
-          <Preloader />
-        ) : (
           <CardCatalog
             title='Новое'
             direction='horizontal'
@@ -55,24 +48,20 @@ export const MainCatalog = () => {
             isInfinite={false}
             onDetails={(id) => navigate(`/skill/${id}`)}
           >
-            <Button type='button' variant='tertiary' onClick={onByDateClick}>
+            <Button type='button' variant='tertiary'>
               Смотреть все
             </Button>
           </CardCatalog>
-        )}
 
-        {users.isAllUsersLoading ? (
-          <Preloader />
-        ) : (
           <CardCatalog
             title='Рекомендуем'
             direction='vertical'
-            users={users.users}
+            users={users}
             isInfinite={true}
-            onDetails={(id) => <SearchResult sort='like' />}
+            onDetails={(id) => navigate(`/skill/${id}`)}
           />
-        )}
-      </div>
+        </div>
+      )}
     </section>
   );
 };

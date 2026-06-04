@@ -12,12 +12,16 @@ import {
   fetchUsers,
   fetchUsersSortedByCreatedAt,
   fetchUsersSortedByLike,
-  getUsers
+  getUsersError,
+  getUsersStatus
 } from '../features/user/userSlice';
 import { Preloader } from '../shared/ui/Preloader/Preloader';
+import { getCurrentUser } from '../features/auth/authSlice';
 
 const App = () => {
-  const users = useSelector(getUsers);
+  const usersStatus = useSelector(getUsersStatus);
+  const user = useSelector(getCurrentUser);
+  const userError = useSelector(getUsersError);
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
@@ -31,14 +35,8 @@ const App = () => {
 
   return (
     <div className='main'>
-      <Header />
-      {users.isAllUsersLoading ? (
-        <Preloader />
-      ) : users.error ? (
-        users.error
-      ) : (
-        <AppRoutes />
-      )}
+      <Header user={user} />
+      {usersStatus ? <Preloader /> : userError ? userError : <AppRoutes />}
       <Footer />
     </div>
   );

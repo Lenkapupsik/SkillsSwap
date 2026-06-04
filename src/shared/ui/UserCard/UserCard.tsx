@@ -7,6 +7,8 @@ import { Toggle } from '../Toggle/Toggle';
 import type { TUser } from '../../lib/types';
 import { calculateAge, getAgeSuffix } from '../../lib/utils/age';
 import styles from './UserCard.module.css';
+import { useSelector } from 'react-redux';
+import { getCurrentUser } from '../../../entities/users/users';
 
 export interface UserCardProps {
   /** Пользователь */
@@ -27,7 +29,11 @@ export interface UserCardProps {
 
 // Хелперы
 
-function getVisibleSkills<T>(skills: T[], max: number | null | undefined, isExpanded: boolean): T[] {
+function getVisibleSkills<T>(
+  skills: T[],
+  max: number | null | undefined,
+  isExpanded: boolean
+): T[] {
   const showAll = max === 0 || max === null || max === undefined;
   if (showAll || isExpanded) return skills;
   return skills.slice(0, max);
@@ -47,18 +53,26 @@ export function UserCard({
   onDetails,
   className = '',
   variant = 'compact',
-  maxVisibleTags = 2,
+  maxVisibleTags = 2
 }: UserCardProps) {
   const [expandedLearnSkills, setExpandedLearnSkills] = useState(false);
- const age = useMemo(() => calculateAge(user.birthdate), [user.birthdate]);
+  const age = useMemo(() => calculateAge(user.birthdate), [user.birthdate]);
   const isDetailed = variant === 'detailed';
+  const currentUser = useSelector(getCurrentUser);
+  const [favorite, setFavorite] = useState<boolean>(isFavorite || false);
 
-  const credentials = [user.town?.name, age !== null ? `${age} ${getAgeSuffix(age)}` : null]
+  const credentials = [
+    user.town?.name,
+    age !== null ? `${age} ${getAgeSuffix(age)}` : null
+  ]
     .filter(Boolean)
     .join(', ');
 
   const handleFavorite = () => {
-    if (user.id && onFavorite) onFavorite(user.id);
+    if (currentUser) {
+      setFavorite(!favorite);
+      if (user.id && onFavorite) onFavorite(user.id);
+    }
   };
 
   const handleDetails = () => {
@@ -66,16 +80,22 @@ export function UserCard({
   };
 
   const learnSkills = user.subcategories || [];
-  const visibleLearnSkills = getVisibleSkills(learnSkills, maxVisibleTags, expandedLearnSkills);
+  const visibleLearnSkills = getVisibleSkills(
+    learnSkills,
+    maxVisibleTags,
+    expandedLearnSkills
+  );
   const hiddenLearnCount = getHiddenCount(learnSkills.length, maxVisibleTags);
 
   return (
-    <article className={clsx(styles.card, isDetailed && styles.detailed, className)}>
+    <article
+      className={clsx(styles.card, isDetailed && styles.detailed, className)}
+    >
       {/* Header */}
       <div className={styles.header}>
         <Avatar
           src={user.avatar}
-          size="large"
+          size='large'
           alt={user.name || ''}
           initials={user.name?.charAt(0) || '?'}
         />
@@ -85,10 +105,10 @@ export function UserCard({
         </div>
         {!isDetailed && onFavorite && (
           <Toggle
-            variant="icon"
-            isToggled={isFavorite}
+            variant='icon'
+            isToggled={favorite}
             onClick={handleFavorite}
-            label="Избранное"
+            label='Избранное'
             className={styles.favorite}
           />
         )}
@@ -116,7 +136,12 @@ export function UserCard({
         {learnSkills.length > 0 && (
           <div className={styles.skillRow}>
             <span className={styles.skillLabel}>Хочет научиться:</span>
-            <div className={clsx(styles.tags, expandedLearnSkills && styles.tagsExpanded)}>
+            <div
+              className={clsx(
+                styles.tags,
+                expandedLearnSkills && styles.tagsExpanded
+              )}
+            >
               {visibleLearnSkills.map((skill) => (
                 <Tag
                   key={skill.id}
@@ -126,7 +151,7 @@ export function UserCard({
               ))}
               {hiddenLearnCount > 0 && !expandedLearnSkills && (
                 <button
-                  type="button"
+                  type='button'
                   className={styles.expandTagsBtn}
                   onClick={() => setExpandedLearnSkills(true)}
                 >
@@ -140,7 +165,11 @@ export function UserCard({
 
       {/* Details button */}
       {!isDetailed && (
-        <Button variant="primary" className={styles.detailsButton} onClick={handleDetails}>
+        <Button
+          variant='primary'
+          className={styles.detailsButton}
+          onClick={handleDetails}
+        >
           Подробнее
         </Button>
       )}

@@ -27,7 +27,7 @@ export const SearchResultInterface = ({
   };
 
   useEffect(() => {
-    setCatalogKey(prev => prev + 1);
+    setCatalogKey((prev) => prev + 1);
   }, [users]);
 
   return (

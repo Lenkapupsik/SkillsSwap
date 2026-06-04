@@ -35,6 +35,10 @@ a:hover {
   text-decoration: none;
 }
 
+a.active {
+  background-color: var(--hover-color, #deebc5);
+}
+
 /* Common */
 
 aside,

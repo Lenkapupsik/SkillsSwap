@@ -2,7 +2,7 @@ import { useSelector } from 'react-redux';
 import { Navigate, useLocation } from 'react-router-dom';
 import { Preloader } from '../../shared/ui/Preloader/Preloader';
 import { routes } from '../../app/routes';
-import { getAuthStatus, getUserData } from '../../features/auth/authSlice';
+import { getAuthStatus, getCurrentUser } from '../../features/auth/authSlice';
 
 type ProtectedRouteProps = {
   onlyUnAuth?: boolean;
@@ -14,7 +14,7 @@ export const ProtectedRoute = ({
   onlyUnAuth
 }: ProtectedRouteProps) => {
   const { authRequest } = useSelector(getAuthStatus);
-  const user = useSelector(getUserData);
+  const user = useSelector(getCurrentUser);
   const location = useLocation();
 
   if (authRequest) {
@@ -22,11 +22,13 @@ export const ProtectedRoute = ({
   }
 
   if (!user && !onlyUnAuth) {
-    return <Navigate replace to={routes.login} state={{ from: location }} />;
+    return (
+      <Navigate to={'/authrequest'} state={{from: location.state?.from}}/>
+    );
   }
 
   if (onlyUnAuth && user) {
-    const from = location.state?.from || { pathname: '/' };
+    const from = location.state?.from || { pathname: routes.home };
     return <Navigate replace to={from} />;
   }
 

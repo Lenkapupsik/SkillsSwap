@@ -1,10 +1,10 @@
-import mockUsers from '../../../public/db/users.json';
+import mockUsersUrl from '/db/users.json?url';
 import { getSubcategoryById } from '../subCategories/subCategories';
 import { getSkillById } from '../skills/skills';
 import { getTownById } from '../towns/towns';
-import type { FiltersState, TNewUser, TUser } from '../../shared/lib/types';
+import type { FiltersState, TNewUser, TUserDto } from '../../shared/lib/types';
 import { v4 as uuidv4 } from 'uuid';
-import { parse } from 'date-fns';
+import { format } from 'date-fns';
 
 export type TCategoryFilter = 'all' | 'teach' | 'learn';
 export type TGenderFilter = 'all' | 'male' | 'female';
@@ -26,18 +26,20 @@ type TMockUser = {
   password: string;
 };
 
-const users: TUser[] = mockUsers.map((user: TMockUser) => {
+const mockUsers = await fetch(mockUsersUrl).then((res) => res.json());
+
+let users: TUserDto[] = mockUsers.map((user: TMockUser) => {
   return {
     id: user.id,
     name: user.name,
     gender: user.gender,
-    birthdate: parse(user.birthdate, 'dd.MM.yyyy', new Date()),
+    birthdate: user.birthdate,
     town: getTownById(user.townId),
     skill: getSkillById(user.skillId),
     subcategories: user.subcategoriesId.map((subId) =>
       getSubcategoryById(subId)
     ),
-    createdAt: parse(user.createdAt, 'dd.MM.yyyy', new Date()),
+    createdAt: user.createdAt,
     avatar: user.avatar,
     favoriteByYou: user.favoriteByYou,
     likes: user.likes,
@@ -47,18 +49,19 @@ const users: TUser[] = mockUsers.map((user: TMockUser) => {
   };
 });
 
-let currentUser: TUser = null;
+let currentUser: TUserDto = null;
 
 export default users;
 
-export function registerUser(user: TNewUser): TUser {
+export function registerUser(user: TNewUser): TUserDto {
   if (getUserByEmail(user.email)) {
     throw new Error('Email is already used');
   }
   const newUser = {
     ...user,
     id: uuidv4(),
-    createdAt: new Date(),
+    birthdate: format(user.birthdate, 'dd.mm.yyyy'),
+    createdAt: format(new Date(), 'dd.mm.yyyy'),
     favoriteByYou: [],
     likes: []
   };
@@ -66,30 +69,89 @@ export function registerUser(user: TNewUser): TUser {
   return newUser;
 }
 
-export function updateUser(user: TUser): TUser {
+export function updateUser(user: TUserDto): TUserDto {
   const potentialUser = getUserByEmail(user.email);
-  if (potentialUser && potentialUser.email != user.email) {
+  if (potentialUser && potentialUser.id !== user.id) {
     throw new Error('Email is already used');
   }
 
   const updatedUser = getUserById(user.id);
   if (updatedUser) {
-    updatedUser.name = user.name;
-    updatedUser.gender = user.gender;
-    updatedUser.birthdate = user.birthdate;
-    updatedUser.town = user.town;
-    updatedUser.avatar = user.avatar;
-    updatedUser.description = user.description;
-    updatedUser.email = user.email;
+    const newUpdatedUser = {
+      ...updatedUser,
+      name: user.name,
+      gender: user.gender,
+      birthdate: format(user.birthdate, 'dd.mm.yyyy'),
+      town: user.town,
+      avatar: user.avatar,
+      description: user.description,
+      email: user.email
+    };
+
+    users = [
+      ...users.map((item) => (item.id === user.id ? newUpdatedUser : item))
+    ];
+
+    currentUser = newUpdatedUser;
+    return newUpdatedUser;
   }
-  currentUser = user;
-  return user;
+
+  currentUser = updatedUser;
+  return updatedUser;
+}
+
+export function toggleFavoriteUser(userId: string): TUserDto[] | null {
+  // Получаем текущего пользователя и целевого пользователя
+  const user = getUserById(userId);
+  if (!currentUser || !user) return null;
+
+  // Проверяем, есть ли пользователь в избранных у текущего
+  const isFavorite = currentUser.favoriteByYou.includes(userId);
+
+  // Используем иммутабельные операции для обновления состояния
+  if (isFavorite) {
+    currentUser = {
+      ...currentUser,
+      favoriteByYou: [
+        ...currentUser.favoriteByYou.filter((id) => id !== userId)
+      ]
+    };
+    users = users.map((user) => {
+      if (user.id === userId) {
+        return {
+          ...user,
+          likes: [...user.likes.filter((id) => id !== currentUser.id)]
+        };
+      } else {
+        return user;
+      }
+    });
+    return users;
+  } else {
+    currentUser = {
+      ...currentUser,
+      favoriteByYou: [...currentUser.favoriteByYou, userId]
+    };
+
+    users = users.map((user) => {
+      if (user.id === userId) {
+        return {
+          ...user,
+          likes: [...user.likes, currentUser.id]
+        };
+      } else {
+        return user;
+      }
+    });
+    // Возвращаем обновлённого пользователя
+    return users;
+  }
 }
 
 export function authorizeUser(data: {
   email: string;
   password: string;
-}): TUser | null {
+}): TUserDto | null {
   const user = getUserByEmail(data.email);
   if (user && user.password === data.password) {
     currentUser = user;
@@ -99,7 +161,7 @@ export function authorizeUser(data: {
   }
 }
 
-export function getCurrentUser(): TUser | null {
+export function getCurrentUser(): TUserDto | null {
   return currentUser;
 }
 
@@ -107,15 +169,17 @@ export function logoutUser(): void {
   currentUser = null;
 }
 
-export function getAllUsers(): TUser[] {
+export function getAllUsers(): TUserDto[] {
   return excludeCurrentUser(users);
 }
 
-export function getUserById(id: string): TUser | undefined {
+export function getUserById(id: string): TUserDto | undefined {
   return users.find((user) => user.id === id);
 }
 
-export function sortUsersByCreationDate(externalUsers?: TUser[]): TUser[] {
+export function sortUsersByCreationDate(
+  externalUsers?: TUserDto[]
+): TUserDto[] {
   let data = externalUsers ? externalUsers : users;
   data = excludeCurrentUser(data);
   return [...data].sort((a, b) => {
@@ -124,7 +188,7 @@ export function sortUsersByCreationDate(externalUsers?: TUser[]): TUser[] {
   });
 }
 
-export function sortUsersByLikes(externalUsers?: TUser[]): TUser[] {
+export function sortUsersByLikes(externalUsers?: TUserDto[]): TUserDto[] {
   let data = externalUsers ? externalUsers : users;
   data = excludeCurrentUser(data);
   return [...data].sort((a, b) => {
@@ -136,17 +200,21 @@ export function sortUsersByLikes(externalUsers?: TUser[]): TUser[] {
   });
 }
 
-export function filterUsersByTown(users: TUser[], townId: string[]): TUser[] {
-  
-  if (!townId || townId.length === 0) {
+export function filterUsersByTown(
+  users: TUserDto[],
+  townId: string[]
+): TUserDto[] {
+  if (townId.length === 0) {
     return users;
   }
 
-  
   return users.filter((user) => townId.includes(user.town.id));
 }
 
-export function filterUsersByGender(users: TUser[], gender: string): TUser[] {
+export function filterUsersByGender(
+  users: TUserDto[],
+  gender: string
+): TUserDto[] {
   if (gender === 'all') {
     return users;
   }
@@ -161,13 +229,13 @@ export function filterUsersByGender(users: TUser[], gender: string): TUser[] {
 }
 
 export function filterUsersByCategoryType(
-  users: TUser[],
+  users: TUserDto[],
   categorySearch: TCategoryFilter,
   categoryId: string[],
   subCategoryId: string[]
-): TUser[] {
+): TUserDto[] {
   // начинаем с полного множества пользователей
-  let result = new Set<TUser>();
+  let result = new Set<TUserDto>();
 
   if (categoryId.length === 0 && subCategoryId.length === 0) {
     result = new Set(users);
@@ -253,8 +321,8 @@ export function filterUsers({
   skillType,
   categoryIds,
   subcategoryIds
-}: FiltersState): TUser[] {
-  let result: TUser[] = users;
+}: FiltersState): TUserDto[] {
+  let result: TUserDto[] = users;
   if (gender) {
     result = filterUsersByGender(result, gender);
   }
@@ -275,11 +343,11 @@ export function filterUsers({
   return result;
 }
 
-function getUserByEmail(email: string): TUser | null {
+function getUserByEmail(email: string): TUserDto | null {
   return users.find((userSearch) => email === userSearch.email);
 }
 
-function excludeCurrentUser(data: TUser[]): TUser[] {
+function excludeCurrentUser(data: TUserDto[]): TUserDto[] {
   if (currentUser) {
     return data.filter((user) => {
       if (user.email !== currentUser.email) {

@@ -202,7 +202,7 @@ export function UserCreationForm({
           options={categoryOptions}
           value={selectedCategoryIds}
           onChange={handleCategoriesChange}
-          isMulti
+          isMulti={true}
           errorMessage={categoriesError}
         />
 
@@ -212,7 +212,7 @@ export function UserCreationForm({
           options={subcategoryOptions}
           value={selectedSubcategoryIds}
           onChange={handleSubcategoriesChange}
-          isMulti
+          isMulti={true}
           errorMessage={subcategoriesError}
         />
       </div>

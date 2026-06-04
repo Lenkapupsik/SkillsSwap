@@ -1,4 +1,4 @@
-import type { TNewUser, TUser } from '../../shared/lib/types';
+import type { TNewUser, TUser, TUserDto } from '../../shared/lib/types';
 import {
   registerUser,
   filterUsers,
@@ -14,6 +14,7 @@ import {
   toggleFavoriteUser
 } from '../../entities/users/users';
 import { delay } from '../lib/delay';
+import { userMapperToDto } from '../lib/utils/UserMapper';
 
 const delayTime = 3000;
 
@@ -26,7 +27,7 @@ type filterOptions = {
 };
 
 export const registerUserApi = (user: TNewUser) => {
-  return new Promise<TUser>((resolve, reject) => {
+  return new Promise<TUserDto>((resolve, reject) => {
     delay(delayTime).then(() => {
       const newUserId = registerUser(user);
       if (newUserId) resolve(newUserId);
@@ -36,9 +37,10 @@ export const registerUserApi = (user: TNewUser) => {
 };
 
 export const updateUserApi = (user: TUser) => {
-  return new Promise<TUser>((resolve, reject) => {
+  const newUser = userMapperToDto(user);
+  return new Promise<TUserDto>((resolve, reject) => {
     delay(delayTime).then(() => {
-      const updatedUser = updateUser(user);
+      const updatedUser = updateUser(newUser);
       if (updatedUser) resolve(updatedUser);
       reject('User not updated');
     });
@@ -46,7 +48,7 @@ export const updateUserApi = (user: TUser) => {
 };
 
 export const toggleLikeUserApi = (userId: string) => {
-  return new Promise<TUser[]>((resolve, reject) => {
+  return new Promise<TUserDto[]>((resolve, reject) => {
     delay(delayTime).then(() => {
       const users = toggleFavoriteUser(userId);
       if (users) resolve(users);
@@ -56,7 +58,7 @@ export const toggleLikeUserApi = (userId: string) => {
 };
 
 export const authorizeUserApi = (data: { email: string; password: string }) => {
-  return new Promise<TUser>((resolve, reject) => {
+  return new Promise<TUserDto>((resolve, reject) => {
     delay(delayTime).then(() => {
       const user = authorizeUser(data);
       if (user) resolve(user);
@@ -66,7 +68,7 @@ export const authorizeUserApi = (data: { email: string; password: string }) => {
 };
 
 export const getUserApi = () => {
-  return new Promise<TUser>((resolve, reject) => {
+  return new Promise<TUserDto>((resolve, reject) => {
     delay(delayTime).then(() => {
       const user = getCurrentUser();
       if (user) resolve(user);
@@ -85,7 +87,7 @@ export const logoutUserApi = () => {
 };
 
 export const getUsersApi = () => {
-  return new Promise<TUser[]>((resolve, reject) => {
+  return new Promise<TUserDto[]>((resolve, reject) => {
     delay(delayTime).then(() => {
       const users = getAllUsers();
       if (users) resolve(users);
@@ -95,7 +97,7 @@ export const getUsersApi = () => {
 };
 
 export const getUsersSortedByLike = () => {
-  return new Promise<TUser[]>((resolve, reject) => {
+  return new Promise<TUserDto[]>((resolve, reject) => {
     delay(delayTime).then(() => {
       const sortedUsersByLike = sortUsersByLikes();
       if (sortedUsersByLike) resolve(sortedUsersByLike);
@@ -105,7 +107,7 @@ export const getUsersSortedByLike = () => {
 };
 
 export const getUsersSortedByCreatedAt = () => {
-  return new Promise<TUser[]>((resolve, reject) => {
+  return new Promise<TUserDto[]>((resolve, reject) => {
     delay(delayTime).then(() => {
       const sortedUsers = sortUsersByCreationDate();
       if (sortedUsers) resolve(sortedUsers);
@@ -115,7 +117,7 @@ export const getUsersSortedByCreatedAt = () => {
 };
 
 export const filterUsersApi = (options: filterOptions) => {
-  return new Promise<TUser[]>((resolve, reject) => {
+  return new Promise<TUserDto[]>((resolve, reject) => {
     delay(delayTime).then(() => {
       const users = filterUsers(options);
       if (users) resolve(users);

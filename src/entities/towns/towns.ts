@@ -1,4 +1,4 @@
-import mockTowns from '../../../public/db/towns.json';
+import mockTownsUrl from '/db/towns.json?url';
 import type { TTown } from '../../shared/lib/types';
 
 type TMockTown = {
@@ -9,6 +9,8 @@ type TMockTown = {
 type TownsMap = {
   [key: string]: TTown;
 };
+
+const mockTowns = await fetch(mockTownsUrl).then((res) => res.json());
 
 const towns: TownsMap = (mockTowns as TMockTown[]).reduce((acc, town) => {
   acc[town.id] = {

@@ -1,4 +1,4 @@
-import mockSubcategories from '../../../public/db/subcategories.json';
+import mockSubcategoriesUrl from '/db/subcategories.json?url';
 import type { TSubcategory } from '../../shared/lib/types';
 import categories from '../categories/category';
 
@@ -11,6 +11,10 @@ type TMockSubcategory = {
 type SubcategoryMap = {
   [key: string]: TSubcategory;
 };
+
+const mockSubcategories = await fetch(mockSubcategoriesUrl).then((res) =>
+  res.json()
+);
 
 const subcategories: SubcategoryMap = (
   mockSubcategories as TMockSubcategory[]

@@ -4,13 +4,13 @@ import { Modal } from '../../shared/ui/Modal/Modal';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { getCategories } from '../../features/skill/categoriesSlice';
+import { getAllCategoriesSelector } from '../../features/skill/categoriesSlice';
 import { getSubCategories } from '../../features/skill/subCategoriesSlice';
 
 export function CategoriesList() {
   const [isOpen, setIsOpen] = useState(true);
   const navigate = useNavigate();
-  const categories = useSelector(getCategories).categories;
+  const categories = useSelector(getAllCategoriesSelector);
   const subcategories = useSelector(getSubCategories).subCategories;
   return (
     <Modal

@@ -10,10 +10,10 @@ import { getUsers } from '../../features/user/userSlice';
 export const SkillPage = () => {
   const navigate = useNavigate();
   const params = useParams<{ userId: string }>();
-  const author = useSelector(getUsers).users.find(
+  const author = useSelector(getUsers).find(
     (user) => user.id === params.userId
   );
-  const similarUsers = useSelector(getUsers).users;
+  const similarUsers = useSelector(getUsers);
 
   return (
     <div className={styles.page}>

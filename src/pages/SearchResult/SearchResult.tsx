@@ -29,16 +29,12 @@ export const SearchResult = ({ sort }: SearchResultProps) => {
     );
   }
 
-  return (
+  return isFilteredLoading ? (
+    <Preloader />
+  ) : (
     <div className={styles.result_container}>
-      {isFilteredLoading ? (
-        <Preloader />
-      ) : (
-        <>
-          <div className={styles.action_buttons}></div>
-          <SearchResultInterface users={result} />
-        </>
-      )}
+      <div className={styles.action_buttons}></div>
+      <SearchResultInterface users={result} />
     </div>
   );
 };

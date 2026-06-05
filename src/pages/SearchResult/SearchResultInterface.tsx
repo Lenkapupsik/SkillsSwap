@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { Button } from '../../shared/ui/Button/Button';
 import { CardCatalog } from '../../widgets/CardCatalog/CardCatalog';
 import { type TUser } from '../../widgets/FiltersPanel';
@@ -15,7 +14,6 @@ export const SearchResultInterface = ({
 }: SearchResultInterfaceProps) => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const [catalogKey, setCatalogKey] = useState(0);
   const handleSortNewest = () => {
     const currentSort = searchParams.get('sort');
     if (currentSort === 'date') {
@@ -26,14 +24,9 @@ export const SearchResultInterface = ({
     setSearchParams(searchParams);
   };
 
-  useEffect(() => {
-    setCatalogKey((prev) => prev + 1);
-  }, [users]);
-
   return (
     <div>
       <CardCatalog
-        key={catalogKey}
         title={`Подходящие предложения: ${users.length > 0 ? users.length : 0}`}
         direction='vertical'
         users={users}

@@ -5,7 +5,8 @@ import {
   filterUsers,
   getIsFilteredLoading,
   getUsers,
-  setFilteredUsersSort
+  setFilteredUsersSort,
+  getSearchValue
 } from '../../features/user/userSlice';
 import { getTowns } from '../../features/user/townSlice';
 import { getAllCategoriesSelector } from '../../features/skill/categoriesSlice';
@@ -24,9 +25,11 @@ export const MainPage = () => {
   const subcategories = useSelector(getSubCategories).subCategories;
   const users = useSelector(getUsers);
   const isFilteredLoading = useSelector(getIsFilteredLoading);
+  const searchValue = useSelector(getSearchValue);
 
   const {
     filters,
+    activeFiltersCount,
     setSkillType,
     setGender,
     toggleCity,
@@ -56,6 +59,9 @@ export const MainPage = () => {
     dispatch(setFilteredUsersSort('like'));
     setIsFiltering(true);
   };
+
+  const shouldShowSearchResult =
+    isFiltering || activeFiltersCount > 0 || searchValue.trim().length > 0;
 
   return (
     <section className={styles.main_page}>
@@ -88,21 +94,24 @@ export const MainPage = () => {
           onReset={() => {
             resetFilters();
             setIsFiltering(false);
+            dispatch(setFilteredUsersSort(null));
           }}
         />
       </div>
-      {isFiltering ? (
-        isFilteredLoading ? (
-          <Preloader />
+      <div className={styles.catalog}>
+        {shouldShowSearchResult ? (
+          isFilteredLoading ? (
+            <Preloader />
+          ) : (
+            <SearchResult />
+          )
         ) : (
-          <SearchResult />
-        )
-      ) : (
-        <MainCatalog
-          onAllByDate={handleAllByDate}
-          onAllByLikes={handleAllByLikes}
-        />
-      )}
+          <MainCatalog
+            onAllByDate={handleAllByDate}
+            onAllByLikes={handleAllByLikes}
+          />
+        )}
+      </div>
     </section>
   );
 };

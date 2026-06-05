@@ -31,7 +31,7 @@ export const SearchResultInterface = ({
   return (
     <div>
       <CardCatalog
-        key={currentSort ?? 'default'}
+        key={`${currentSort ?? 'default'}-${users.map((user) => user.id).join('-')}`}
         title={`Подходящие предложения: ${users.length > 0 ? users.length : 0}`}
         direction='vertical'
         users={users}

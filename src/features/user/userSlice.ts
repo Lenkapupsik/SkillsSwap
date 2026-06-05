@@ -20,6 +20,7 @@ export type FilteredUsersSort = 'date' | 'like' | null;
 export type usersState = {
   filteredUsers: TUserDto[];
   filteredUsersSort: FilteredUsersSort;
+  searchValue: string;
   isFilteredLoading: boolean;
   users: TUserDto[];
   sortedUsersbyCreatedAt?: TUserDto[];
@@ -34,6 +35,7 @@ const usersInitialState: usersState = {
   isFilteredLoading: false,
   filteredUsers: [],
   filteredUsersSort: null,
+  searchValue: '',
   users: [],
   sortedUsersbyCreatedAt: [],
   sortedUsersbyRating: [],
@@ -124,6 +126,9 @@ export const usersSlice = createSlice({
   reducers: {
     setFilteredUsersSort(state, action: PayloadAction<FilteredUsersSort>) {
       state.filteredUsersSort = action.payload;
+    },
+    setSearchValue(state, action: PayloadAction<string>) {
+      state.searchValue = action.payload;
     }
   },
   selectors: {
@@ -214,13 +219,15 @@ export const usersSlice = createSlice({
 
 export default usersSlice;
 
-export const { setFilteredUsersSort } = usersSlice.actions;
+export const { setFilteredUsersSort, setSearchValue } = usersSlice.actions;
 
 export const getIsFilteredLoading = (state: RootState) =>
   state.users.isFilteredLoading;
 
 export const getFilteredUsersSort = (state: RootState) =>
   state.users.filteredUsersSort;
+
+export const getSearchValue = (state: RootState) => state.users.searchValue;
 
 export const {
   getUsers,

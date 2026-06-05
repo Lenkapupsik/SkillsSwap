@@ -13,6 +13,7 @@ import { SwapProposal } from '../features/swapProposal/SwapProposal';
 import { UserCabinet } from '../pages/Profile/UserCabinet';
 import { Favorite } from '../pages/Favorite/Favorite';
 import UserCreation from '../pages/UserCreation/UserCreation';
+import { SkillCreation } from '../pages/SkillCreation/SkillCreation';
 
 export const AppRoutes = () => {
   const navigate = useNavigate();
@@ -67,7 +68,7 @@ export const AppRoutes = () => {
             path={routes.newSkill}
             element={
               <ProtectedRoute onlyUnAuth>
-                <UserCreation />
+                <SkillCreation />
               </ProtectedRoute>
             }
           />

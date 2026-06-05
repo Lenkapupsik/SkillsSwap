@@ -1,7 +1,8 @@
 import {
   createAsyncThunk,
   createSelector,
-  createSlice
+  createSlice,
+  type PayloadAction
 } from '@reduxjs/toolkit';
 import type { TUserDto } from '../../shared/lib/types';
 import {
@@ -14,8 +15,11 @@ import {
 import { userMapperFromDto } from '../../shared/lib/utils/UserMapper';
 import type { RootState } from '../../app/store';
 
+export type FilteredUsersSort = 'date' | 'like' | null;
+
 export type usersState = {
   filteredUsers: TUserDto[];
+  filteredUsersSort: FilteredUsersSort;
   isFilteredLoading: boolean;
   users: TUserDto[];
   sortedUsersbyCreatedAt?: TUserDto[];
@@ -29,6 +33,7 @@ export type usersState = {
 const usersInitialState: usersState = {
   isFilteredLoading: false,
   filteredUsers: [],
+  filteredUsersSort: null,
   users: [],
   sortedUsersbyCreatedAt: [],
   sortedUsersbyRating: [],
@@ -116,7 +121,11 @@ export const getFilteredUsers = createSelector(
 export const usersSlice = createSlice({
   name: 'users',
   initialState: usersInitialState,
-  reducers: {},
+  reducers: {
+    setFilteredUsersSort(state, action: PayloadAction<FilteredUsersSort>) {
+      state.filteredUsersSort = action.payload;
+    }
+  },
   selectors: {
     getUsers(state) {
       return [...state.users.map((user) => userMapperFromDto(user))];
@@ -205,8 +214,13 @@ export const usersSlice = createSlice({
 
 export default usersSlice;
 
+export const { setFilteredUsersSort } = usersSlice.actions;
+
 export const getIsFilteredLoading = (state: RootState) =>
   state.users.isFilteredLoading;
+
+export const getFilteredUsersSort = (state: RootState) =>
+  state.users.filteredUsersSort;
 
 export const {
   getUsers,

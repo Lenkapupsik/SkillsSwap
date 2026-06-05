@@ -337,9 +337,6 @@ export function filterUsers({
       subcategoryIds
     );
   }
-  if (result) {
-    result = sortUsersByCreationDate(result);
-  }
   return result;
 }
 

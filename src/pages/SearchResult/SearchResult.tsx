@@ -1,6 +1,7 @@
 import { useSelector } from 'react-redux';
 import {
   getFilteredUsers,
+  getFilteredUsersSort,
   getIsFilteredLoading
 } from '../../features/user/userSlice';
 import { Preloader } from '../../shared/ui/Preloader/Preloader';
@@ -8,13 +9,10 @@ import { SearchResultInterface } from './SearchResultInterface';
 
 import styles from './SearchResult.module.css';
 
-type SearchResultProps = {
-  sort?: 'date' | 'like';
-};
-
-export const SearchResult = ({ sort }: SearchResultProps) => {
+export const SearchResult = () => {
   const filteredUsersFromStore = useSelector(getFilteredUsers);
   const isFilteredLoading = useSelector(getIsFilteredLoading);
+  const sort = useSelector(getFilteredUsersSort);
 
   let result = filteredUsersFromStore;
 

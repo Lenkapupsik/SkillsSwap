@@ -1,10 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { Button } from '../../shared/ui/Button/Button';
 import { CardCatalog } from '../../widgets/CardCatalog/CardCatalog';
 import { type TUser } from '../../widgets/FiltersPanel';
 
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Sort } from '../../shared/assets/icons';
+
+import {
+  getFilteredUsersSort,
+  setFilteredUsersSort
+} from '../../features/user/userSlice';
+import type { AppDispatch } from '../../app/store';
 
 type SearchResultInterfaceProps = {
   users: TUser[];
@@ -14,26 +20,18 @@ export const SearchResultInterface = ({
   users
 }: SearchResultInterfaceProps) => {
   const navigate = useNavigate();
-  const [searchParams, setSearchParams] = useSearchParams();
-  const [catalogKey, setCatalogKey] = useState(0);
-  const handleSortNewest = () => {
-    const currentSort = searchParams.get('sort');
-    if (currentSort === 'date') {
-      searchParams.delete('sort');
-    } else {
-      searchParams.set('sort', 'date');
-    }
-    setSearchParams(searchParams);
-  };
+  const dispatch = useDispatch<AppDispatch>();
+  const currentSort = useSelector(getFilteredUsersSort);
 
-  useEffect(() => {
-    setCatalogKey((prev) => prev + 1);
-  }, [users]);
+  const handleSortNewest = () => {
+    const nextSort = currentSort === 'date' ? null : 'date';
+    dispatch(setFilteredUsersSort(nextSort));
+  };
 
   return (
     <div>
       <CardCatalog
-        key={catalogKey}
+        key={currentSort ?? 'default'}
         title={`Подходящие предложения: ${users.length > 0 ? users.length : 0}`}
         direction='vertical'
         users={users}

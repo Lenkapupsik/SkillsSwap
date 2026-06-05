@@ -63,6 +63,14 @@ export const AppRoutes = () => {
               </ProtectedRoute>
             }
           />
+          <Route
+            path={routes.newSkill}
+            element={
+              <ProtectedRoute onlyUnAuth>
+                <UserCreation />
+              </ProtectedRoute>
+            }
+          />
           {/* <Route
             path={routes.skillPreview}
             element={

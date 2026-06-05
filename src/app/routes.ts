@@ -4,6 +4,8 @@ export const routes = {
   login: '/login',
   loginRequest: '/authrequest',
   create: '/create',
+  newSkill: 'skill',
+  newSkillAbsolute: '/create/skill',
   skillPreview: `preview`,
   creationComplete: 'complete',
   currentSkill: '/skill/:userId',

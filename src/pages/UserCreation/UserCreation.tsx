@@ -91,7 +91,7 @@ export const UserCreation = () => {
   };
 
   const handleBack = () => navigate(-1);
-  const handleContinue = () => navigate(routes.creationComplete);
+  const handleContinue = () => navigate(routes.newSkillAbsolute);
 
   const img = {
     src: userInfoImage,

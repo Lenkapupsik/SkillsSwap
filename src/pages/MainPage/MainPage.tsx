@@ -4,7 +4,8 @@ import styles from './MainPage.module.css';
 import {
   filterUsers,
   getIsFilteredLoading,
-  getUsers
+  getUsers,
+  setFilteredUsersSort
 } from '../../features/user/userSlice';
 import { getTowns } from '../../features/user/townSlice';
 import { getAllCategoriesSelector } from '../../features/skill/categoriesSlice';
@@ -45,6 +46,16 @@ export const MainPage = () => {
       })
     );
   }, [filters, dispatch]);
+
+  const handleAllByDate = () => {
+    dispatch(setFilteredUsersSort('date'));
+    setIsFiltering(true);
+  };
+
+  const handleAllByLikes = () => {
+    dispatch(setFilteredUsersSort('like'));
+    setIsFiltering(true);
+  };
 
   return (
     <section className={styles.main_page}>
@@ -87,7 +98,10 @@ export const MainPage = () => {
           <SearchResult />
         )
       ) : (
-        <MainCatalog />
+        <MainCatalog
+          onAllByDate={handleAllByDate}
+          onAllByLikes={handleAllByLikes}
+        />
       )}
     </section>
   );

@@ -14,7 +14,15 @@ import { CardCatalog } from '../../widgets/CardCatalog/CardCatalog';
 
 import styles from './MainCatalog.module.css';
 
-export const MainCatalog = () => {
+type MainCatalogProps = {
+  onAllByLikes: () => void;
+  onAllByDate: () => void;
+};
+
+export const MainCatalog = ({
+  onAllByLikes,
+  onAllByDate
+}: MainCatalogProps) => {
   const like = useSelector(getSortedByLike);
   const likeStatus = useSelector(getSortedByLikeStatus);
   const createdAt = useSelector(getSortedByCreatedAt);
@@ -36,7 +44,7 @@ export const MainCatalog = () => {
             isInfinite={false}
             onDetails={(id) => navigate(`/skill/${id}`)}
           >
-            <Button type='button' variant='tertiary'>
+            <Button type='button' variant='tertiary' onClick={onAllByLikes}>
               Смотреть все
             </Button>
           </CardCatalog>
@@ -48,7 +56,7 @@ export const MainCatalog = () => {
             isInfinite={false}
             onDetails={(id) => navigate(`/skill/${id}`)}
           >
-            <Button type='button' variant='tertiary'>
+            <Button type='button' variant='tertiary' onClick={onAllByDate}>
               Смотреть все
             </Button>
           </CardCatalog>

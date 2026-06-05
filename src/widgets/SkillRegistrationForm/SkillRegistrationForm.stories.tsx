@@ -490,6 +490,8 @@ export const Default: Story = {
       description=''
       nameStatus='error'
       nameMessage='Должно быть указано'
+      onSubmit={() => {}}
+      onCancel={() => {}}
     />
   )
 };

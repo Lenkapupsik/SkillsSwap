@@ -4,8 +4,8 @@ import {
   type PayloadAction
 } from '@reduxjs/toolkit';
 import type {
+  TNewSkill,
   TNewUser,
-  TSkill,
   TSubcategory,
   TTown
 } from '../../shared/lib/types';
@@ -19,7 +19,7 @@ type newSkillState = {
 
 export type TFieldType<T> = {
   field: keyof T;
-  value: string | Date | TTown | TSubcategory[] | TSkill;
+  value: string | Date | TTown | TSubcategory[] | TNewSkill;
 };
 
 export const newSkillInitialState: newSkillState = {

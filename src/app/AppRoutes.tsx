@@ -12,6 +12,9 @@ import { MainPage } from '../pages/MainPage/MainPage';
 import { UserCabinet } from '../pages/Profile/UserCabinet';
 import { Favorite } from '../pages/Favorite/Favorite';
 import UserCreation from '../pages/UserCreation/UserCreation';
+import { SkillCreation } from '../pages/SkillCreation/SkillCreation';
+import { SkillPreview } from '../widgets/SkillPreview/SkillPreview';
+import { NewSkillComplete } from '../features/newSkillComplete/NewSkillComplete';
 
 export const AppRoutes = () => {
   const navigate = useNavigate();
@@ -61,26 +64,30 @@ export const AppRoutes = () => {
               </ProtectedRoute>
             }
           />
-          {/* <Route
+          <Route
+            path={routes.newSkill}
+            element={
+              <ProtectedRoute onlyUnAuth>
+                <SkillCreation />
+              </ProtectedRoute>
+            }
+          />
+          <Route
             path={routes.skillPreview}
             element={
-              <ProtectedRoute>
-                <Modal onClose={() => navigate(-1)}>
-                  <SkillPreview /> // Страница c проектом нового скилла
-                </Modal>
+              <ProtectedRoute onlyUnAuth>
+                <SkillPreview />
               </ProtectedRoute>
             }
-          /> */}
-          {/* <Route
+          />
+          <Route
             path={routes.creationComplete}
             element={
-              <ProtectedRoute>
-                <Modal onClose={() => navigate(-1)}>
-                  <></> // Успешное создание скилла
-                </Modal>
+              <ProtectedRoute onlyUnAuth>
+                <NewSkillComplete />
               </ProtectedRoute>
             }
-          /> */}
+          />
         </Route>
 
         {/* <Route

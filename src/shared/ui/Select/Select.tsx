@@ -327,7 +327,7 @@ export function Select({
           options={options}
           placeholder={placeholder}
           noOptionsMessage={noOptionsMessage}
-          value={selectedValue}
+          defaultValue={selectedValue}
           closeMenuOnSelect={!isMulti}
           hideSelectedOptions={false}
           styles={selectStyles}

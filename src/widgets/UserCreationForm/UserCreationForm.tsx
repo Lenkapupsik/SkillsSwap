@@ -90,7 +90,7 @@ export function UserCreationForm({
 
   const categoryOptions = categories.map(cat => ({
     value: cat.id,
-    label: cat.name,
+    label: cat.label,
   }));
 
   const subcategoryOptions = subcategories.map(sub => ({

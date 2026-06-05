@@ -1,6 +1,6 @@
 import mockUsersUrl from '/db/users.json?url';
 import { getSubcategoryById } from '../subCategories/subCategories';
-import { getSkillById } from '../skills/skills';
+import { getSkillById, saveSkill } from '../skills/skills';
 import { getTownById } from '../towns/towns';
 import type { FiltersState, TNewUser, TUserDto } from '../../shared/lib/types';
 import { v4 as uuidv4 } from 'uuid';
@@ -63,7 +63,8 @@ export function registerUser(user: TNewUser): TUserDto {
     birthdate: format(user.birthdate, 'dd.mm.yyyy'),
     createdAt: format(new Date(), 'dd.mm.yyyy'),
     favoriteByYou: [],
-    likes: []
+    likes: [],
+    skill: saveSkill(user.skill),
   };
   users.push(newUser);
   return newUser;

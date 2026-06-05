@@ -16,7 +16,7 @@ type InputProps = Omit<
   'onChange' | 'value'
 > & {
   value: string;
-  onChange: (event: ChangeEvent<HTMLInputElement>) => void;
+  onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
   onAreatextChange?: (event: ChangeEvent<HTMLTextAreaElement>) => void;
   label?: string;
   message?: string;

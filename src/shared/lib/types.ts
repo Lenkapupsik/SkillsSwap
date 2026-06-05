@@ -77,14 +77,26 @@ export type TUserDto = {
   password: string;
 };
 
-export type TNewUser = Omit<
-  TUser,
-  'id' | 'createdAt' | 'favoriteByYou' | 'likes' | 'description'
->;
+export type TNewUser = {
+  name: string;
+  gender: string;
+  birthdate: string;
+  town: TTown;
+  skill: TNewSkill;
+  subcategories: TSubcategory[];
+  avatar: string;
+  email: string;
+  password: string;
+};
 
 export type TNewMessage = Omit<TProfileMessage, 'id' | 'createdAt'>;
 
-export type TNewSkill = Omit<TSkill, 'id'>;
+export type TNewSkill = {
+  name: string;
+  description: string;
+  subCategory: TSubcategory | null;
+  images: string[];
+};
 
 export type SkillTypeFilterValue = 'all' | 'learn' | 'teach';
 

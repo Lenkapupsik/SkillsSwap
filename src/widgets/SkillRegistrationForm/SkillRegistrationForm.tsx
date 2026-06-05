@@ -12,7 +12,7 @@ type SkillRegistrationFormProps = {
   onNameInput: (event: ChangeEvent<HTMLInputElement, Element>) => void;
   onCategorySelect: (value: string) => void;
   onSubCategorySelect: (value: string) => void;
-  onDescriptionInput: (event: ChangeEvent<HTMLInputElement, Element>) => void;
+  onDescriptionInput: (event: ChangeEvent<HTMLTextAreaElement>) => void;
   onFilesDrop: (files: File[]) => void;
   skillName: string;
   category: string;
@@ -24,6 +24,8 @@ type SkillRegistrationFormProps = {
   descriptionMessage?: string;
   categoryError?: string;
   subCategoryError?: string;
+  onSubmit: () => void;
+  onCancel: () => void;
 };
 
 export function SkillRegistrationForm({
@@ -43,7 +45,9 @@ export function SkillRegistrationForm({
   nameMessage,
   descriptionMessage,
   categoryError,
-  subCategoryError
+  subCategoryError,
+  onSubmit,
+  onCancel
 }: SkillRegistrationFormProps) {
   const categoriesOptions = categories.map((category) => ({
     value: category.name,
@@ -85,7 +89,7 @@ export function SkillRegistrationForm({
           errorMessage={subCategoryError}
         />
         <Input
-          onChange={onDescriptionInput}
+          onAreatextChange={onDescriptionInput}
           variant='textarea'
           value={description}
           label='Описание'
@@ -97,10 +101,15 @@ export function SkillRegistrationForm({
         <DragAndDrop onChange={onFilesDrop} />
       </div>
       <div className={styles.form_actions}>
-        <Button type='button' variant='secondary' className={styles.button}>
+        <Button
+          type='button'
+          variant='secondary'
+          className={styles.button}
+          onClick={onCancel}
+        >
           Назад
         </Button>
-        <Button type='button' className={styles.button}>
+        <Button type='button' className={styles.button} onClick={onSubmit}>
           Продолжить
         </Button>
       </div>

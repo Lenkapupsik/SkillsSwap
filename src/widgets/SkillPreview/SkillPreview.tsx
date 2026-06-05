@@ -1,27 +1,20 @@
 import { Button } from '../../shared/ui/Button/Button';
-import type { TSkill } from '../../shared/lib/types';
 import ImageGallery from '../../shared/ui/ImageGallery/ImageGallery';
 import styles from './SkillPreview.module.css';
 import { Modal } from '../../shared/ui/Modal/Modal';
 import { Edit } from '../../shared/assets/icons';
+import { getForm } from '../../features/skill/newSkillSlice';
+import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+import routes from '../../app/routes';
 
-type SkillPreviewProps = {
-  skill: TSkill;
-  onEdit?: () => void;
-  onComplete?: () => void;
-  onClose?: () => void;
-};
-
-export function SkillPreview({
-  skill,
-  onEdit,
-  onComplete,
-  onClose
-}: SkillPreviewProps) {
+export function SkillPreview() {
+  const form = useSelector(getForm);
+  const navigate = useNavigate();
   return (
     <Modal
       withOverlay={true}
-      onClose={onClose}
+      onClose={() => navigate(-1)}
       isOpen={true}
       closeOnOverlay={false}
       closeOnEsc={false}
@@ -41,27 +34,31 @@ export function SkillPreview({
             <div className={styles.skill_content_container}>
               <div className={styles.skill_content_description__header}>
                 <h1 className={styles.skill_content_description__title}>
-                  {skill.name}
+                  {form.form.skill.name}
                 </h1>
                 <p className={styles.skill_content_description__category}>
-                  {skill.subCategory.category.label} / {skill.subCategory.name}
+                  {form.form.skill.subCategory.category.label} /{' '}
+                  {form.form.skill.subCategory.name}
                 </p>
               </div>
               <p className={styles.skill_content_description__text}>
-                {skill.description}
+                {form.form.skill.description}
               </p>
             </div>
             <div className={styles.skill_content_actions}>
               <Button
                 type='button'
-                onClick={onEdit}
+                onClick={() => navigate(-1)}
                 variant='secondary'
                 className={styles.button_icon}
               >
                 <span>Редактировать</span>
                 <Edit />
               </Button>
-              <Button type='button' onClick={onComplete}>
+              <Button
+                type='button'
+                onClick={() => navigate(routes.creationCompleteAbsolute)}
+              >
                 Готово
               </Button>
             </div>
@@ -69,7 +66,7 @@ export function SkillPreview({
 
           <div className={styles.skill_content_gallery}>
             <ImageGallery
-              items={skill.images}
+              items={form.form.skill.images}
               containerClassName='skill_content_gallery_container'
             />
           </div>

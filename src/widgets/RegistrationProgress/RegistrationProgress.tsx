@@ -22,7 +22,7 @@ export function RegistrationProgress({
       <p className={styles.progress_header}>
         Шаг {done} из {totalSteps}
       </p>
-      <ProgressBar totalSteps={totalSteps} currentStep={done} />
+      <ProgressBar totalSteps={totalSteps} currentStep={done} key={currentStep}/>
     </div>
   );
 }

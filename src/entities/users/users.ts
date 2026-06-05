@@ -207,22 +207,8 @@ export function filterUsersByTown(
   if (townId.length === 0) {
     return users;
   }
-  if (townId.length === 1) {
-    return users.filter((user) => {
-      if (user.town.id === townId[0]) {
-        return user;
-      }
-    });
-  }
-  if (townId.length > 1) {
-    townId.forEach((town) => {
-      return users.filter((user) => {
-        if (user.town.id === town) {
-          return user;
-        }
-      });
-    });
-  }
+
+  return users.filter((user) => townId.includes(user.town.id));
 }
 
 export function filterUsersByGender(
@@ -232,11 +218,14 @@ export function filterUsersByGender(
   if (gender === 'all') {
     return users;
   }
-  users.filter((user) => {
-    if (user.gender === gender) {
-      return user;
-    }
-  });
+
+  const genderMap: Record<string, string> = {
+    male: 'Мужской',
+    female: 'Женский'
+  };
+  const targetGender = genderMap[gender];
+  if (!targetGender) return users; // fallback
+  return users.filter((user) => user.gender === targetGender);
 }
 
 export function filterUsersByCategoryType(
@@ -347,9 +336,6 @@ export function filterUsers({
       categoryIds,
       subcategoryIds
     );
-  }
-  if (result) {
-    result = sortUsersByCreationDate(result);
   }
   return result;
 }

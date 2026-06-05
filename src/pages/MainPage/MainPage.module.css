@@ -1,0 +1,5 @@
+.main_page {
+  margin-top: 32px;
+  display: flex;
+  gap: 24px;
+}

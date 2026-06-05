@@ -4,12 +4,11 @@ import { ProtectedRoute } from '../widgets/ProtectedRoute/ProtectedRoute';
 import { ErrorMessage } from '../widgets/ErrorMessage/ErrorMessage';
 import { SignIn } from '../features/auth/SingIn';
 import { SkillPage } from '../pages/Skill';
-import { MainCatalog } from '../pages/MainCatalog/MainCatalog';
 import { CategoriesList } from '../pages/CategoriesList/CategoriesList';
-import { SearchResult } from '../pages/SearchResult/SearchResult';
 import { About } from '../pages/About/About';
 import { AuthProposal } from '../widgets/AuthProposal/AuthProposal';
 import { SwapProposal } from '../features/swapProposal/SwapProposal';
+import { MainPage } from '../pages/MainPage/MainPage';
 import { UserCabinet } from '../pages/Profile/UserCabinet';
 import { Favorite } from '../pages/Favorite/Favorite';
 import UserCreation from '../pages/UserCreation/UserCreation';
@@ -22,9 +21,8 @@ export const AppRoutes = () => {
   return (
     <>
       <Routes location={backgroundLocation || location}>
-        <Route path={routes.home} element={<MainCatalog />} />
+        <Route path={routes.home} element={<MainPage />} />
         <Route path={routes.about} element={<About />} />
-        <Route path={routes.search} element={<SearchResult />} />
         <Route
           path={routes.loginRequest}
           element={
@@ -84,7 +82,7 @@ export const AppRoutes = () => {
             }
           /> */}
         </Route>
-        
+
         {/* <Route
           path={routes.messages}
           element={

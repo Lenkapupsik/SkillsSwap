@@ -11,7 +11,7 @@ export const AuthProposal = () => {
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(true);
   const location = useLocation();
-  console.log(location);
+
   return (
     <Modal
       isOpen={isOpen}

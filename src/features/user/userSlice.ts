@@ -1,7 +1,8 @@
 import {
   createAsyncThunk,
   createSelector,
-  createSlice
+  createSlice,
+  type PayloadAction
 } from '@reduxjs/toolkit';
 import type { TUserDto } from '../../shared/lib/types';
 import {
@@ -14,7 +15,13 @@ import {
 import { userMapperFromDto } from '../../shared/lib/utils/UserMapper';
 import type { RootState } from '../../app/store';
 
+export type FilteredUsersSort = 'date' | 'like' | null;
+
 export type usersState = {
+  filteredUsers: TUserDto[];
+  filteredUsersSort: FilteredUsersSort;
+  searchValue: string;
+  isFilteredLoading: boolean;
   users: TUserDto[];
   sortedUsersbyCreatedAt?: TUserDto[];
   sortedUsersbyRating: TUserDto[];
@@ -25,6 +32,10 @@ export type usersState = {
 };
 
 const usersInitialState: usersState = {
+  isFilteredLoading: false,
+  filteredUsers: [],
+  filteredUsersSort: null,
+  searchValue: '',
   users: [],
   sortedUsersbyCreatedAt: [],
   sortedUsersbyRating: [],
@@ -96,10 +107,30 @@ export const getSortedByLike = createSelector(
   }
 );
 
+const getAllFilteredUsers = (state: RootState) => state.users.filteredUsers;
+
+export const getFilteredUsers = createSelector(
+  [getAllFilteredUsers],
+  (users) => {
+    if (users.length > 0) {
+      return [...users.map((user) => userMapperFromDto(user))];
+    } else {
+      return UsersNull;
+    }
+  }
+);
+
 export const usersSlice = createSlice({
   name: 'users',
   initialState: usersInitialState,
-  reducers: {},
+  reducers: {
+    setFilteredUsersSort(state, action: PayloadAction<FilteredUsersSort>) {
+      state.filteredUsersSort = action.payload;
+    },
+    setSearchValue(state, action: PayloadAction<string>) {
+      state.searchValue = action.payload;
+    }
+  },
   selectors: {
     getUsers(state) {
       return [...state.users.map((user) => userMapperFromDto(user))];
@@ -167,17 +198,17 @@ export const usersSlice = createSlice({
         state.isSortedByRatingLoading = false;
       })
       .addCase(filterUsers.pending, (state) => {
-        state.isAllUsersLoading = true;
+        state.isFilteredLoading = true;
         state.error = null;
       })
       .addCase(filterUsers.fulfilled, (state, action) => {
-        state.users = action.payload;
-        state.isAllUsersLoading = false;
+        state.filteredUsers = action.payload;
+        state.isFilteredLoading = false;
         state.error = null;
       })
       .addCase(filterUsers.rejected, (state, action) => {
         state.error = action.error.message as string;
-        state.isAllUsersLoading = false;
+        state.isFilteredLoading = false;
       })
       .addCase(toggleFavorite.fulfilled, (state, action) => {
         state.error = null;
@@ -187,6 +218,17 @@ export const usersSlice = createSlice({
 });
 
 export default usersSlice;
+
+export const { setFilteredUsersSort, setSearchValue } = usersSlice.actions;
+
+export const getIsFilteredLoading = (state: RootState) =>
+  state.users.isFilteredLoading;
+
+export const getFilteredUsersSort = (state: RootState) =>
+  state.users.filteredUsersSort;
+
+export const getSearchValue = (state: RootState) => state.users.searchValue;
+
 export const {
   getUsers,
   getUsersError,
